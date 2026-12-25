@@ -4,7 +4,7 @@
 (function(){
   var LESSONS=[
     {n:1,t:"Навіщо резерв системам безпеки",ready:true},
-    {n:2,t:"Вимоги і норми",ready:false},
+    {n:2,t:"Вимоги і норми",ready:true},
     {n:3,t:"Скільки споживає система",ready:false},
     {n:4,t:"Акумулятори",ready:false},
     {n:5,t:"Розрахунок ємності",ready:false},
