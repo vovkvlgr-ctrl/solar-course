@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Урок 4 · Обігрів панелей</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+.heat{animation:ht 2.6s ease-in-out infinite;opacity:.1}
+@keyframes ht{50%{opacity:.55}}
+.rev{animation:rv 1s linear infinite}
+@keyframes rv{to{stroke-dashoffset:12}}
+.coil{stroke-dasharray:400;animation:cl 3s ease-in-out infinite}
+@keyframes cl{0%{stroke-dashoffset:400}60%,100%{stroke-dashoffset:0}}
+.var .vb .info{font-size:14.5px}
+.sim{display:flex;flex-direction:column;gap:14px}
+.simrow{display:grid;grid-template-columns:220px 1fr;gap:12px;align-items:center}
+.simrow>span{font-weight:600;font-size:15px;color:var(--muted)}
+.step{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:12px;overflow:hidden;width:max-content}
+.step button{border:0;background:#F6FAFC;font-size:22px;font-weight:700;width:46px;height:42px;cursor:pointer;color:var(--navy)}
+.step button:hover{background:#DDF0F5}
+.step b{min-width:56px;text-align:center;font-family:var(--display);font-size:22px}
+.bal{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.bcol{background:#F4F8FA;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bcol span{font-size:14px;color:var(--muted);font-weight:600}
+.btube{height:26px;border-radius:8px;background:#E3ECF1;overflow:hidden}
+.btube i{display:block;height:100%;border-radius:8px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+#bSpend{background:linear-gradient(90deg,#F2B134,#DA532C)}#bGain{background:linear-gradient(90deg,#8CC3D3,#2FB36D)}
+.bcol b{font-family:var(--display);font-size:24px;color:var(--navy)}
+.verdict.ok{background:#1D6A41}.verdict.warn{background:#8A5A00}.verdict.bad{background:#9B2A1C}
+.verdict.ok b,.verdict.warn b,.verdict.bad b{color:#fff}
+.yesno{border-radius:16px;padding:20px 22px;background:var(--card);box-shadow:0 4px 14px rgba(24,48,62,.07)}
+.yesno h3{font-size:20px;margin-bottom:10px}
+.yesno ul{margin:0;padding-left:20px}.yesno li{margin-bottom:8px;font-size:16px}
+.yesno.yes{border-top:5px solid var(--green)}.yesno.yes h3{color:#1D6A41}
+.yesno.no{border-top:5px solid var(--red)}.yesno.no h3{color:#9B2A1C}
+@media(max-width:860px){.simrow{grid-template-columns:1fr;gap:6px}.bal{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body data-lesson="4">
+<div class="top"><div class="in">
+  <div class="crs">Сонячна станція взимку · <b>Урок 4 з 5</b></div>
+  <div class="prog" aria-label="Урок 4 з 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Урок 4 · Обігрів панелей</p>
+      <h1>Гріти панелі: <span>розумне рішення</span> чи дорога забавка?</h1>
+      <p class="lead">Клієнти питають: «А можна панелі підігріти, щоб сніг сходив?». Можна — є кілька способів. Але обігрів витрачає енергію, несе ризики і окупається не завжди. Розберемо, як він працює, і навчимося рахувати, чи має він сенс.</p>
+      <div class="chips"><span>⏱ 30 хвилин</span><span>📖 теорія</span><span>🔥 способи обігріву</span><span>⚖️ калькулятор енергобалансу</span><span>🧮 2 задачі</span><span>❓ 2 питання</span></div>
+    </div>
+    <div class="count">
+      <div class="lbl">Ясний грудневий день дає орієнтовно</div>
+      <div class="num" id="heroNum">0</div>
+      <div class="unit">кВт·год на кожен кВт панелей</div>
+      <div class="sub">якщо панелі не під снігом</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Зміст уроку"><div class="in">
+  <a href="#t1">1. Навіщо гріти</a>
+  <a href="#t2">2. Способи обігріву</a>
+  <a href="#t3">3. Калькулятор енергобалансу</a>
+  <a href="#t4">4. Ризики</a>
+  <a href="#t5">5. Чесний висновок</a>
+  <a href="#t6">6. Задачі</a>
+  <a href="#t7">7. Перевір себе</a>
+</div></nav>
+
+<section class="sec" id="t1"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 1</p><h2>Навіщо взагалі гріти</h2>
+  <p>Мета обігріву — не розтопити весь сніг, а повернути генерацію раніше, ніж сніг зійде сам. Тобто виграти кілька годин або днів сонця.</p></div>
+  <div class="cards">
+    <div class="card"><div class="pic" style="background:#E3F1F5;font-size:38px">📐</div><div><h3>Пологі масиви</h3><p>Панелі під кутом 10–15° на плоских дахах: сніг лежить днями. Саме тут обігрів дає найбільший виграш.</p></div></div>
+    <div class="card"><div class="pic" style="background:#FFF3D6;font-size:38px">🏕️</div><div><h3>Автономні об'єкти</h3><p>Де немає мережі, кожна зимова кіловат-година важлива: без генерації акумулятор розряджається, і доводиться запускати генератор.</p></div></div>
+    <div class="card"><div class="pic" style="background:#E6F6EC;font-size:38px">🏭</div><div><h3>Великі зимові навантаження</h3><p>Об'єкти, які багато споживають саме взимку і рахують кожну кіловат-годину, можуть мати сенс у керованому обігріві.</p></div></div>
+    <div class="card"><div class="pic" style="background:#FCE8E4;font-size:38px">🏠</div><div><h3>Звичайний будинок під 30–40°</h3><p>Сніг сходить сам за години сонця. Обігрів тут майже ніколи не окупається — краще правильний кут і альбомна орієнтація.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t2"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 2</p><h2>Способи обігріву</h2>
+  <p>Є три підходи: пропустити струм через саму панель, наклеїти нагрівач або обійтися без обігріву завдяки конструкції.</p></div>
+  <div class="vars">
+    <div class="var">
+      <div class="vp" style="background:linear-gradient(135deg,#DA532C,#B23E1B)"><span class="n">1</span>
+        <svg width="150" height="120" viewBox="0 0 150 120"><rect x="20" y="20" width="110" height="80" rx="4" fill="#1E3550" stroke="#fff" stroke-width="2"/><rect class="heat" x="20" y="20" width="110" height="80" rx="4" fill="#F2875F"/><path d="M8 60h12M130 60h12" stroke="#F2B134" stroke-width="3"/><path class="rev" d="M140 70 H10" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/><text x="75" y="64" text-anchor="middle" fill="#fff" font-size="12" font-family="IBM Plex Sans,Arial">струм ←</text></svg></div>
+      <div class="vb"><h3>Реверсний струм через панель</h3>
+        <p>Через панель пропускають струм від мережі або батареї у зворотному до звичайного напрямку. Панель гріється, як резистор. <b>Тепло не розтоплює весь шар снігу, а підплавляє його біля скла, і сніг з'їжджає.</b></p>
+        <p>Такі функції вже з'являються в рішеннях деяких виробників мікроінверторів: керування через застосунок, прогноз снігопаду, обмежені цикли обігріву замість безперервного нагріву.</p>
+        <div class="pc"><div class="p"><b>Переваги</b>Не потрібні додаткові нагрівачі на панелях, керування дистанційне.</div><div class="c"><b>Недоліки</b>Потрібна сумісність інвертора і панелей. Для звичайних стрингових систем це поки екзотика.</div></div>
+        <div class="info" style="margin-top:4px"><b>Важливо:</b> виробник панелей LONGi перевіряв 30 циклів реверсного струму на своїх модулях з тильними контактами без пошкоджень. Цей результат стосується тільки тих модулів і умов, а не будь-яких панелей. Саморобний «реверс» від лабораторного блока живлення — ризик для панелей, діодів і гарантії.</div>
+      </div>
+    </div>
+    <div class="var">
+      <div class="vp" style="background:linear-gradient(135deg,#F2B134,#D9901A)"><span class="n">2</span>
+        <svg width="150" height="120" viewBox="0 0 150 120"><rect x="20" y="20" width="110" height="80" rx="4" fill="#2B3F4B"/><path class="coil" d="M30 35 H120 V50 H30 V65 H120 V80 H30 V92" fill="none" stroke="#FF6B5B" stroke-width="3"/><text x="75" y="113" text-anchor="middle" fill="#fff" font-size="11" font-family="IBM Plex Sans,Arial">тильна сторона</text></svg></div>
+      <div class="vb"><h3>Нагрівальна плівка або кабель на тильній стороні</h3>
+        <p>На тильну сторону панелі клеять тонкий нагрівальний елемент з окремим живленням. Коли є сніг, нагрівач вмикається, скло прогрівається, і сніг зісковзує.</p>
+        <div class="pc"><div class="p"><b>Переваги</b>Не залежить від інвертора, можна встановити на наявні панелі.</div><div class="c"><b>Недоліки</b>Вартість і монтаж на кожну панель, кабелі 230 В на даху, клей на тильній стороні може зачепити гарантію панелі.</div></div>
+      </div>
+    </div>
+    <div class="var">
+      <div class="vp" style="background:linear-gradient(135deg,#2FB36D,#1F8A52)"><span class="n">3</span>
+        <svg width="150" height="120" viewBox="0 0 150 120"><g transform="translate(20,100) rotate(-40)"><rect width="120" height="14" fill="#1E3550" stroke="#fff" stroke-width="2"/></g><path d="M20 104h110" stroke="#fff" stroke-width="3"/><text x="98" y="96" fill="#fff" font-size="14" font-weight="700" font-family="Rubik,Arial">40°</text></svg></div>
+      <div class="vb"><h3>Без обігріву: конструкція</h3>
+        <p>Найдешевший «обігрів» — це правильний проєкт: кут 30° і більше, альбомна орієнтація, панелі з низькою рамкою або двосклі, вільне місце під масивом, щоб сніг мав куди з'їхати.</p>
+        <div class="pc"><div class="p"><b>Переваги</b>Нуль витрат енергії, нуль ризиків, нуль обслуговування.</div><div class="c"><b>Недоліки</b>Закладається тільки на етапі проєкту. На плоскому даху великий кут — це вітрове навантаження і тіні.</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="src">Джерела: pv magazine про функцію очищення снігу в мікроінверторах Atmoce і випробування LONGi (2026); обговорення в спільноті Victron про обігрів реверсним струмом.</p>
+</div></section>
+
+<section class="sec" id="t3"><div class="in">
+  <div class="head"><p class="eyebrow">Інтерактив</p><h2>Калькулятор енергобалансу</h2>
+  <p>Порахуймо, скільки енергії обігрів витратить і скільки поверне. Припущення: без обігріву сніг лежав би весь період, а ясний день дає ~2 кВт·год на кіловат панелей.</p></div>
+  <div class="nr sim">
+    <div class="simrow"><span>Кількість панелей</span><div class="step"><button id="nM" aria-label="Менше">−</button><b id="nV">10</b><button id="nP" aria-label="Більше">+</button></div></div>
+    <div class="simrow"><span>Обігрів на панель</span><div class="res" id="hP"><button data-v="150">150 Вт</button><button data-v="250" aria-pressed="true">250 Вт</button><button data-v="400">400 Вт</button></div></div>
+    <div class="simrow"><span>Час обігріву</span><div class="res" id="hT"><button data-v="0.5">30 хв</button><button data-v="1" aria-pressed="true">1 год</button><button data-v="2">2 год</button></div></div>
+    <div class="simrow"><span>Ясних днів після очищення</span><div class="res" id="hD"><button data-v="0.25">кілька годин</button><button data-v="1" aria-pressed="true">1 день</button><button data-v="3">3 дні</button></div></div>
+    <div class="bal">
+      <div class="bcol"><span>Витратили на обігрів</span><div class="btube"><i id="bSpend"></i></div><b id="bS">2,5 кВт·год</b></div>
+      <div class="bcol"><span>Повернули генерацією</span><div class="btube"><i id="bGain"></i></div><b id="bG">9,5 кВт·год</b></div>
+    </div>
+    <div class="verdict" id="bVer"><b id="bNet">+7,0</b><span id="bTxt">—</span></div>
+  </div>
+  <p class="src">Панель 475 Вт. Потужність і час обігріву — умовні значення для навчання; реальні залежать від рішення і виробника. Якщо сніг і так зійшов би за кілька годин, виграш обігріву — лише ці години.</p>
+</div></section>
+
+<section class="sec alt" id="t4"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 3</p><h2>Ризики обігріву</h2>
+  <p>Перед тим як пропонувати обігрів клієнту, проговоріть з ним ці пункти.</p></div>
+  <div class="cards">
+    <div class="card"><div class="pic" style="background:#FCE8E4;font-size:38px">📜</div><div><h3>Гарантія панелей</h3><p>Реверсний струм і наклеєні нагрівачі мають бути дозволені виробником панелей. Інакше пошкодження не визнають гарантійним.</p></div></div>
+    <div class="card"><div class="pic" style="background:#FFF3D6;font-size:38px">🔥</div><div><h3>Нерівномірний нагрів</h3><p>Затінені або пошкоджені елементи можуть грітися сильніше за інші. Гарячі точки прискорюють деградацію панелі.</p></div></div>
+    <div class="card"><div class="pic" style="background:#EEE8FD;font-size:38px">⚡</div><div><h3>Електробезпека</h3><p>Додаткові кола на даху, вода і лід, роз'єми під снігом. Будь-яке рішення — тільки сертифіковане і змонтоване за інструкцією.</p></div></div>
+    <div class="card"><div class="pic" style="background:#E3F1F5;font-size:38px">🏔️</div><div><h3>Лавина з даху</h3><p>Обігрів скидає сніг одразу з усього масиву. Під панелями не має бути людей, авто і проходів, а на покрівлі — снігозатримувачі.</p></div></div>
+    <div class="card"><div class="pic" style="background:#E6F6EC;font-size:38px">🔋</div><div><h3>Енергія з батареї</h3><p>Гріти від акумулятора під час відключення — означає забрати резерв у побутових приладів. Керування має це враховувати.</p></div></div>
+    <div class="card"><div class="pic" style="background:#EAF2F6;font-size:38px">🌨️</div><div><h3>Сніг повертається</h3><p>Якщо після очищення знову сніжить або хмарно, енергія витрачена даремно. Тому розумні системи прив'язують обігрів до прогнозу погоди.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="t5"><div class="in">
+  <div class="head"><p class="eyebrow">Підсумок</p><h2>Чесний висновок для клієнта</h2></div>
+  <div class="two" style="margin-top:0">
+    <div class="yesno yes"><h3>✔ Має сенс розглянути</h3><ul>
+      <li>Пологий масив, де сніг лежить днями</li>
+      <li>Автономний об'єкт без мережі</li>
+      <li>Рішення, сумісне з інвертором і панелями, з дозволом виробника</li>
+      <li>Керування за прогнозом погоди, а не постійний нагрів</li>
+    </ul></div>
+    <div class="yesno no"><h3>✕ Найчастіше не потрібно</h3><ul>
+      <li>Звичайний похилий дах 30–40°: сніг сходить сам</li>
+      <li>Саморобний реверс від блока живлення</li>
+      <li>Обігрів від батареї під час блекауту</li>
+      <li>Коли простіше змінити кут або орієнтацію панелей</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t6"><div class="in">
+  <div class="task">
+    <div><span class="badge">🧮 Міні-задача 1</span>
+      <h3>Скільки енергії з'їсть обігрів?</h3>
+      <p class="q">Обігрівають <b>10 панелей</b> по <b>250 Вт</b> протягом <b>1 години</b>. Скільки кіловат-годин витрачено?</p>
+      <div class="ans"><input id="aIn" type="number" step="0.1" inputmode="decimal" placeholder="?" aria-label="кВт·год"><span class="u">кВт·год</span><button class="chk" id="aChk">Перевірити</button></div>
+      <div class="tries" id="aTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="aFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div><div class="res2" id="aRes"></div></div>
+  </div>
+  <div class="task" style="margin-top:22px">
+    <div><span class="badge">🧮 Міні-задача 2</span>
+      <h3>Чистий виграш за день</h3>
+      <p class="q">Ті самі 10 панелей по <b>475 Вт</b> після очищення працюють один ясний день і дають <b>2 кВт·год на кожен кВт</b>. Без обігріву сніг лежав би весь цей день. Який чистий виграш з урахуванням 2,5 кВт·год на обігрів?</p>
+      <div class="ans"><input id="bIn" type="number" step="0.1" inputmode="decimal" placeholder="?" aria-label="кВт·год"><span class="u">кВт·год</span><button class="chk" id="bChk">Перевірити</button></div>
+      <div class="tries" id="bTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="bFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div><div class="res2" id="bRes"></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="t7"><div class="in">
+  <div class="quiz"><span class="qbadge">❓ Питання 1</span>
+    <h3>Як працює очищення снігу реверсним струмом?</h3>
+    <div class="opts" id="opts1">
+      <button data-ok="0">Панель розтоплює весь шар снігу до води</button>
+      <button data-ok="1">Панель гріється і підплавляє сніг біля скла, після чого він з'їжджає</button>
+      <button data-ok="0">Струм створює вібрацію, яка струшує сніг</button>
+      <button data-ok="0">Інвертор вмикає вентилятори під панелями</button>
+    </div><div class="fb" id="q1Fb"></div></div>
+  <div class="quiz" style="margin-top:18px"><span class="qbadge">❓ Питання 2</span>
+    <h3>У якому випадку обігрів панелей має найменше сенсу?</h3>
+    <div class="opts" id="opts2">
+      <button data-ok="0">Плоский дах, панелі під 10°</button>
+      <button data-ok="0">Автономна база без мережі</button>
+      <button data-ok="1">Похилий дах 35°, сніг сходить сам за кілька годин сонця</button>
+      <button data-ok="0">Об'єкт, де сніг лежить на панелях тиждень</button>
+    </div><div class="fb" id="q2Fb"></div></div>
+</div></section>
+
+<section class="sec alt"><div class="in">
+  <div class="rem"><h2>Запам'ятай</h2><ul>
+    <li>Мета обігріву — повернути генерацію раніше, а не розтопити весь сніг.</li>
+    <li>Способи: реверсний струм через панель, нагрівач на тильній стороні, правильна конструкція.</li>
+    <li>Рахуйте баланс: витрати = панелі × потужність обігріву × час; виграш — генерація днів, які інакше пропали б.</li>
+    <li>Обігрів — тільки з дозволом виробника панелей і сумісним обладнанням. Саморобний реверс — ризик.</li>
+    <li>Для звичайного похилого даху найкраще рішення — кут, альбомна орієнтація і терпіння.</li>
+  </ul></div>
+  <div class="next"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#5895A7" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l4 4-4 4"/></svg>
+  <div><b>Далі — акумулятори, інвертор і зимова експлуатація</b><br><span>Чому LiFePO₄ не заряджається на морозі, батареї з підігрівом і зимовий чек-лист станції.</span></div></div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+const {$,R}=RZ;RZ.count('heroNum',2);
+const f1=v=>v.toFixed(1).replace('.',',');
+let n=10,p=250,t=1,d=1;
+function pick(id,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');fn(+b.dataset.v);calc()})}
+pick('hP',v=>p=v);pick('hT',v=>t=v);pick('hD',v=>d=v);
+$('nM').onclick=()=>{if(n>1){n--;calc()}};$('nP').onclick=()=>{if(n<60){n++;calc()}};
+function calc(){$('nV').textContent=n;const s=n*p*t/1000,g=n*0.475*2*d,net=g-s,mx=Math.max(s,g,1);
+  $('bSpend').style.width=(s/mx*100)+'%';$('bGain').style.width=(g/mx*100)+'%';$('bS').textContent=f1(s)+' кВт·год';$('bG').textContent=f1(g)+' кВт·год';
+  const r=g/s;let cls,txt;
+  if(net<=0){cls='bad';txt='Обігрів витратив більше, ніж повернув. Краще почекати, поки сніг зійде сам.'}
+  else if(r<2){cls='warn';txt='Виграш є, але малий: будь-яка помилка прогнозу (знову сніг, хмари) з\'їсть його.'}
+  else{cls='ok';txt='Обігрів повертає в '+f1(r)+' раза більше, ніж витрачає. Але лише якщо після очищення справді буде сонце.'}
+  $('bVer').className='verdict '+cls;$('bNet').textContent=(net>0?'+':'')+f1(net)+' кВт·год';$('bTxt').textContent=txt;}
+calc();
+RZ.task('a',2.5,{h1:'Енергія = кількість × потужність × час. Не забудьте перевести вати в кіловати.',h2:'10 × 250 Вт × 1 год = 2500 Вт·год = ? кВт·год. Перечитайте калькулятор енергобалансу.',ok:'Так! 10 × 250 × 1 = 2500 Вт·год = 2,5 кВт·год.'},()=>{$('aRes').innerHTML='10 × 250 Вт = 2500 Вт = 2,5 кВт<br>2,5 кВт × 1 год = <b>2,5 кВт·год</b>'},0.05);
+RZ.task('b',7,{h1:'Спершу генерація: 10 панелей × 0,475 кВт × 2 кВт·год/кВт.',h2:'Генерація 9,5 кВт·год. Тепер віднімаємо витрати на обігрів: 9,5 − 2,5 = ?',ok:'Правильно! 9,5 − 2,5 = 7 кВт·год чистого виграшу.'},()=>{$('bRes').innerHTML='Потужність: 10 × 0,475 = 4,75 кВт<br>Генерація: 4,75 × 2 = 9,5 кВт·год<br>Чистий виграш: 9,5 − 2,5 = <b>7 кВт·год</b><br><span style="color:var(--muted)">А якби сніг і так зійшов через дві години — виграш був би майже нульовим.</span>'},0.05);
+RZ.quiz('opts1','q1Fb','Так. Мета — не розтопити все, а підплавити шар біля скла, щоб сніг з’їхав.','Ні. Панель гріється і підплавляє сніг біля скла, після чого він з’їжджає.');
+RZ.quiz('opts2','q2Fb','Правильно. Там сніг і так сходить сам, а обігрів лише витратить енергію.','Ні. Найменше сенсу — на крутому даху, де сніг сходить сам за години сонця.');
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

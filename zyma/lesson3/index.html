@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Урок 3 · Сніг на панелях</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+#tiltG{transition:transform .8s}
+#snowL{transition:transform 2.2s cubic-bezier(.5,0,.8,.4),opacity 2.2s}
+#snowL.go{opacity:0}
+#pile{transition:opacity 1s 1.6s}
+.skyinfo1{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.skyinfo1 span{font-size:14px;color:var(--muted)}
+.skyinfo1 b{font-family:var(--display);font-size:24px;color:var(--navy)}
+.load{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:center;margin-top:16px}
+.lpanel svg{width:100%;height:auto;display:block}
+#lSnow{transition:height .6s,y .6s}
+.lnums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lnums div{background:#F4F8FA;border-radius:12px;padding:12px 14px}
+.lnums span{display:block;font-size:13px;color:var(--muted)}
+.lnums b{font-family:var(--display);font-size:24px;color:var(--navy)}
+.lbars{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.lrow{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:center}
+.lrow span{font-size:14px;color:var(--muted);font-weight:600}
+.lrow div{height:30px;border-radius:8px;background:#E3ECF1;position:relative;overflow:hidden}
+.lrow i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;display:flex;align-items:center;padding-left:10px;color:#fff;font-weight:700;font-size:13px;font-style:normal;white-space:nowrap;transition:width .8s}
+#lb1{background:var(--terra)}
+#lb2{width:100%}#lb3{width:44.4%}
+.sort{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.sort button{cursor:pointer;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font:inherit;color:var(--ink);transition:border-color .2s,background .2s}
+.sort button b{font-size:16px}
+.sort button span{font-size:14.5px;color:var(--muted);display:none}
+.sort button.ok{border-color:var(--green);background:#EAF7EF}.sort button.no{border-color:var(--red);background:#FDEDEA}
+.sort button.ok span,.sort button.no span{display:block}
+.sort button em{font-style:normal;font-weight:700;font-size:13px}
+.sort button.ok em{color:#1D6A41}.sort button.no em{color:#9B2A1C}
+@media(max-width:860px){.load{grid-template-columns:1fr}.lnums{grid-template-columns:1fr 1fr 1fr}.lrow{grid-template-columns:1fr;gap:4px}.sort{grid-template-columns:1fr}}
+@media(max-width:520px){.lnums{grid-template-columns:1fr}}
+.chain .bar2 .res button{background:#F6FAFC;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14.5px}
+.chain .bar2 .res button[aria-pressed="true"]{border-color:var(--teal);background:#DDF0F5;color:var(--navy)}
+
+</style>
+</head>
+<body data-lesson="3">
+<div class="top"><div class="in">
+  <div class="crs">Сонячна станція взимку · <b>Урок 3 з 5</b></div>
+  <div class="prog" aria-label="Урок 3 з 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Урок 3 · Сніг на панелях</p>
+      <h1>Сніг — це не лише <span>нуль генерації</span>, а ще й вага</h1>
+      <p class="lead">Сніг закриває світло, а смужка снігу внизу може «вимкнути» панель повністю. До того ж сніг важкий: на одній панелі може лежати кілька сотень кілограмів. Розберемо, як сніг сходить сам, коли його варто прибрати і як не нашкодити.</p>
+      <div class="chips"><span>⏱ 35 хвилин</span><span>📖 теорія</span><span>🏔️ кут нахилу</span><span>🧩 байпас-діоди</span><span>🧮 2 задачі</span><span>❓ 2 питання</span></div>
+    </div>
+    <div class="count">
+      <div class="lbl">Характеристичне снігове навантаження для Києва</div>
+      <div class="num" id="heroNum">0</div>
+      <div class="unit">Па ≈ 158 кг на м²</div>
+      <div class="sub">довідкове значення з ДБН В.1.2-2:2006</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Зміст уроку"><div class="in">
+  <a href="#t1">1. Як сніг сходить сам</a>
+  <a href="#t2">2. Смужка снігу і байпас-діоди</a>
+  <a href="#t3">3. Снігове навантаження</a>
+  <a href="#t4">4. Чистити чи ні</a>
+  <a href="#t5">5. Задачі</a>
+  <a href="#t6">6. Перевір себе</a>
+</div></nav>
+
+<section class="sec" id="t1"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 1</p><h2>Як сніг сходить сам</h2>
+  <p>У більшості випадків сніг з панелей сходить без людини. Швидкість залежить від кута нахилу, конструкції панелі й погоди.</p></div>
+  <div class="theory">
+    <div class="tx">
+      <p><b>Сонце гріє крізь сніг.</b> Тонкий шар снігу пропускає трохи світла. Темна панель нагрівається, під снігом утворюється плівка води, і сніг зісковзує по гладкому склу.</p>
+      <p><b>Кут нахилу.</b> На крутих панелях (35° і більше) сніг зазвичай з'їжджає за кілька годин після появи сонця. На пологих (до 15°) він може лежати днями, поки не розтане.</p>
+      <p><b>Рамка — «поріг».</b> Нижній край алюмінієвої рамки трохи виступає над склом і затримує сніг. Біля нього збирається валик, який тане останнім. Безрамні та двосклі панелі з низькою рамкою очищуються швидше.</p>
+      <p><b>Місце під панелями.</b> Сніг з'їжджає лавиною. Під масивом не повинно бути проходу людей, автомобілів і вхідних дверей, а знизу на покрівлі варто ставити снігозатримувачі.</p>
+    </div>
+    <div class="chain">
+      <svg viewBox="0 0 460 280" role="img" aria-label="Панель під кутом зі снігом">
+        <defs><linearGradient id="sk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE0EE"/><stop offset="1" stop-color="#EAF5FA"/></linearGradient></defs>
+        <rect width="460" height="280" fill="url(#sk3)"/>
+        <circle cx="400" cy="60" r="22" fill="#F2B134"/>
+        <rect y="240" width="460" height="40" fill="#F4F8FA"/>
+        <g id="tiltG" transform="translate(150,230) rotate(-35)">
+          <rect x="0" y="-14" width="230" height="14" fill="#1E3550" stroke="#9FB6C4"/>
+          <rect x="0" y="-16" width="8" height="18" fill="#9FB6C4"/>
+          <rect id="snowL" x="4" y="-30" width="222" height="16" rx="7" fill="#fff"/>
+        </g>
+        <path d="M150 232 L150 240 M330 140 L330 240" stroke="#7B8F9C" stroke-width="5"/>
+        <g id="pile" opacity="0"><ellipse cx="128" cy="240" rx="40" ry="12" fill="#fff"/></g>
+        <text x="20" y="30" fill="#1F3B4D" font-size="15" font-weight="700" font-family="Rubik,Arial" id="tiltTxt">Кут 35°</text>
+        <text x="20" y="52" fill="#557080" font-size="13" font-family="IBM Plex Sans,Arial" id="tiltSub">сніг сходить за кілька годин сонця</text>
+      </svg>
+      <div class="bar2"><div class="res" id="tilt"><span class="t">Кут:</span><button data-v="10">10°</button><button data-v="20">20°</button><button data-v="35" aria-pressed="true">35°</button><button data-v="50">50°</button></div><button id="sunBtn">☀️ Вийшло сонце</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t2"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 2</p><h2>Смужка снігу і байпас-діоди</h2>
+  <p>Сніг з'їхав, але внизу лишився валик шириною в долоню. Здається, дрібниця. Насправді він може забрати майже всю потужність панелі — залежно від того, як панель встановлена.</p></div>
+  <div class="theory">
+    <div class="tx">
+      <p>Елементи панелі з'єднані послідовно і розділені на <b>три ділянки</b>. Кожну захищає <b>байпас-діод</b>: якщо ділянку затінено, струм обходить її через діод, і панель працює двома іншими.</p>
+      <p>Ці ділянки йдуть <b>вздовж довгої сторони</b> панелі. Тому важливо, як панель стоїть:</p>
+      <ul>
+        <li><b>Книжкова орієнтація</b> (довгою стороною вгору): смужка внизу закриває кінці всіх трьох ділянок одночасно. Панель майже зупиняється.</li>
+        <li><b>Альбомна орієнтація</b> (довгою стороною вздовж землі): смужка закриває лише нижню ділянку. Діод її обходить, панель дає близько 2/3 потужності.</li>
+      </ul>
+      <p>У сучасних панелях з половинчастими елементами (half-cut) верхня й нижня половини працюють паралельно, тому в книжковій орієнтації втрата менша — близько половини. Але альбомна орієнтація для засніжених регіонів усе одно часто вигідніша.</p>
+    </div>
+    <div class="chain">
+      <svg viewBox="0 0 460 290" id="bpSvg" role="img" aria-label="Панель зі смужкою снігу внизу"></svg>
+      <div class="bar2"><div class="res" id="orient"><button data-v="p" aria-pressed="true">Книжкова</button><button data-v="h">Книжкова, half-cut</button><button data-v="l">Альбомна</button></div></div>
+      <div class="skyinfo1"><span>Потужність панелі 475 Вт зі смужкою снігу:</span><b id="bpP">≈ 0 Вт</b></div>
+    </div>
+  </div>
+  <p class="src">Спрощена модель: смужка повністю закриває нижній ряд елементів. Реальна втрата залежить від схеми конкретної панелі та розсіяного світла.</p>
+</div></section>
+
+<section class="sec" id="t3"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 3</p><h2>Снігове навантаження</h2>
+  <p>Сніг тисне на панелі й кріплення. Навантаження вимірюють у паскалях: 1 кПа = 1000 Па ≈ 102 кг на квадратний метр.</p></div>
+  <div class="nr">
+    <div class="res" id="city"><span class="t">Місто:</span><button data-v="880">Одеса</button><button data-v="1310">Львів</button><button data-v="1340">Дніпро</button><button data-v="1550" aria-pressed="true">Київ</button><button data-v="1600">Харків</button><button data-v="1670">Суми</button><button data-v="1720">Чернігів</button></div>
+    <div class="load">
+      <div class="lpanel"><svg viewBox="0 0 220 150"><rect x="20" y="40" width="180" height="100" rx="4" fill="#1E3550" stroke="#9FB6C4" stroke-width="2"/><path d="M20 73h180M20 106h180M80 40v100M140 40v100" stroke="#3D5B78"/><rect id="lSnow" x="16" y="18" width="188" height="26" rx="10" fill="#fff" stroke="#D3E0E7"/></svg></div>
+      <div class="lnums">
+        <div><span>Характеристичне навантаження</span><b id="lPa">1550 Па</b></div>
+        <div><span>Вага снігу на 1 м²</span><b id="lKg">158 кг</b></div>
+        <div><span>На одній панелі 2 м²</span><b id="lPan">316 кг</b></div>
+      </div>
+    </div>
+    <div class="lbars">
+      <div class="lrow"><span>Сніг (приклад міста)</span><div><i id="lb1"></i></div></div>
+      <div class="lrow"><span>Панель: тиск спереду*</span><div><i id="lb2" style="background:#2FB36D">5400 Па</i></div></div>
+      <div class="lrow"><span>Панель: тиск ззаду*</span><div><i id="lb3" style="background:#8CC3D3">2400 Па</i></div></div>
+    </div>
+    <p class="src" style="margin-top:10px">* Типові паспортні значення механічного навантаження сучасних панелей. Вони діють лише за умови кріплення в зонах, указаних в інструкції з монтажу конкретної панелі. Значення для міст — довідкові з ДБН В.1.2-2:2006 (додаток Е); перед проєктуванням звіряйтеся з чинними нормами.</p>
+  </div>
+  <div class="cards" style="margin-top:18px">
+    <div class="card"><div class="pic" style="background:#E3F1F5;font-size:38px">🏔️</div><div><h3>Замети і кромки</h3><p>Біля парапетів, стін і внизу масиву снігу набирається більше, ніж «у середньому». Тут навантаження може бути в рази вищим.</p></div></div>
+    <div class="card"><div class="pic" style="background:#FCE8E4;font-size:38px">🔩</div><div><h3>Кріплення — за інструкцією</h3><p>Паспортні 5400 Па панель витримує лише при затисках у вказаних зонах і правильному кроці опор. Кріплення поза зонами — і допустиме навантаження падає.</p></div></div>
+    <div class="card"><div class="pic" style="background:#FFF3D6;font-size:38px">🏠</div><div><h3>Покрівля теж несе</h3><p>Панелі додають вагу і змінюють, як лежить сніг. Для великих масивів на старих дахах несучу здатність має перевірити конструктор.</p></div></div>
+    <div class="card"><div class="pic" style="background:#EAE4FB;font-size:38px">🧊</div><div><h3>Мікротріщини</h3><p>Під важким снігом скло і елементи прогинаються. Можуть з'явитися невидимі оком мікротріщини, які з часом знижують потужність.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t4"><div class="in">
+  <div class="head"><p class="eyebrow">Практика</p><h2>Чистити чи ні: можна і не можна</h2>
+  <p>Найчастіше сніг краще почекати. Якщо ж прибирати — то безпечно. Натисніть на кожну дію, щоб перевірити себе.</p></div>
+  <div class="sort" id="sort"></div>
+  <div class="info"><b>Про гарантію:</b> пошкодження скла чи покриття через неправильне чищення виробник панелей зазвичай не визнає гарантійним випадком. Перед чищенням загляньте в інструкцію виробника панелей.</div>
+</div></section>
+
+<section class="sec" id="t5"><div class="in">
+  <div class="task">
+    <div><span class="badge">🧮 Міні-задача 1</span>
+      <h3>Скільки важить сніг на панелі?</h3>
+      <p class="q">Снігове навантаження — <b>1550 Па</b>, тобто близько <b>158 кг на м²</b>. Площа панелі — <b>2 м²</b>. Скільки кілограмів снігу може лежати на одній панелі?</p>
+      <div class="ans"><input id="aIn" type="number" step="1" inputmode="decimal" placeholder="?" aria-label="Кілограми"><span class="u">кг</span><button class="chk" id="aChk">Перевірити</button></div>
+      <div class="tries" id="aTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="aFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div><div class="res2" id="aRes"></div></div>
+  </div>
+  <div class="task" style="margin-top:22px">
+    <div><span class="badge">🧮 Міні-задача 2</span>
+      <h3>Смужка снігу в альбомній орієнтації</h3>
+      <p class="q">Панель <b>475 Вт</b> з трьома байпас-діодами стоїть в <b>альбомній</b> орієнтації. Смужка снігу повністю закрила нижню з трьох ділянок. Яку потужність орієнтовно дасть панель у тих самих умовах сонця? Округліть до цілого.</p>
+      <div class="ans"><input id="bIn" type="number" step="1" inputmode="decimal" placeholder="?" aria-label="Вт"><span class="u">Вт</span><button class="chk" id="bChk">Перевірити</button></div>
+      <div class="tries" id="bTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="bFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div><div class="res2" id="bRes"></div></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t6"><div class="in">
+  <div class="quiz"><span class="qbadge">❓ Питання 1</span>
+    <h3>Чому вузька смужка снігу внизу панелі в книжковій орієнтації може майже зупинити її?</h3>
+    <div class="opts" id="opts1">
+      <button data-ok="0">Сніг охолоджує панель нижче робочої температури</button>
+      <button data-ok="1">Вона закриває всі три ділянки з байпас-діодами одночасно</button>
+      <button data-ok="0">Вода від снігу закорочує роз'єми</button>
+      <button data-ok="0">Інвертор вимикається, коли бачить сніг</button>
+    </div><div class="fb" id="q1Fb"></div></div>
+  <div class="quiz" style="margin-top:18px"><span class="qbadge">❓ Питання 2</span>
+    <h3>Як безпечніше прибрати сніг з панелей на одноповерховому будинку?</h3>
+    <div class="opts" id="opts2">
+      <button data-ok="0">Полити теплою водою, щоб швидко розтанув</button>
+      <button data-ok="0">Залізти на дах і зішкребти металевою лопатою</button>
+      <button data-ok="1">З землі телескопічною щіткою з м'якою насадкою, не торкаючись льоду</button>
+      <button data-ok="0">Розбити кірку льоду молотком</button>
+    </div><div class="fb" id="q2Fb"></div></div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div class="rem"><h2>Запам'ятай</h2><ul>
+    <li>Сніг здебільшого сходить сам. Що крутіший кут, то швидше; на 35° і більше — за години сонця.</li>
+    <li>Смужка снігу внизу книжкової панелі закриває всі три ділянки з байпас-діодами. Альбомна орієнтація втрачає менше.</li>
+    <li>Сніг важкий: у Києві близько 158 кг на м², на одній панелі — понад 300 кг.</li>
+    <li>Паспортні 5400/2400 Па панель витримує лише при кріпленні в зонах з інструкції.</li>
+    <li>Чистити — з землі, м'якою щіткою. Без гарячої води, металу, ударів і прогулянок по панелях.</li>
+  </ul></div>
+  <div class="next"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#5895A7" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l4 4-4 4"/></svg>
+  <div><b>Далі — обігрів панелей</b><br><span>Реверсний струм, нагрівальні плівки, скільки енергії це коштує і коли окупається.</span></div></div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+const {$,R}=RZ;RZ.count('heroNum',1550);
+/* кут */
+const TX={10:'сніг може лежати днями, поки не розтане',20:'сходить повільно, валик внизу тримається довго',35:'сніг сходить за кілька годин сонця',50:'сніг майже не затримується'};
+let ang=35;
+function setTilt(a){ang=a;document.querySelectorAll('#tilt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==a?'true':'false'));
+  $('tiltG').setAttribute('transform','translate(150,230) rotate(-'+a+')');$('tiltTxt').textContent='Кут '+a+'°';$('tiltSub').textContent=TX[a];
+  const s=$('snowL');s.classList.remove('go');s.style.transform='';$('pile').setAttribute('opacity','0');}
+document.querySelectorAll('#tilt button').forEach(b=>b.onclick=()=>setTilt(+b.dataset.v));
+$('sunBtn').onclick=()=>{const s=$('snowL');setTilt(ang);requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(ang<=10){s.style.transition='opacity 3s';s.style.opacity='.55';$('tiltSub').textContent='сніг підтанув, але лежить: кут замалий';setTimeout(()=>{s.style.opacity='';s.style.transition=''},3200);return}
+  const dist=ang>=35?-300:-120;s.style.transform='translateX('+dist+'px)';if(ang>=35)s.classList.add('go');
+  if(ang>=35)setTimeout(()=>$('pile').setAttribute('opacity','1'),400);
+  $('tiltSub').textContent=ang>=35?'сніг з’їхав — і впав під панелі. Тут не має бути людей!':'сніг зсунувся, але валик лишився біля рамки';}))};
+/* байпас-діоди */
+const SV=$('bpSvg');
+function drawBp(o){let h='<rect width="460" height="290" fill="#F4F8FA"/>';
+  const land=o==='l';const W=land?330:170,H=land?170:300*0.85,x0=(460-W)/2,y0=land?40:14;const rows=land?6:12,cols=land?12:6;
+  const cw=W/cols,ch=H/rows;
+  // ділянки: вздовж довгої сторони
+  const col=['#2B4E68','#24455D','#1E3C52'];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){let sec;if(land){sec=Math.floor(r/2)}else{sec=Math.floor(c/2)}
+    const snow=r===rows-1;h+=`<rect x="${x0+c*cw+1}" y="${y0+r*ch+1}" width="${cw-2}" height="${ch-2}" rx="1.5" fill="${col[sec]}" ${snow?'':''}/>`}
+  // межі ділянок
+  if(land){for(let k=1;k<3;k++)h+=`<line x1="${x0}" y1="${y0+k*2*ch}" x2="${x0+W}" y2="${y0+k*2*ch}" stroke="#F2B134" stroke-width="2" stroke-dasharray="5 4"/>`}
+  else{for(let k=1;k<3;k++)h+=`<line x1="${x0+k*2*cw}" y1="${y0}" x2="${x0+k*2*cw}" y2="${y0+H}" stroke="#F2B134" stroke-width="2" stroke-dasharray="5 4"/>`}
+  if(o==='h')h+=`<line x1="${x0}" y1="${y0+H/2}" x2="${x0+W}" y2="${y0+H/2}" stroke="#fff" stroke-width="3"/>`;
+  h+=`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="none" stroke="#9FB6C4" stroke-width="3"/>`;
+  h+=`<rect x="${x0-4}" y="${y0+H-ch-2}" width="${W+8}" height="${ch+8}" rx="8" fill="#fff" opacity=".96"/>`;
+  // діоди
+  const lab=land?['ділянка 1','ділянка 2','ділянка 3 — під снігом, діод обходить']:['1','2','3'];
+  if(land){for(let k=0;k<3;k++){h+=`<text x="${x0+W+10}" y="${y0+k*2*ch+ch+4}" font-size="11.5" fill="${k===2?'#B4291B':'#557080'}" font-family="IBM Plex Sans,Arial">${k===2?'⤼ обхід':'працює'}</text>`}}
+  else{for(let k=0;k<3;k++)h+=`<text x="${x0+k*2*cw+cw}" y="${y0-2+ (y0>12?0:10)}" text-anchor="middle" font-size="11" fill="#F2B134" font-family="IBM Plex Sans,Arial"></text>`}
+  h+=`<text x="230" y="${land?250:283}" text-anchor="middle" font-size="13" fill="#557080" font-family="IBM Plex Sans,Arial">${o==='p'?'смужка зачіпає всі три ділянки — панель майже стоїть':o==='h'?'нижня половина затінена, верхня працює':'затінена лише нижня ділянка — працюють дві з трьох'}</text>`;
+  SV.innerHTML=h;
+  $('bpP').textContent=o==='p'?'≈ 0–30 Вт':o==='h'?'≈ 240 Вт':'≈ 317 Вт';}
+document.querySelectorAll('#orient button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#orient button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');drawBp(b.dataset.v)});
+drawBp('p');
+/* навантаження */
+function setCity(pa){document.querySelectorAll('#city button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==pa?'true':'false'));
+  const kg=Math.round(pa/9.81);$('lPa').textContent=pa+' Па';$('lKg').textContent=kg+' кг';$('lPan').textContent=Math.round(kg*2)+' кг';
+  const lb=$('lb1');lb.style.width=(pa/5400*100)+'%';lb.textContent=pa+' Па';
+  const s=$('lSnow');const h=10+pa/1720*30;s.setAttribute('height',h);s.setAttribute('y',44-h);}
+document.querySelectorAll('#city button').forEach(b=>b.onclick=()=>setCity(+b.dataset.v));RZ.onView($('lb1'),()=>setCity(1550));
+/* можна / не можна */
+const A=[[1,'Почекати сонця і відлиги','Найбезпечніший варіант: на нахилених панелях сніг здебільшого сходить сам.'],
+ [0,'Полити панелі гарячою водою','Різкий перепад температури може тріснути загартоване скло. До того ж вода замерзне кіркою.'],
+ [1,'Телескопічна щітка з м’якою насадкою з землі','Так можна прибрати сніг з нижніх рядів, не лізучи на дах і не дряпаючи скло.'],
+ [0,'Металева лопата або скребок','Дряпає скло й антивідблискове покриття. Подряпини знижують генерацію і можуть зняти гарантію.'],
+ [0,'Збивати лід ударами','Удари створюють мікротріщини в елементах, навіть якщо скло вціліло.'],
+ [1,'Огляд після сильного снігопаду','Перевірити здалеку: чи не просіли кріплення, чи немає зламаних панелей і обірваних кабелів.'],
+ [0,'Ходити по панелях, щоб дістати верхній ряд','По панелях ходити не можна ніколи: прогин ламає елементи. Взимку ще й дуже слизько.'],
+ [1,'Роботи на даху — лише навченим людям зі страховкою','Падіння з засніженого даху — реальна небезпека. Без страхувального обладнання на дах не лізуть.']];
+const so=$('sort');A.forEach(a=>{const b=document.createElement('button');b.innerHTML='<b>'+a[1]+'</b><em>'+(a[0]?'✔ Можна':'✕ Не можна')+'</em><span>'+a[2]+'</span>';b.querySelector('em').style.display='none';
+  b.onclick=()=>{b.classList.add(a[0]?'ok':'no');b.querySelector('em').style.display='block'};so.appendChild(b)});
+/* задачі */
+RZ.task('a',316,{h1:'Помножте вагу на квадратний метр на площу панелі: 158 × 2.',h2:'158 × 2 = ? Перечитайте розділ «Снігове навантаження» перед останньою спробою.',ok:'Так! Близько 316 кг — як четверо дорослих на одній панелі.'},()=>{$('aRes').innerHTML='1550 Па ÷ 9,81 ≈ 158 кг/м²<br>158 × 2 м² ≈ <b>316 кг</b><br><span style="color:var(--muted)">Тому кріплення роблять строго за інструкцією, а біля заметів закладають запас.</span>'},3);
+RZ.task('b',317,{h1:'Діод обходить затінену ділянку. Скільки ділянок з трьох лишилося працювати?',h2:'Працюють 2 з 3 ділянок: 475 × 2 ÷ 3 = ? Перечитайте розділ про байпас-діоди.',ok:'Правильно! Близько 317 Вт — дві третини потужності.'},()=>{$('bRes').innerHTML='Працюють 2 ділянки з 3<br>475 × 2/3 ≈ <b>317 Вт</b><br><span style="color:var(--muted)">У книжковій орієнтації та сама смужка закрила б усі три ділянки — і панель дала б майже нуль.</span>'},3);
+RZ.quiz('opts1','q1Fb','Так. Ділянки йдуть уздовж довгої сторони, і нижня смужка закриває кінці всіх трьох.','Ні. Справа в байпас-діодах: смужка закриває всі три ділянки одночасно.');
+RZ.quiz('opts2','q2Fb','Правильно: з землі, м’якою насадкою, без льоду і без даху.','Ні. Гаряча вода, метал і удари шкодять панелям. Безпечно — з землі м’якою щіткою.');
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

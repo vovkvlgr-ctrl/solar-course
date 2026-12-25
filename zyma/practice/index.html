@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Практична робота · Зимовий аудит</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+.tzbox{background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(24,48,62,.1);overflow:hidden}
+.tzh{background:var(--navy);color:#fff;padding:14px 20px;font-family:var(--display);font-weight:600;font-size:18px}
+.tzg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.tzg div{background:var(--card);padding:14px 18px;display:flex;flex-direction:column;gap:4px}
+.tzg b{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--terra)}
+.tzg span{font-size:15.5px}
+.pbar{height:10px;border-radius:5px;background:#D3E0E7;overflow:hidden;margin-bottom:20px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--terra));transition:width .5s}
+.pst{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(24,48,62,.1);margin-bottom:18px;animation:pin .5s both}
+.pst.done{opacity:.75}
+.pst .n{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--violet);background:#EEE8FD;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.pst h3{font-size:22px;margin-bottom:8px}
+.pst .q{font-size:16.5px;margin-bottom:6px}
+.pst .hint{font-size:14.5px;color:var(--muted)}
+.pst .ans{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.pst input{font:inherit;font-size:22px;font-family:var(--mono);width:150px;padding:10px 12px;border:2px solid var(--line);border-radius:10px}
+.pst .opts{margin-top:14px}
+.pst .expl{margin-top:12px;background:#F4F8FA;border-radius:12px;padding:12px 14px;font-size:15.5px;display:none}
+.pst .expl.show{display:block;animation:pin .4s both}
+.pst .nxt{margin-top:12px;border:0;cursor:pointer;background:var(--navy);color:#fff;font-weight:700;font-size:16px;padding:12px 20px;border-radius:10px}
+.spec{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(24,48,62,.1);display:flex;flex-direction:column;gap:16px}
+.spec pre{margin:0;background:#F4F8FA;border:1px dashed var(--line);border-radius:12px;padding:18px;font-family:var(--mono);font-size:14px;line-height:1.6;white-space:pre-wrap}
+.score{display:flex;gap:16px;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:16px 20px}
+.score b{font-family:var(--display);font-size:44px;color:var(--amber)}
+.again{cursor:pointer;border:2px solid var(--line);background:#F6FAFC;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px}
+@media (max-width:800px){.tzg{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body data-lesson="P">
+<div class="top"><div class="in">
+  <div class="crs">Сонячна станція взимку · <b>Практична робота</b></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Практична робота · Зимовий аудит</p>
+      <h1>Перевірте станцію <span>перед зимою</span></h1>
+      <p class="lead">Власник будинку під Києвом готує станцію до першої зими. Ви перевірите все, що вивчили: напругу стрингу на морозі, зимову генерацію, сніг на пологому даху, розміщення акумулятора, резерв заряду і доцільність обігріву. Наприкінці отримаєте акт зимового аудиту.</p>
+      <div class="chips"><span>⏱ 25–30 хвилин</span><span>🧭 8 кроків</span><span>📋 акт зимового аудиту</span></div>
+    </div>
+    <div class="count">
+      <div class="lbl">Пройдено кроків</div>
+      <div class="num" id="heroNum">0</div>
+      <div class="unit">з 8</div>
+      <div class="sub" id="heroSub">почніть з даних об'єкта нижче</div>
+    </div>
+  </div>
+</header>
+
+<section class="sec"><div class="in">
+  <div class="tzbox">
+    <div class="tzh">📄 Дані об'єкта</div>
+    <div class="tzg">
+      <div><b>Об'єкт</b><span>Приватний будинок під Києвом, мінімальна температура в регіоні −25 °C</span></div>
+      <div><b>Дах</b><span>Південний скат, нахил 15°, під скатом — доріжка до гаража</span></div>
+      <div><b>Панелі</b><span>12 × AIKO A475-MAH54Mw: 475 Вт, Voc 41,24 В, Vmp 34,8 В. Коефіцієнт напруги для задачі: −0,25 %/°C</span></div>
+      <div><b>Інвертор</b><span>Deye SUN-5K-SG03LP1-EU: 2 MPPT, діапазон MPPT 150–425 В, макс. вхід 500 В</span></div>
+      <div><b>Акумулятор</b><span>LiFePO₄ 10,24 кВт·год без підігріву. Планують поставити в неопалюваному гаражі (взимку до −15 °C)</span></div>
+      <div><b>Побажання власника</b><span>«Хочу всі 12 панелей одним стрингом. Під час відключень потрібно 0,5 кВт на 6 годин. І, може, підігрів панелей?»</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt"><div class="in">
+  <div class="pbar"><i id="pb"></i></div>
+  <div id="steps"></div>
+</div></section>
+
+<section class="sec" id="final" hidden><div class="in">
+  <div class="head"><p class="eyebrow">Результат</p><h2>Акт зимового аудиту</h2></div>
+  <div class="spec">
+    <div class="score" id="score"></div>
+    <pre id="specText"></pre>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="chk" id="cpy">📋 Скопіювати акт</button><button class="again" id="restart">↺ Пройти ще раз</button></div>
+  </div>
+  <div class="next" style="justify-content:space-between;flex-wrap:wrap"><div><b>Далі — фінальний тест</b><br><span>15 питань за всім курсом. Тест проходить окремим уроком у Kwiga.</span></div><button type="button" class="rz-btn-test" data-rz-test>Перейти до фінального тесту →</button></div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+const {$}=RZ;
+const S=[
+ {t:'num',h:'Напруга панелі на морозі',q:'Порахуйте напругу холостого ходу однієї панелі при −25 °C. Округліть до десятих.',hint:'Voc(T) = Voc · (1 + β · (T − 25)), β = −0,0025.',a:46.4,u:'В',tol:0.15,
+  h1:'Не зовсім. Різниця температур −25 − 25 = −50, β у частках −0,0025.',h2:'Остання спроба: 41,24 × (1 + 0,125) = ?',
+  ex:'41,24 × (1 + (−0,0025) × (−50)) = 41,24 × 1,125 = <b>46,4 В</b>.',spec:'Voc панелі при −25 °C: 46,4 В (паспортна 41,24 В)'},
+ {t:'num',h:'Стринг з 12 панелей',q:'Власник хоче всі 12 панелей одним стрингом. Яка буде напруга стрингу морозного ранку? Округліть до цілого.',a:557,u:'В',tol:2,
+  h1:'Не зовсім. Помножте напругу однієї панелі на морозі на кількість панелей.',h2:'Остання спроба: 46,4 × 12 = ?',
+  ex:'46,4 × 12 ≈ <b>557 В</b>. Це більше за максимальні 500 В інвертора. За паспортною напругою (41,24 × 12 = 495 В) здавалося б, що все гаразд — саме так і палять входи.',spec:'Один стринг 12 панелей: 557 В при −25 °C > 500 В — НЕ ДОПУСКАЄТЬСЯ'},
+ {t:'opt',h:'Що робити зі стрингом?',q:'557 В більше за 500 В. Як правильно підключити 12 панелей до цього інвертора?',o:['Залишити: морози −25 °C бувають рідко','Два стринги по 6 панелей на два MPPT','Додати 13-ту панель для симетрії','Рахувати за −10 °C, тоді влізе'],a:1,
+  ex:'Два стринги по 6: 6 × 46,4 = <b>278 В</b> узимку — з великим запасом до 500 В. Влітку: 6 × 34,8 ≈ 209 В, у спеку на 10–13 % менше ≈ 184 В — вище нижньої межі MPPT 150 В. Обидві перевірки пройдено.',spec:'Рішення: 2 стринги × 6 панелей на MPPT1 і MPPT2 (≈ 278 В взимку, ≈ 184 В у спеку)'},
+ {t:'num',h:'Зимова генерація',q:'Кожен кіловат панелей у грудні дає в середньому 26 кВт·год. Скільки орієнтовно виробить станція за грудень? Округліть до цілого.',a:148,u:'кВт·год',tol:1.5,
+  h1:'Не зовсім. Спершу потужність станції: 12 × 0,475 кВт.',h2:'Остання спроба: 5,7 кВт × 26 = ?',
+  ex:'12 × 0,475 = 5,7 кВт; 5,7 × 26 ≈ <b>148 кВт·год</b> за грудень, тобто близько 5 кВт·год на день у середньому. Скажіть це власнику заздалегідь, щоб не було розчарування.',spec:'Очікувана генерація в грудні: ≈ 148 кВт·год (≈ 5 кВт·год/день у середньому)'},
+ {t:'opt',h:'Сніг на даху 15°',q:'Дах пологий — 15°, а під скатом доріжка до гаража. Що чесно сказати власнику?',o:['Сніг сходитиме сам за кілька годин сонця','Сніг може лежати днями; генерація в цей час близька до нуля. Не лізти на дах, прибирати лише з землі м’якою щіткою, під скатом — снігозатримувачі','Щоранку чистити панелі металевим скребком','Поливати панелі теплою водою після снігопаду'],a:1,
+  ex:'На 15° сніг тримається довго. Безпечні дії: чекати, за можливості чистити з землі м’якою щіткою, поставити снігозатримувачі над доріжкою — лавина з панелей небезпечна.',spec:'Сніг: дах 15°, сніг лежатиме довго; чистити лише з землі м’якою щіткою; снігозатримувачі над доріжкою'},
+ {t:'opt',h:'Акумулятор у гаражі',q:'Звичайний LiFePO₄ без підігріву планують у гараж, де взимку до −15 °C. Ваша рекомендація?',o:['Залишити: LiFePO₄ не боїться холоду','Перенести в опалюване приміщення або замінити на батарею з підігрівом','Утеплити щільною коробкою і ковдрою','Вимкнути низькотемпературний захист у BMS'],a:1,
+  ex:'Нижче 0 °C BMS заблокує заряд, а ємність на −15 °C буде близько половини. Найкраще — <b>опалюване приміщення</b>. Якщо ні — батарея з підігрівом, наприклад Dyness DL5.0C.',spec:'Акумулятор: перенести в опалюване приміщення (або батарея з підігрівом, напр. Dyness DL5.0C)'},
+ {t:'num',h:'Резерв заряду на зиму',q:'Під час відключення потрібно 0,5 кВт на 6 годин. Батарея 10,24 кВт·год. Який мінімальний резерв заряду у відсотках? Округліть до цілого.',a:29,u:'%',tol:1,
+  h1:'Не зовсім. Енергія на відключення: 0,5 кВт × 6 год.',h2:'Остання спроба: 3 ÷ 10,24 × 100 = ?',
+  ex:'0,5 × 6 = 3 кВт·год; 3 ÷ 10,24 ≈ <b>29 %</b>. З запасом у застосунку ставимо мінімальний заряд 35 % на зимовий період.',spec:'Резерв SOC на зиму: розрахунок 29 %, встановити 35 %'},
+ {t:'opt',h:'Підігрів панелей?',q:'Власник питає про підігрів панелей. Що відповісти?',o:['Обов’язково: без підігріву взимку станція не працює','Не за замовчуванням: спершу альбомна орієнтація при монтажі. Обігрів — лише сумісне рішення з дозволом виробника панелей і позитивним енергобалансом','Зробимо реверс від лабораторного блока живлення','Ні, бо на морозі панелі все одно не генерують'],a:1,
+  ex:'На пологому даху обігрів теоретично може мати сенс, але лише як сертифіковане рішення, сумісне з обладнанням і дозволене виробником, і коли баланс «витрати / виграш» позитивний. Саморобний реверс — ризик для панелей і гарантії.',spec:'Обігрів панелей: не рекомендовано без сумісного сертифікованого рішення; розглянути альбомну орієнтацію'}];
+let cur=0,pts=0,first=0;const res=[];
+function render(){const box=$('steps');box.innerHTML='';
+  for(let i=0;i<=cur&&i<S.length;i++){const s=S[i];const el=document.createElement('div');el.className='pst'+(i<cur?' done':'');el.id='st'+i;
+    let inner='<span class="n">Крок '+(i+1)+' з '+S.length+'</span><h3>'+s.h+'</h3><p class="q">'+s.q+'</p>'+(s.hint?'<p class="hint">'+s.hint+'</p>':'');
+    if(s.t==='num')inner+='<div class="ans"><input id="in'+i+'" type="number" step="any" inputmode="decimal" placeholder="?" aria-label="Відповідь"><span class="u">'+s.u+'</span><button class="chk" id="ck'+i+'">Перевірити</button></div>';
+    else{if(!s.ord)s.ord=s.o.map((o,j)=>j).sort(()=>Math.random()-.5);inner+='<div class="opts" id="op'+i+'">'+s.ord.map(j=>'<button data-j="'+j+'">'+s.o[j]+'</button>').join('')+'</div>'}
+    inner+='<div class="tries" id="tr'+i+'"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="fb'+i+'"></div><div class="expl'+(i<cur?' show':'')+'" id="ex'+i+'">'+s.ex+'</div>'+(i===cur?'<button class="nxt" id="nx'+i+'" hidden>'+(i===S.length-1?'Отримати специфікацію →':'Далі →')+'</button>':'');
+    el.innerHTML=inner;box.appendChild(el);if(i<cur){el.querySelectorAll('input,button').forEach(x=>x.disabled=true);if(res[i]&&s.t==='num')el.querySelector('input').value=s.a}}
+  bind(cur);$('pb').style.width=(cur/S.length*100)+'%';$('heroNum').textContent=cur;}
+function bind(i){if(i>=S.length)return;const s=S[i];let tries=0,done=false;const dots=[...document.querySelectorAll('#tr'+i+' i')];
+  const fb=(c,t)=>{const f=$('fb'+i);f.className='fb show '+c;f.innerHTML=t};
+  const finish=ok=>{done=true;res[i]=ok;if(ok){pts+=tries===0?1:0.5;if(tries===0)first++}$('ex'+i).classList.add('show');const n=$('nx'+i);n.hidden=false;n.onclick=()=>{cur++;if(cur>=S.length){render();final()}else{render();$('st'+cur).scrollIntoView({behavior:'smooth',block:'start'})}};
+    document.querySelectorAll('#st'+i+' input, #st'+i+' .chk, #op'+i+' button').forEach(x=>x.disabled=true)};
+  const wrong=()=>{tries++;dots.forEach((d,k)=>d.classList.toggle('used',k<tries));if(tries>=3){fb('rev','Подивіться пояснення нижче.');finish(false)}else fb('bad',s.t==='num'?(tries===1?s.h1:s.h2):(tries===1?'Не так. Подумайте ще раз.':'Остання спроба. Перечитайте технічне завдання.'))};
+  if(s.t==='num'){const go=()=>{if(done)return;const v=parseFloat(String($('in'+i).value).replace(',','.'));if(isNaN(v)){fb('bad','Введіть число.');return}if(Math.abs(v-s.a)<=s.tol){fb('ok','✅ Правильно!');finish(true)}else wrong()};$('ck'+i).onclick=go;$('in'+i).addEventListener('keydown',e=>{if(e.key==='Enter')go()})}
+  else document.querySelectorAll('#op'+i+' button').forEach(b=>b.onclick=()=>{if(done)return;const j=+b.dataset.j;if(j===s.a){b.classList.add('ok');fb('ok','✅ Правильно!');finish(true)}else{b.classList.add('no');wrong()}})}
+function final(){$('final').hidden=false;$('pb').style.width='100%';$('heroNum').textContent=S.length;$('heroSub').textContent='практичну роботу завершено';
+  const pc=Math.round(pts/S.length*100);
+  $('score').innerHTML='<b>'+pc+' %</b><span>З першої спроби: '+first+' з '+S.length+'. '+(pc>=80?'Відмінно — ви готові до реальних проєктів.':'Перегляньте уроки, де були помилки, і спробуйте ще раз.')+'</span>';
+  $('specText').textContent='АКТ ЗИМОВОГО АУДИТУ СЕС · ПРИВАТНИЙ БУДИНОК\n\n'+S.map((s,i)=>(i+1)+'. '+s.spec).join('\n')+'\n\nЗагальне: перевірити кріплення і роз’єми восени, оновити прошивку, дозволити заряд від мережі; власнику — не лізти на дах і не лити воду на панелі.';
+  $('final').scrollIntoView({behavior:'smooth'})}
+$('cpy').onclick=()=>{const t=$('specText').textContent;const ok=()=>$('cpy').textContent='✅ Скопійовано';if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,sel);else sel()};
+function sel(){const r=document.createRange();r.selectNodeContents($('specText'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('cpy').textContent='Текст виділено — Ctrl+C'}
+$('restart').onclick=()=>{S.forEach(x=>delete x.ord);cur=0;pts=0;first=0;res.length=0;$('final').hidden=true;render();$('steps').scrollIntoView({behavior:'smooth'})};
+render();
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

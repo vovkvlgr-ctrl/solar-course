@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Урок 5 · Акумулятори, інвертор і експлуатація</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+.batt{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center;margin-top:14px}
+.bsvg{width:100%;height:auto;display:block}
+#bLvl{transition:width .7s,fill .5s}#bHeat{transition:opacity .5s}
+.bst{display:flex;flex-direction:column;gap:8px}
+.bst div{display:flex;justify-content:space-between;gap:10px;background:#F4F8FA;border-radius:10px;padding:10px 12px}
+.bst span{font-size:14px;color:var(--muted)}
+.bst b{font-size:15px}
+.bst b.y{color:#1D6A41}.bst b.n{color:#B4291B}.bst b.w{color:#8A5A00}
+.bnote{margin-top:12px;font-size:15px;background:#FFF6E0;border-radius:10px;padding:12px 14px;border-left:4px solid var(--amber)}
+.steps4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.s4{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(24,48,62,.07);display:flex;flex-direction:column;gap:4px;animation:pin .5s both}
+.s4:nth-child(2){animation-delay:.15s}.s4:nth-child(3){animation-delay:.3s}.s4:nth-child(4){animation-delay:.45s}
+.s4 i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-family:var(--display);background:var(--terra);color:#fff}
+.s4 b{font-family:var(--display);font-size:17px;margin-top:6px}.s4 span{font-size:14.5px;color:var(--muted)}
+.ready{display:flex;align-items:center;gap:14px}
+.rbar{flex:1;height:22px;border-radius:11px;background:#E3ECF1;overflow:hidden}
+.rbar i{display:block;height:100%;width:0;border-radius:11px;background:linear-gradient(90deg,#F2B134,#2FB36D);transition:width .5s}
+.ready b{font-family:var(--display);font-size:26px;color:var(--navy);min-width:70px;text-align:right}
+.wlist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.wlist button{cursor:pointer;text-align:left;display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);background:#F8FBFC;border-radius:12px;padding:12px 14px;font:inherit;font-size:15.5px;color:var(--ink);transition:all .2s}
+.wlist button i{flex:0 0 24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;background:#fff}
+.wlist button[aria-pressed="true"]{border-color:var(--green);background:#EAF7EF}
+.wlist button[aria-pressed="true"] i{background:var(--green);border-color:var(--green)}
+@media(max-width:860px){.batt{grid-template-columns:1fr}.bsvg{max-width:220px}.wlist,.steps4{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body data-lesson="5">
+<div class="top"><div class="in">
+  <div class="crs">Сонячна станція взимку · <b>Урок 5 з 5</b></div>
+  <div class="prog" aria-label="Урок 5 з 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Урок 5 · Акумулятори, інвертор і експлуатація</p>
+      <h1>Сонце є, а акумулятор <span>не заряджається</span></h1>
+      <p class="lead">Акумулятор у неопалюваному гаражі, мороз −10 °C, ясний день — а заряду нуль. Це не поломка: так спрацював захист. Розберемо, як холод впливає на LiFePO₄ та інвертор, навіщо батареї з підігрівом і як підготувати станцію до зими за чек-листом.</p>
+      <div class="chips"><span>⏱ 35 хвилин</span><span>📖 теорія</span><span>🌡️ де стоїть батарея</span><span>✅ зимовий чек-лист</span><span>🧮 2 задачі</span><span>❓ 2 питання</span></div>
+    </div>
+    <div class="count">
+      <div class="lbl">Звичайний LiFePO₄ блокує заряд при температурі нижче</div>
+      <div class="num" id="heroNum">0</div>
+      <div class="unit">°C</div>
+      <div class="sub">розряд зазвичай дозволено до −20 °C</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Зміст уроку"><div class="in">
+  <a href="#t1">1. LiFePO₄ на морозі</a>
+  <a href="#t2">2. Батареї з підігрівом</a>
+  <a href="#t3">3. Інвертор узимку</a>
+  <a href="#t4">4. Налаштування на зиму</a>
+  <a href="#t5">5. Зимовий чек-лист</a>
+  <a href="#t6">6. Задачі</a>
+  <a href="#t7">7. Перевір себе</a>
+</div></nav>
+
+<section class="sec" id="t1"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 1</p><h2>LiFePO₄ на морозі</h2>
+  <p>Літій-залізо-фосфатні акумулятори добре переносять цикли й тепло, але не люблять заряд на холоді.</p></div>
+  <div class="theory">
+    <div class="tx">
+      <p><b>Заряд нижче 0 °C небезпечний.</b> На холоді іони літію не встигають входити в анод і осідають на його поверхні металевим літієм. Це називають <b>літієвим осадженням</b> (lithium plating). Воно назавжди зменшує ємність, а в гіршому разі утворює голчасті кристали, які можуть пробити сепаратор між електродами.</p>
+      <p><b>Тому BMS блокує заряд.</b> Типові пороги: заряд припиняється біля 0 °C, розряд — біля −20 °C. Точні значення — у паспорті конкретної батареї.</p>
+      <p><b>Ємність на холоді менша.</b> Орієнтовно: при 0 °C акумулятор віддає 70–80 % номінальної ємності, а близько −18 °C — лише 45–50 %.</p>
+      <div class="info"><b>Важливо:</b> мова про температуру <b>елементів</b>, а не повітря. Батарея, яка працює під навантаженням, трохи гріється сама, а холодна батарея в неопалюваному гаражі може довго лишатися нижче нуля навіть після відлиги.</div>
+    </div>
+    <div class="nr">
+      <div style="font-weight:700;margin-bottom:10px">Де стоїть акумулятор?</div>
+      <div class="res" id="loc"><button data-v="20" aria-pressed="true">🏠 Будинок +20 °C</button><button data-v="8">🧱 Підвал +8 °C</button><button data-v="-5">🚗 Гараж −5 °C</button><button data-v="-15">🌨️ Навіс надворі −15 °C</button></div>
+      <div class="res" id="btype" style="margin-top:10px"><span class="t">Батарея:</span><button data-v="std" aria-pressed="true">звичайна</button><button data-v="heat">з підігрівом</button></div>
+      <div class="batt">
+        <svg viewBox="0 0 200 120" class="bsvg"><rect x="20" y="15" width="150" height="90" rx="12" fill="#18303E" stroke="#5895A7" stroke-width="3"/><rect x="170" y="45" width="12" height="30" rx="3" fill="#5895A7"/><rect id="bLvl" x="30" y="25" width="130" height="70" rx="7" fill="#2FB36D"/><text id="bPct" x="95" y="68" text-anchor="middle" fill="#fff" font-size="22" font-weight="800" font-family="Rubik,Arial">100 %</text><g id="bHeat" opacity="0"><path d="M40 112 q6 -8 0 -16 q-6 -8 0 -16" stroke="#FF6B5B" stroke-width="3" fill="none"/><path d="M95 112 q6 -8 0 -16 q-6 -8 0 -16" stroke="#FF6B5B" stroke-width="3" fill="none"/><path d="M150 112 q6 -8 0 -16 q-6 -8 0 -16" stroke="#FF6B5B" stroke-width="3" fill="none"/></g></svg>
+        <div class="bst">
+          <div><span>Заряд від сонця</span><b id="sCh">✔ дозволено</b></div>
+          <div><span>Розряд</span><b id="sDis">✔ дозволено</b></div>
+          <div><span>Доступна ємність</span><b id="sCap">≈ 100 %</b></div>
+        </div>
+      </div>
+      <div class="bnote" id="bNote"></div>
+    </div>
+  </div>
+  <p class="src">Пороги й відсотки орієнтовні (дані виробників LiFePO₄-акумуляторів). Для своєї батареї дивіться паспорт: робочі температури заряду й розряду вказані окремо.</p>
+</div></section>
+
+<section class="sec alt" id="t2"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 2</p><h2>Батареї з підігрівом</h2>
+  <p>Якщо батарею не можна поставити в тепло, обирають модель із вбудованим підігрівом.</p></div>
+  <div class="theory">
+    <div class="tx">
+      <p><b>Як працює підігрів.</b> BMS бачить, що елементи холодні, і, коли з'являється енергія для заряду (від сонця чи мережі), спершу спрямовує її на нагрівальні пластини. Коли елементи прогріються приблизно до +5…+10 °C, нагрів вимикається і починається звичайний заряд.</p>
+      <p><b>Підігрів теж споживає енергію.</b> У короткий зимовий день частина і так невеликої генерації піде на нагрів. Тому навіть батарею з підігрівом краще ставити в місце, де не дуже холодно.</p>
+      <p><b>Налаштуйте зв'язку з інвертором.</b> Буває, що на холоді BMS повідомляє інвертору «струм заряду 0 А», і нагріву нема від чого запуститися. Як саме працює підігрів у зв'язці з вашим інвертором, уточнюйте в документації або у постачальника батареї.</p>
+    </div>
+    <div class="steps4">
+      <div class="s4"><i>1</i><b>Холодно, −10 °C</b><span>Заряд заблоковано, BMS чекає енергії</span></div>
+      <div class="s4"><i>2</i><b>Зійшло сонце</b><span>Енергія йде на нагрівальні пластини</span></div>
+      <div class="s4"><i>3</i><b>Елементи +5…+10 °C</b><span>Нагрів вимикається</span></div>
+      <div class="s4"><i>4</i><b>Звичайний заряд</b><span>Батарея заряджається безпечно</span></div>
+    </div>
+  </div>
+  <div class="vars" style="margin-top:20px">
+    <div class="var">
+      <div class="vp" style="background:linear-gradient(135deg,#DA532C,#B23E1B)"><span class="n">з підігрівом</span><svg width="140" height="110" viewBox="0 0 140 110"><rect x="18" y="16" width="104" height="80" rx="10" fill="#F4F7F9"/><g fill="#2FB36D"><rect x="30" y="60" width="80" height="14" rx="3"/><rect x="30" y="42" width="80" height="14" rx="3"/><rect x="30" y="24" width="80" height="14" rx="3" opacity=".45"/></g><path d="M40 104 q5 -6 0 -12 M70 104 q5 -6 0 -12 M100 104 q5 -6 0 -12" stroke="#fff" stroke-width="3" fill="none"/></svg></div>
+      <div class="vb"><h3>Акумулятори з вбудованим підігрівом</h3>
+        <p>Для гаражів, неопалюваних технічних приміщень і місць, де взимку буває нижче нуля.</p>
+        <div class="eq"><div class="h">Приклади на viatec.ua</div><ul>
+          <li><a href="https://viatec.ua/product/dyness-dl5-0-pidigriv" target="_blank" rel="noopener"><b>Dyness DL5.0C</b><span>51,2 В, 5,12 кВт·год, підігрів, Wi-Fi</span></a></li>
+          <li><a href="https://viatec.ua/product/dyness-dl5-0c-pro" target="_blank" rel="noopener"><b>Dyness DL5.0C PRO</b><span>51,2 В, 5,12 кВт·год, підігрів, робоча −20…+50 °C</span></a></li>
+          <li><a href="https://viatec.ua/product/Dyness-Power-brick-plus-314" target="_blank" rel="noopener"><b>Dyness PowerBrick Plus</b><span>51,2 В, 16,08 кВт·год, підігрів</span></a></li>
+          <li><a href="https://viatec.ua/product/modul-accumuliatornii-stack100-s51100-99-10040384" target="_blank" rel="noopener"><b>Dyness Stack100 S51100</b><span>модуль 51,2 В 100 А·год, підігрів</span></a></li>
+          <li><a href="https://viatec.ua/product/Ritar-HV512V100AH512KWH-99-00021917" target="_blank" rel="noopener"><b>Ritar LFP51.2V100Ah-HV</b><span>модуль високовольтної батареї, вбудований підігрів</span></a></li>
+          <li><a href="https://viatec.ua/catalog/litievi-akumuliatori" target="_blank" rel="noopener"><b>Renon EBrick 51.2V 100AH</b><span>з підігрівом</span></a></li>
+        </ul></div></div>
+    </div>
+    <div class="var">
+      <div class="vp" style="background:linear-gradient(135deg,#2B4E68,#1F3B4D)"><span class="n">в теплі</span><svg width="140" height="110" viewBox="0 0 140 110"><path d="M20 50 L70 14 L120 50 V100 H20Z" fill="#F4F7F9"/><rect x="48" y="58" width="44" height="36" rx="5" fill="#2FB36D"/><text x="70" y="82" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Rubik,Arial">+20°</text></svg></div>
+      <div class="vb"><h3>Звичайні батареї — в опалюваному приміщенні</h3>
+        <p>Якщо батарея стоїть у будинку, де взимку тепло, підігрів не потрібен, а вся енергія піде на заряд.</p>
+        <div class="eq"><div class="h">Приклад на viatec.ua</div><ul>
+          <li><a href="https://viatec.ua/product/deye-lifep04-se-f5-pro-c" target="_blank" rel="noopener"><b>Deye SE-F5 Pro-C</b><span>51,2 В, 5,12 кВт·год, для теплих приміщень</span></a></li>
+        </ul></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="t3"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 3</p><h2>Інвертор узимку</h2>
+  <p>Інвертори переносять холод краще за акумулятори, але й у них є межі та зимові нюанси.</p></div>
+  <div class="cards">
+    <div class="card"><div class="pic" style="background:#E3F1F5;font-size:38px">🌡️</div><div><h3>Робочий діапазон</h3><p>Він залежить від моделі. Наприклад, у паспорті Deye SUN-8K-SG01LP1 вказано −25…+60 °C, у деяких інших моделях Deye — від −40 °C. Перевіряйте свою модель.</p></div></div>
+    <div class="card"><div class="pic" style="background:#EEF3F6;font-size:38px">💧</div><div><h3>Конденсат</h3><p>Холодне обладнання, занесене в тепло, вкривається вологою. Не вмикайте інвертор чи батарею одразу після морозу — дайте кілька годин прогрітися в приміщенні.</p></div></div>
+    <div class="card"><div class="pic" style="background:#FFF3D6;font-size:38px">🌬️</div><div><h3>Вентиляція й відступи</h3><p>Інвертор гріється і взимку. Не закривайте його ковдрами і не заставляйте речами. Якщо він стоїть надворі — під навісом, щоб на нього не капала вода з даху й не намерзав лід.</p></div></div>
+    <div class="card"><div class="pic" style="background:#E6F6EC;font-size:38px">🔌</div><div><h3>Кабелі й роз'єми</h3><p>Роз'єми не повинні лежати в снігу чи калюжі, а кабелі — провисати там, де намерзає лід і сповзає сніг. Восени перевірте кріплення кабелів і ущільнення.</p></div></div>
+  </div>
+  <div class="vars" style="margin-top:18px">
+    <div class="var">
+      <div class="vp" style="background:linear-gradient(135deg,#5895A7,#3E7487)"><span class="n">Deye</span><svg width="120" height="110" viewBox="0 0 120 110"><rect x="20" y="8" width="80" height="94" rx="10" fill="#F4F7F9"/><rect x="32" y="20" width="56" height="26" rx="4" fill="#1F3B4D"/><text x="60" y="38" text-anchor="middle" fill="#8CC3D3" font-family="IBM Plex Mono" font-size="12">−25°C</text><circle cx="60" cy="74" r="10" fill="#DA532C"/></svg></div>
+      <div class="vb"><h3>Гібридні інвертори: робоча температура в паспорті</h3>
+        <div class="eq"><div class="h">Приклади на viatec.ua</div><ul>
+          <li><a href="https://viatec.ua/product/Deye-SUN-8K-SG01LP1-EU-WiFipd" target="_blank" rel="noopener"><b>Deye SUN-8K-SG01/03LP1-EU</b><span>1 фаза, 8 кВт, робоча −25…+60 °C, IP65</span></a></li>
+          <li><a href="https://viatec.ua/product/Deye-SUN-5K-SG01-03-LP1-EU" target="_blank" rel="noopener"><b>Deye SUN-5K-SG03LP1-EU</b><span>1 фаза, 5 кВт, IP65</span></a></li>
+        </ul></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t4"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 4</p><h2>Налаштування на зиму</h2>
+  <p>Взимку змінюється не лише генерація, а й ризики відключень. Кілька налаштувань у застосунку інвертора роблять станцію спокійнішою.</p></div>
+  <div class="cards">
+    <div class="card"><div class="pic" style="background:#FCE8E4;font-size:38px">🔋</div><div><h3>Підняти резерв заряду</h3><p>Взимку сонце не встигає зарядити батарею, а відключення бувають частіше. Мінімальний рівень заряду, нижче якого батарея не розряджається при наявній мережі, варто підняти так, щоб вистачило на типове відключення.</p></div></div>
+    <div class="card"><div class="pic" style="background:#E3F1F5;font-size:38px">🌙</div><div><h3>Заряд від мережі</h3><p>Якщо генерації мало, дозвольте заряд батареї від мережі, наприклад уночі за двозонним тарифом. Так резерв буде повним до ранку.</p></div></div>
+    <div class="card"><div class="pic" style="background:#FFF3D6;font-size:38px">📱</div><div><h3>Моніторинг</h3><p>Раз на тиждень дивіться в застосунку генерацію, температуру батареї і помилки. Низька температура батареї — сигнал перенести її в тепло.</p></div></div>
+    <div class="card"><div class="pic" style="background:#EAE4FB;font-size:38px">🛠️</div><div><h3>Сервіс до морозів</h3><p>Оновлення прошивки, перевірка кріплень і роз'ємів, очищення вентиляції інвертора — восени, а не тоді, коли на даху лід.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="t5"><div class="in">
+  <div class="head"><p class="eyebrow">Практика</p><h2>Зимовий чек-лист станції</h2>
+  <p>Позначайте пункти, які вже виконано. Шкала покаже, наскільки станція готова до зими.</p></div>
+  <div class="nr">
+    <div class="ready"><div class="rbar"><i id="rFill"></i></div><b id="rPct">0 %</b></div>
+    <div class="wlist" id="chk"></div>
+    <button class="big" id="cpBtn" style="margin-top:14px">📋 Скопіювати чек-лист</button>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t6"><div class="in">
+  <div class="task">
+    <div><span class="badge">🧮 Міні-задача 1</span>
+      <h3>Скільки енергії віддасть батарея на морозі?</h3>
+      <p class="q">Батарея <b>5,12 кВт·год</b> стоїть на холоді, де вона віддає лише близько <b>50 %</b> номінальної ємності. Скільки кіловат-годин можна з неї отримати?</p>
+      <div class="ans"><input id="aIn" type="number" step="0.01" inputmode="decimal" placeholder="?" aria-label="кВт·год"><span class="u">кВт·год</span><button class="chk" id="aChk">Перевірити</button></div>
+      <div class="tries" id="aTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="aFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div><div class="res2" id="aRes"></div></div>
+  </div>
+  <div class="task" style="margin-top:22px">
+    <div><span class="badge">🧮 Міні-задача 2</span>
+      <h3>Який резерв заряду тримати взимку?</h3>
+      <p class="q">Під час відключення будинку потрібні <b>0,4 кВт</b> на <b>8 годин</b> (котел, світло, роутер, холодильник). Батарея — <b>10,24 кВт·год</b>, стоїть у теплі. Який мінімальний рівень заряду у відсотках треба тримати, щоб пережити відключення? Округліть до цілого.</p>
+      <div class="ans"><input id="bIn" type="number" step="1" inputmode="decimal" placeholder="?" aria-label="Відсотки"><span class="u">%</span><button class="chk" id="bChk">Перевірити</button></div>
+      <div class="tries" id="bTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="bFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div><div class="res2" id="bRes"></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="t7"><div class="in">
+  <div class="quiz"><span class="qbadge">❓ Питання 1</span>
+    <h3>Чому звичайний акумулятор LiFePO₄ не можна заряджати нижче 0 °C?</h3>
+    <div class="opts" id="opts1">
+      <button data-ok="0">Електроліт замерзає і розриває корпус</button>
+      <button data-ok="0">Інвертор не працює на морозі</button>
+      <button data-ok="1">Відбувається літієве осадження, яке пошкоджує елементи</button>
+      <button data-ok="0">Це обмеження лише для свинцевих акумуляторів</button>
+    </div><div class="fb" id="q1Fb"></div></div>
+  <div class="quiz" style="margin-top:18px"><span class="qbadge">❓ Питання 2</span>
+    <h3>Клієнт хоче поставити батарею в неопалюваний гараж, де взимку −10 °C. Що порадити?</h3>
+    <div class="opts" id="opts2">
+      <button data-ok="0">Будь-яку батарею — LiFePO₄ не боїться холоду</button>
+      <button data-ok="1">Перенести в опалюване приміщення або обрати батарею з підігрівом</button>
+      <button data-ok="0">Обмотати батарею ковдрою і закрити щільною коробкою</button>
+      <button data-ok="0">Вимкнути BMS, щоб заряд не блокувався</button>
+    </div><div class="fb" id="q2Fb"></div></div>
+</div></section>
+
+<section class="sec alt"><div class="in">
+  <div class="rem"><h2>Запам'ятай</h2><ul>
+    <li>Звичайний LiFePO₄ не заряджають нижче 0 °C — BMS блокує заряд. Розряд зазвичай дозволено до −20 °C.</li>
+    <li>На холоді ємність менша: при 0 °C — близько 70–80 %, при −18 °C — близько половини.</li>
+    <li>Батарея в теплі або з підігрівом. Підігрів теж споживає частину енергії.</li>
+    <li>Інвертор: робоча температура з паспорта, без конденсату, з вентиляцією і під навісом.</li>
+    <li>На зиму підніміть резерв заряду, дозвольте заряд від мережі і пройдіть чек-лист.</li>
+  </ul></div>
+  <div class="next"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#5895A7" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l4 4-4 4"/></svg>
+  <div><b>Далі — практична робота «Зимовий аудит»</b><br><span>Перевіряєте реальну станцію перед зимою: стринг, генерацію, сніг, акумулятор і налаштування.</span></div></div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+const {$,R}=RZ;RZ.count('heroNum',0);
+let T=20,ty='std';
+const CAP={20:100,8:95,'-5':75,'-15':55};
+function pick(id,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');fn(b.dataset.v);bat()})}
+pick('loc',v=>T=+v);pick('btype',v=>ty=v);
+function st(id,t,c){const e=$(id);e.textContent=t;e.className=c}
+function bat(){const cold=T<=0,heat=ty==='heat';let cap=CAP[T];
+  if(cold&&heat)cap=Math.min(100,cap+20);
+  $('bLvl').setAttribute('width',130*cap/100);$('bLvl').setAttribute('fill',cap>=90?'#2FB36D':cap>=70?'#F2B134':'#E04A3A');$('bPct').textContent='≈ '+cap+' %';
+  $('bHeat').setAttribute('opacity',cold&&heat?'1':'0');
+  if(!cold){st('sCh','✔ дозволено','y');st('sDis','✔ дозволено','y');st('sCap','≈ '+cap+' %','y');
+    $('bNote').innerHTML=T>=15?'Ідеальні умови: уся генерація йде на заряд, ємність повна.':'Прохолодно, але вище нуля: заряд дозволено, ємність трохи менша.'}
+  else if(!heat){st('sCh','✕ заблоковано BMS','n');st('sDis',T>=-20?'✔ дозволено':'✕ заблоковано','y');st('sCap','≈ '+cap+' %','w');
+    $('bNote').innerHTML='Сонце є, а заряду немає: BMS захищає елементи від літієвого осадження. Батарея лише розряджається і щодня має менше енергії. <b>Рішення:</b> перенести в тепло або батарея з підігрівом.'}
+  else{st('sCh','✔ після прогріву','y');st('sDis','✔ дозволено','y');st('sCap','≈ '+cap+' % після прогріву','w');
+    $('bNote').innerHTML='Спершу енергія йде на нагрів елементів, потім починається заряд. Працює, але частина зимової генерації витрачається на підігрів, а на сильному морозі прогрів триває довше.'}}
+bat();
+/* чек-лист */
+const L=['Стринги перевірено за мінімальною температурою регіону','Кріплення і затиски оглянуті, нічого не хитається','Роз’єми і кабелі не лежать у снігу, не провисають','Під масивом немає проходу, є снігозатримувачі','Батарея в теплі (вище 0 °C) або з підігрівом','Налаштування заряду батареї на холоді перевірено','Резерв заряду (SOC) піднято на зимовий період','Заряд від мережі дозволено (за потреби — нічний тариф)','Прошивку оновлено, моніторинг працює','Власник знає: не лізти на дах і не лити воду на панелі'];
+const ck=$('chk');L.forEach(t=>{const b=document.createElement('button');b.setAttribute('aria-pressed','false');b.innerHTML='<i>✓</i><span>'+t+'</span>';b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');rd()};ck.appendChild(b)});
+function rd(){const n=ck.querySelectorAll('[aria-pressed="true"]').length;const p=Math.round(n/L.length*100);$('rFill').style.width=p+'%';$('rPct').textContent=p+' %'}
+$('cpBtn').onclick=()=>{const txt='ЗИМОВИЙ ЧЕК-ЛИСТ СЕС\n\n'+[...ck.querySelectorAll('button')].map(b=>(b.getAttribute('aria-pressed')==='true'?'[x] ':'[ ] ')+b.textContent.slice(1)).join('\n');
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{$('cpBtn').textContent='✔ Скопійовано'},()=>{$('cpBtn').textContent='Не вдалося скопіювати'});setTimeout(()=>$('cpBtn').textContent='📋 Скопіювати чек-лист',2000)};
+RZ.task('a',2.56,{h1:'Половина від 5,12 — це 5,12 × 0,5.',h2:'5,12 × 0,5 = ? Перечитайте розділ «LiFePO₄ на морозі».',ok:'Так! Лише 2,56 кВт·год — половина номіналу.'},()=>{$('aRes').innerHTML='5,12 × 0,5 = <b>2,56 кВт·год</b><br><span style="color:var(--muted)">Якщо резерв рахували на повні 5,12 кВт·год, на морозі він протримає вдвічі менше часу.</span>'},0.02);
+RZ.task('b',31,{h1:'Спершу енергія на відключення: 0,4 кВт × 8 год.',h2:'Потрібно 3,2 кВт·год. Яка це частка від 10,24? 3,2 ÷ 10,24 × 100 = ?',ok:'Правильно! Близько 31 %. На практиці додають запас і ставлять 35–40 %.'},()=>{$('bRes').innerHTML='Енергія: 0,4 кВт × 8 год = 3,2 кВт·год<br>Частка: 3,2 ÷ 10,24 = 0,3125 → <b>≈ 31 %</b><br><span style="color:var(--muted)">Плюс запас на ККД і нерівномірне навантаження — резерв 35–40 % буде спокійнішим.</span>'},1);
+RZ.quiz('opts1','q1Fb','Так. Літієве осадження назавжди зменшує ємність і може пошкодити сепаратор.','Ні. Причина — літієве осадження на аноді, тому BMS і блокує заряд.');
+RZ.quiz('opts2','q2Fb','Правильно: тепле приміщення або батарея з підігрівом. BMS вимикати не можна ніколи.','Ні. Правильно — тепле приміщення або батарея з підігрівом. Ковдра і закрита коробка погіршують відведення тепла, а вимикати BMS небезпечно.');
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>
