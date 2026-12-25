@@ -181,6 +181,65 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
 }
 @media (max-width:480px){.status{grid-template-columns:1fr}.top .prog{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* toc */
+.toc{background:var(--card);border-bottom:1px solid var(--line)}
+.toc .in{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.toc a{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:600;color:var(--navy);background:#EAF2F6;padding:7px 12px;border-radius:999px}
+.toc a:hover{background:#D4E8F0}
+/* theory */
+.theory{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.theory>*{min-width:0}
+.tx p{margin-bottom:12px;font-size:16.5px}
+.tx b{color:var(--navy)}
+.tx ul{margin:0 0 12px;padding-left:20px}
+.tx li{margin-bottom:6px;font-size:16px}
+.chain{background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(24,48,62,.1);overflow:hidden}
+.chain svg{display:block;width:100%;height:auto}
+.chain .bar2{display:flex;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.chain .bar2 button{border:0;cursor:pointer;font-weight:700;font-size:15px;padding:10px 16px;border-radius:10px;background:var(--terra);color:#fff}
+.chain .bar2 button.on{background:var(--green)}
+.chain .bar2 span{font-size:14px;color:var(--muted);flex:1;min-width:200px}
+.flow{stroke-dasharray:6 10;animation:fl 1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-16}}
+.dead{stroke:#B9C9D2!important;animation:none!important}
+.info{margin-top:16px;border-radius:14px;padding:16px 18px;background:#FFF6E0;border-left:5px solid var(--amber);font-size:15.5px}
+.info b{color:#7A4E00}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.lockc{background:var(--card);border-radius:16px;padding:18px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 4px 14px rgba(24,48,62,.07)}
+.lockc h3{font-size:17px;margin-bottom:4px}
+.lockc p{font-size:15px;color:var(--muted)}
+/* variants */
+.vars{display:flex;flex-direction:column;gap:18px}
+.var{background:var(--card);border-radius:18px;box-shadow:0 6px 20px rgba(24,48,62,.08);overflow:hidden;display:grid;grid-template-columns:230px 1fr}
+.var .vp{display:grid;place-items:center;padding:18px;position:relative}
+.var .vp .n{position:absolute;left:14px;top:12px;font-family:var(--display);font-weight:800;font-size:15px;color:#fff;background:rgba(0,0,0,.18);padding:2px 10px;border-radius:999px}
+.var .vb{padding:20px 22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.var h3{font-size:21px}
+.var .meta{display:flex;flex-wrap:wrap;gap:6px}
+.var .meta span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#EAF2F6;color:var(--navy)}
+.var .meta span.t{background:#FDEFD2;color:#7A4E00}
+.var p{font-size:15.5px;color:var(--muted)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc div{font-size:14.5px;border-radius:10px;padding:10px 12px}
+.pc .p{background:#E6F6EC}.pc .c{background:#FDECE8}
+.pc b{display:block;font-size:13px;margin-bottom:2px}
+.eq{border-top:1px dashed var(--line);padding-top:10px}
+.eq .h{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.eq ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.eq li a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:#F4F8FA;border:1px solid var(--line);border-radius:10px;padding:9px 12px;transition:border-color .2s,transform .2s;height:100%}
+.eq li a:hover{border-color:var(--teal);transform:translateY(-2px)}
+.eq li a b{font-size:14.5px}
+.eq li a span{font-size:13px;color:var(--muted)}
+.cmp{margin-top:22px;overflow-x:auto;background:var(--card);border-radius:16px;box-shadow:0 4px 14px rgba(24,48,62,.07)}
+.cmp table{border-collapse:collapse;width:100%;min-width:680px;font-size:15px}
+.cmp th,.cmp td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{background:var(--navy);color:#fff;font-weight:600;font-size:14px}
+.cmp td:first-child{font-weight:600}
+.dots{display:inline-flex;gap:3px}.dots i{width:10px;height:10px;border-radius:50%;background:#D5E1E7}.dots i.f{background:var(--terra)}
+.src{margin-top:12px;font-size:13.5px;color:var(--muted)}
+.src a{color:var(--teal)}
+@media (max-width:860px){.theory,.two{grid-template-columns:1fr}.var{grid-template-columns:1fr}.var .vp{min-height:150px}.eq ul,.pc{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -202,7 +261,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
       <p class="eyebrow">Урок 1 · Навіщо резерв системам безпеки</p>
       <h1>Листопад 2022. Київ. <span>61 година</span> без світла.</h1>
       <p class="lead">Камери, турнікети, сигналізація — усе це охороняє об'єкт, поки є живлення. А що відбувається, коли світла немає добу, дві, три? Розберемося на прикладі складу.</p>
-      <div class="chips"><span>⏱ 15 хвилин</span><span>🧮 1 задача</span><span>❓ 1 питання</span></div>
+      <div class="chips"><span>⏱ 30 хвилин</span><span>📖 теорія</span><span>🔌 5 варіантів резерву</span><span>🧮 2 задачі</span><span>❓ 2 питання</span></div>
     </div>
     <div class="count" aria-live="off">
       <div class="lbl">Без світла вже</div>
@@ -213,8 +272,89 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
   </div>
 </header>
 
+
+<nav class="toc" aria-label="Зміст уроку"><div class="in">
+  <a href="#t1">1. Як живиться система безпеки</a>
+  <a href="#t2">2. Блекаут на складі</a>
+  <a href="#t3">3. Наслідки без живлення</a>
+  <a href="#t4">4. Скільки годин рахувати</a>
+  <a href="#t5">5. Варіанти резерву і обладнання</a>
+  <a href="#t6">6. Задачі</a>
+  <a href="#t7">7. Перевір себе</a>
+</div></nav>
+
+<!-- THEORY 1 -->
+<section class="sec" id="t1">
+  <div class="in">
+    <div class="head">
+      <p class="eyebrow">Теорія · частина 1</p>
+      <h2>Як живиться система безпеки</h2>
+      <p>Перш ніж говорити про резерв, треба зрозуміти, звідки кожен пристрій бере енергію. У системі безпеки є два «світи» живлення, і для кожного потрібне своє резервне обладнання.</p>
+    </div>
+    <div class="theory">
+      <div class="tx">
+        <p><b>Світ 1: низька напруга 12 або 24 В постійного струму.</b> Так живляться більшість камер з окремим живленням, контролери доступу, замки, зчитувачі, прилади охоронної сигналізації, датчики, сирени. Напругу дає блок живлення, який перетворює 220 В на 12 В.</p>
+        <p><b>Світ 2: мережа 220 В змінного струму.</b> Від неї працюють відеореєстратор, мережевий комутатор, роутер, сервер, монітор охорони.</p>
+        <p><b>Особливий випадок — PoE.</b> IP-камера отримує і дані, і живлення по одному мережевому кабелю від PoE-комутатора. Тому якщо згасне комутатор, згаснуть усі камери, підключені до нього, навіть якщо в кожної «окремого» живлення немає.</p>
+        <p>Звідси головне правило: <b>резерв має бути в обох світах.</b> Блок безперебійного живлення 12 В тримає камери, замки і сигналізацію, а джерело безперебійного живлення (ДБЖ) на 220 В тримає реєстратор, комутатор і роутер. Якщо зарезервувати лише одне, система все одно «осліпне».</p>
+      </div>
+      <div class="chain">
+        <svg viewBox="0 0 520 400" role="img" aria-label="Схема живлення: мережа 220 В, блок безперебійного живлення 12 В і ДБЖ 220 В">
+          <rect width="520" height="400" fill="#F6FAFC"/>
+          <!-- pylon -->
+          <g transform="translate(22,150)">
+            <path d="M30 0 L10 90 M30 0 L50 90 M14 70 H46 M18 50 H42 M22 30 H38" stroke="#3E5A6A" stroke-width="3" fill="none"/>
+            <path d="M0 14 H60" stroke="#3E5A6A" stroke-width="4"/>
+            <text x="30" y="112" text-anchor="middle" font-family="IBM Plex Sans,Arial" font-size="12" font-weight="600" fill="#18303E">Мережа</text>
+            <text x="30" y="127" text-anchor="middle" font-family="IBM Plex Sans,Arial" font-size="12" fill="#557080">220 В</text>
+          </g>
+          <!-- grid wires -->
+          <path class="flow gw" d="M84 165 H130 V95 H160" stroke="#F2B134" stroke-width="4" fill="none"/>
+          <path class="flow gw" d="M84 165 H130 V275 H160" stroke="#F2B134" stroke-width="4" fill="none"/>
+          <!-- PSU 12V -->
+          <g transform="translate(160,60)">
+            <rect width="120" height="70" rx="10" fill="#5895A7"/>
+            <text x="60" y="24" text-anchor="middle" font-family="Rubik,Arial" font-size="13" font-weight="700" fill="#fff">ББЖ 12 В</text>
+            <rect x="16" y="34" width="70" height="24" rx="4" fill="none" stroke="#fff" stroke-width="2"/><rect x="86" y="41" width="5" height="10" fill="#fff"/>
+            <rect class="cb" x="19" y="37" width="64" height="18" rx="2" fill="#2FB36D"/>
+            <text x="104" y="52" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#fff">АКБ</text>
+          </g>
+          <!-- UPS 220 -->
+          <g transform="translate(160,240)">
+            <rect width="120" height="70" rx="10" fill="#7A5AE0"/>
+            <text x="60" y="24" text-anchor="middle" font-family="Rubik,Arial" font-size="13" font-weight="700" fill="#fff">ДБЖ 220 В</text>
+            <rect x="16" y="34" width="70" height="24" rx="4" fill="none" stroke="#fff" stroke-width="2"/><rect x="86" y="41" width="5" height="10" fill="#fff"/>
+            <rect class="cb" x="19" y="37" width="64" height="18" rx="2" fill="#2FB36D"/>
+            <text x="104" y="52" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#fff">АКБ</text>
+          </g>
+          <!-- outputs 12V -->
+          <path class="flow ow" d="M280 80 H330 V40 H360" stroke="#2FB36D" stroke-width="3" fill="none"/>
+          <path class="flow ow" d="M280 95 H360" stroke="#2FB36D" stroke-width="3" fill="none"/>
+          <path class="flow ow" d="M280 110 H330 V150 H360" stroke="#2FB36D" stroke-width="3" fill="none"/>
+          <!-- outputs 220 -->
+          <path class="flow ow" d="M280 260 H360" stroke="#2FB36D" stroke-width="3" fill="none"/>
+          <path class="flow ow" d="M280 290 H330 V330 H360" stroke="#2FB36D" stroke-width="3" fill="none"/>
+          <path class="flow ow" d="M455 330 H480 V375 H400" stroke="#2FB36D" stroke-width="3" fill="none"/>
+          <g font-family="IBM Plex Sans,Arial" font-size="12" font-weight="600" fill="#18303E">
+            <rect x="360" y="26" width="140" height="28" rx="7" fill="#E3F0F5"/><text x="372" y="45">📷 Камера 12 В</text>
+            <rect x="360" y="81" width="140" height="28" rx="7" fill="#E3F0F5"/><text x="372" y="100">🔒 Замок, контролер</text>
+            <rect x="360" y="136" width="140" height="28" rx="7" fill="#E3F0F5"/><text x="372" y="155">🚨 Сигналізація</text>
+            <rect x="360" y="246" width="140" height="28" rx="7" fill="#EEE8FD"/><text x="372" y="265">💾 Реєстратор</text>
+            <rect x="360" y="316" width="95" height="28" rx="7" fill="#EEE8FD"/><text x="370" y="335">🔀 PoE-комут.</text>
+            <rect x="300" y="361" width="100" height="28" rx="7" fill="#EEE8FD"/><text x="310" y="380">📷 IP-камери</text>
+          </g>
+          <text x="345" y="200" font-family="IBM Plex Mono" font-size="11" fill="#557080">постійний 12 В ↑</text>
+          <text x="345" y="226" font-family="IBM Plex Mono" font-size="11" fill="#557080">змінний 220 В ↓</text>
+          <text id="chMsg" x="22" y="30" font-family="Rubik,Arial" font-size="15" font-weight="700" fill="#2FB36D">Мережа є: живлення йде з мережі</text>
+        </svg>
+        <div class="bar2"><button id="chBtn">⚡ Вимкнути мережу</button><span>Подивіться, звідки береться енергія, коли мережа зникає.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- SCENE -->
-<section class="sec">
+<section class="sec alt" id="t2">
   <div class="in">
     <div class="head">
       <p class="eyebrow">Інтерактив · спробуйте самі</p>
@@ -375,7 +515,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
 </section>
 
 <!-- WHAT HAPPENS -->
-<section class="sec alt">
+<section class="sec" id="t3">
   <div class="in">
     <div class="head">
       <p class="eyebrow">Що відбувається без живлення</p>
@@ -400,11 +540,17 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
         <div><h3>Освітлення території</h3><p>Зазвичай не підключене до резерву: забагато споживає. Але без нього камери в темряві бачать гірше, тільки в ІЧ-підсвітці.</p><p class="note" style="color:#3E7487">Про ІЧ-підсвітку — в уроці 3</p></div>
       </div>
     </div>
+    <div class="two">
+      <div class="lockc"><svg width="46" height="46" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="8" fill="#E8F6EE"/><rect x="14" y="14" width="20" height="20" rx="2" fill="#2FB36D"/><path d="M18 24h12" stroke="#fff" stroke-width="3"/></svg><div><h3>Електромагнітний замок</h3><p>Магніт тримає двері, поки на нього подано напругу. Зникло живлення — двері відчинені. Такі замки ставлять на шляхах евакуації. Без резерву об'єкт відкритий.</p></div></div>
+      <div class="lockc"><svg width="46" height="46" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="8" fill="#FCE8E4"/><rect x="14" y="20" width="20" height="16" rx="2" fill="#E04A3A"/><path d="M18 20v-4a6 6 0 0112 0v4" stroke="#E04A3A" stroke-width="3" fill="none"/></svg><div><h3>Електромеханічний замок</h3><p>Напруга потрібна, щоб відчинити. Зникло живлення — двері лишаються замкненими, але відчинити їх з пульта чи карткою вже не вийде. Резерв потрібен, щоб люди могли пройти.</p></div></div>
+    </div>
+    <div class="info"><b>Важливо для монтажника:</b> перед проєктуванням резерву з'ясуйте, які замки стоять на об'єкті, і погодьте з замовником, як має поводитися система без світла. Від цього залежить, що саме і на скільки годин резервувати.</div>
+
   </div>
 </section>
 
 <!-- SCENARIOS -->
-<section class="sec">
+<section class="sec alt" id="t4">
   <div class="in">
     <div class="head">
       <p class="eyebrow">Скільки годин рахувати</p>
@@ -420,8 +566,126 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
   </div>
 </section>
 
+
+<!-- VARIANTS -->
+<section class="sec" id="t5">
+  <div class="in">
+    <div class="head">
+      <p class="eyebrow">Теорія · частина 2</p>
+      <h2>П'ять варіантів резерву і обладнання</h2>
+      <p>Від найпростішого до найпотужнішого. Чим довше треба тримати систему і чим більше вона споживає, тим вищий рівень. На практиці варіанти поєднують: наприклад, блок 12 В на камерах, ДБЖ у шафі і генератор на випадок довгого блекауту. Обладнання — з каталогу viatec.ua, посилання ведуть на сторінки товарів.</p>
+    </div>
+    <div class="vars">
+
+      <div class="var">
+        <div class="vp" style="background:linear-gradient(135deg,#5895A7,#3E7487)"><span class="n">1</span>
+          <svg width="150" height="120" viewBox="0 0 150 120"><rect x="20" y="14" width="110" height="92" rx="10" fill="#F4F7F9"/><rect x="30" y="26" width="90" height="10" rx="3" fill="#C9D6DE"/><rect x="34" y="48" width="58" height="42" rx="5" fill="#3E5A6A"/><rect x="92" y="60" width="6" height="18" rx="2" fill="#3E5A6A"/><text x="63" y="74" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#fff">12 В</text><circle cx="110" cy="52" r="4" fill="#2FB36D"/><circle cx="110" cy="66" r="4" fill="#F2B134"/><path d="M110 82 v18 M102 100 h16" stroke="#3E5A6A" stroke-width="3"/></svg>
+        </div>
+        <div class="vb">
+          <h3>Блок безперебійного живлення 12/24 В (ББЖ)</h3>
+          <div class="meta"><span>камери 12 В, замки, контролери, сигналізація</span><span class="t">резерв: від годин до доби</span></div>
+          <p>Блок живлення з відсіком для акумулятора. Поки є мережа, живить пристрої і заряджає акумулятор, при зникненні мережі автоматично переходить на акумулятор. Найпоширеніше рішення для невеликих систем.</p>
+          <div class="pc"><div class="p"><b>Плюси</b>Недорого, просто, компактно, монтується поруч з обладнанням</div><div class="c"><b>Мінуси</b>Тільки 12/24 В, обмежений струм і ємність акумулятора в корпусі</div></div>
+          <div class="eq"><div class="h">Приклади на viatec.ua</div><ul>
+            <li><a href="https://viatec.ua/product/psu-1203m-12-3f-gel-agm7ah" target="_blank" rel="noopener"><b>PSU-1203(M) 12V/3A</b><span>13,8 В, 3 А, під акумулятор 7 А·год</span></a></li>
+            <li><a href="https://viatec.ua/product/psu-1210lm-12-10f-gel-agm18ah" target="_blank" rel="noopener"><b>PSU-1210-L(M) 12V/10A</b><span>13,8 В, 10 А, 2 канали, під 18 А·год</span></a></li>
+            <li><a href="https://viatec.ua/product/psu-12055m-12-8lfp-7ah" target="_blank" rel="noopener"><b>PSU-1205-LFP(M) 12V/5A</b><span>працює з LiFePO₄, GEL і AGM</span></a></li>
+            <li><a href="https://viatec.ua/product/PSU60WM0kit" target="_blank" rel="noopener"><b>U-PROX PSU60W з функцією ДБЖ</b><span>13,8 В, 2,8 А, перехід на АКБ за 50 мс</span></a></li>
+            <li><a href="https://viatec.ua/product/BBGW-125" target="_blank" rel="noopener"><b>Full Energy BBGW-125 12V 5A</b><span>корпус IP66 — можна на вулицю</span></a></li>
+            <li><a href="https://viatec.ua/product/BBGP-1210-PoE-100W" target="_blank" rel="noopener"><b>Full Energy BBGP-1210 PoE</b><span>12 В, 10 А, 2 канали, під 18 А·год</span></a></li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="var">
+        <div class="vp" style="background:linear-gradient(135deg,#8C6CE8,#6446C8)"><span class="n">2</span>
+          <svg width="150" height="120" viewBox="0 0 150 120"><rect x="40" y="10" width="70" height="100" rx="8" fill="#F4F7F9"/><rect x="50" y="22" width="50" height="22" rx="3" fill="#24394A"/><text x="75" y="37" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#7EE2A0">230 V</text><circle cx="62" cy="60" r="5" fill="#2FB36D"/><circle cx="88" cy="60" r="5" fill="#C9D6DE"/><rect x="50" y="76" width="50" height="6" rx="2" fill="#C9D6DE"/><rect x="50" y="88" width="50" height="6" rx="2" fill="#C9D6DE"/></svg>
+        </div>
+        <div class="vb">
+          <h3>ДБЖ 220 В з вбудованим акумулятором</h3>
+          <div class="meta"><span>реєстратор, комутатор, роутер</span><span class="t">резерв: хвилини — кілька годин</span></div>
+          <p>Звичайне джерело безперебійного живлення для серверної шафи. Тримає обладнання на 220 В. Вбудованого акумулятора зазвичай вистачає ненадовго, тому для довшого резерву обирайте моделі з LiFePO₄ або із зовнішніми акумуляторами.</p>
+          <div class="pc"><div class="p"><b>Плюси</b>Захищає від стрибків напруги, ставиться в стійку, просте підключення</div><div class="c"><b>Мінуси</b>Малий вбудований акумулятор — короткий резерв</div></div>
+          <div class="eq"><div class="h">Приклади на viatec.ua</div><ul>
+            <li><a href="https://viatec.ua/product/EG-UPS-002" target="_blank" rel="noopener"><b>EnerGenie EG-UPS-002</b><span>850 ВА / 510 Вт, лінійно-інтерактивний</span></a></li>
+            <li><a href="https://viatec.ua/product/DS-UPS1000-REU" target="_blank" rel="noopener"><b>Hikvision DS-UPS1000-R/EU</b><span>1000 ВА, для стійки</span></a></li>
+            <li><a href="https://viatec.ua/product/DS-UPS3000-R" target="_blank" rel="noopener"><b>Hikvision DS-UPS3000-R</b><span>3000 ВА / 1800 Вт</span></a></li>
+            <li><a href="https://viatec.ua/product/Ritar-E-RTM-LI-550-330" target="_blank" rel="noopener"><b>Ritar E-RTM-LI-550</b><span>330 Вт, з акумулятором LiFePO₄ 92 А·год</span></a></li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="var">
+        <div class="vp" style="background:linear-gradient(135deg,#F2B134,#D9901A)"><span class="n">3</span>
+          <svg width="150" height="120" viewBox="0 0 150 120"><rect x="10" y="30" width="44" height="64" rx="6" fill="#F4F7F9"/><rect x="18" y="40" width="28" height="14" rx="2" fill="#24394A"/><g fill="#3E5A6A"><rect x="70" y="20" width="66" height="24" rx="4"/><rect x="70" y="50" width="66" height="24" rx="4"/><rect x="70" y="80" width="66" height="24" rx="4"/></g><g fill="#F2B134"><rect x="76" y="27" width="8" height="10"/><rect x="76" y="57" width="8" height="10"/><rect x="76" y="87" width="8" height="10"/></g><path d="M54 62 H70" stroke="#3E5A6A" stroke-width="4"/></svg>
+        </div>
+        <div class="vb">
+          <h3>ДБЖ або інвертор із зовнішніми акумуляторами</h3>
+          <div class="meta"><span>уся система разом</span><span class="t">резерв: від кількох годин до доби</span></div>
+          <p>Пристрій сам по собі без акумулятора або з малим, а ємність набирають окремими акумуляторами потрібного розміру. Час роботи визначається ємністю, яку ви поставите. Зручно, коли резерв потрібен на 8–24 години.</p>
+          <div class="pc"><div class="p"><b>Плюси</b>Ємність можна підібрати під задачу, акумулятори замінюються окремо</div><div class="c"><b>Мінуси</b>Більше місця, важливо правильно підібрати переріз кабелів і запобіжники</div></div>
+          <div class="eq"><div class="h">Приклади на viatec.ua</div><ul>
+            <li><a href="https://viatec.ua/product/Westech-EAP-DUALULTIMATE-1500va-1050w" target="_blank" rel="noopener"><b>Westech EAP DUAL ULTIMATE-1500VA</b><span>1050 Вт, чиста синусоїда, АКБ 24 В 20–200 А·год</span></a></li>
+            <li><a href="https://viatec.ua/product/kebo-k1000-36v-900w" target="_blank" rel="noopener"><b>KEBO K1000 36V</b><span>900 Вт, для зовнішніх акумуляторів 36 В</span></a></li>
+            <li><a href="https://viatec.ua/product/MUST-PV18-2012PRO" target="_blank" rel="noopener"><b>MUST PV18-2012PRO</b><span>інвертор 2 кВт, акумулятори 12 В</span></a></li>
+            <li><a href="https://viatec.ua/product/Ritar-R-LFP128V50AHnob" target="_blank" rel="noopener"><b>Ritar R-LFP12.8V50AH</b><span>LiFePO₄ 12,8 В, 50 А·год</span></a></li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="var">
+        <div class="vp" style="background:linear-gradient(135deg,#2FB36D,#1F8A52)"><span class="n">4</span>
+          <svg width="150" height="120" viewBox="0 0 150 120"><rect x="12" y="16" width="54" height="80" rx="8" fill="#F4F7F9"/><rect x="20" y="26" width="38" height="20" rx="3" fill="#24394A"/><text x="39" y="40" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#7EE2A0">INV</text><rect x="78" y="16" width="60" height="80" rx="8" fill="#F4F7F9"/><g fill="#2FB36D"><rect x="86" y="72" width="44" height="14" rx="2"/><rect x="86" y="54" width="44" height="14" rx="2"/><rect x="86" y="36" width="44" height="14" rx="2" opacity=".5"/></g><text x="108" y="30" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#3E5A6A">LiFePO₄</text></svg>
+        </div>
+        <div class="vb">
+          <h3>Інвертор + LiFePO₄ (система резервного живлення)</h3>
+          <div class="meta"><span>весь об'єкт або його частина</span><span class="t">резерв: доба і більше</span></div>
+          <p>Гібридний інвертор і батарея на кілька кіловат-годин. Тримає не тільки систему безпеки, а й інше важливе навантаження. До такої системи можна додати сонячні панелі. Детально — в курсі про LiFePO₄ і курсі «Розрахунок гібридної СЕС».</p>
+          <div class="pc"><div class="p"><b>Плюси</b>Великий запас енергії, LiFePO₄ служить роками, можна додати СЕС</div><div class="c"><b>Мінуси</b>Дорожче, потребує проєкту і кваліфікованого монтажу</div></div>
+          <div class="eq"><div class="h">Приклади на viatec.ua</div><ul>
+            <li><a href="https://viatec.ua/product/Must-PV18-3224-VPMIIv1" target="_blank" rel="noopener"><b>MUST PV18-3224 VPM II</b><span>гібридний, 3,2 кВт, 24 В</span></a></li>
+            <li><a href="https://viatec.ua/product/MultiPlus-II-48k5-55-32-230" target="_blank" rel="noopener"><b>Victron Energy MultiPlus-II 48/4k5</b><span>4 кВт, 48 В</span></a></li>
+            <li><a href="https://viatec.ua/product/VictronEnergy-Dyness-1-24-72" target="_blank" rel="noopener"><b>Комплект Victron + Dyness</b><span>2,4 кВт, 7,2 кВт·год</span></a></li>
+            <li><a href="https://viatec.ua/product/Ritar-LFP256V50AH-G3-bl-pidigriv" target="_blank" rel="noopener"><b>Ritar LFP25.6V50AH G3</b><span>LiFePO₄ 25,6 В, 50 А·год</span></a></li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="var">
+        <div class="vp" style="background:linear-gradient(135deg,#DA532C,#B23E1B)"><span class="n">5</span>
+          <svg width="150" height="120" viewBox="0 0 150 120"><rect x="16" y="40" width="96" height="56" rx="8" fill="#F4F7F9"/><rect x="26" y="50" width="40" height="20" rx="3" fill="#3E5A6A"/><circle cx="92" cy="66" r="12" fill="#3E5A6A"/><rect x="104" y="22" width="8" height="22" fill="#5C6E78"/><g fill="#fff" opacity=".8"><circle cx="110" cy="14" r="6"/><circle cx="122" cy="8" r="5"/></g><rect x="20" y="96" width="14" height="8" fill="#3E5A6A"/><rect x="94" y="96" width="14" height="8" fill="#3E5A6A"/><text x="46" y="85" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#E04A3A">АВР</text></svg>
+        </div>
+        <div class="vb">
+          <h3>Генератор з автозапуском (АВР)</h3>
+          <div class="meta"><span>довгий блекаут</span><span class="t">резерв: доки є пальне</span></div>
+          <p>Для блекауту на кілька діб. Генератор з блоком АВР запускається сам, коли зникає мережа. Але запуск займає час, тому генератор завжди ставлять разом з акумуляторним резервом: акумулятор тримає перші хвилини, далі вмикається генератор і заряджає акумулятори.</p>
+          <div class="pc"><div class="p"><b>Плюси</b>Необмежений час роботи при наявності пального</div><div class="c"><b>Мінуси</b>Пальне, шум, обслуговування, не запускається миттєво</div></div>
+          <div class="eq"><div class="h">Приклади на viatec.ua</div><ul>
+            <li><a href="https://viatec.ua/product/Hyundai-HHY-7050FE-ATS" target="_blank" rel="noopener"><b>Hyundai HHY 7050FE ATS</b><span>бензин, 5 кВт, з АВР</span></a></li>
+            <li><a href="https://viatec.ua/product/Hyundai-HHY-10050FE-ATS" target="_blank" rel="noopener"><b>Hyundai HHY 10050FE ATS</b><span>бензин, 8 кВт, з АВР і автозапуском</span></a></li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cmp">
+      <table>
+        <thead><tr><th>Варіант</th><th>Що тримає</th><th>Скільки часу</th><th>Складність</th><th>Від якого сценарію</th></tr></thead>
+        <tbody>
+          <tr><td>1. ББЖ 12/24 В</td><td>Камери 12 В, замки, сигналізація</td><td>Години — доба</td><td><span class="dots"><i class="f"></i><i></i><i></i></span></td><td>Графік</td></tr>
+          <tr><td>2. ДБЖ 220 В</td><td>Реєстратор, комутатор, роутер</td><td>Хвилини — години</td><td><span class="dots"><i class="f"></i><i></i><i></i></span></td><td>Короткі відключення</td></tr>
+          <tr><td>3. Зовнішні акумулятори</td><td>Уся система безпеки</td><td>Години — доба</td><td><span class="dots"><i class="f"></i><i class="f"></i><i></i></span></td><td>Графік, аварія</td></tr>
+          <tr><td>4. Інвертор + LiFePO₄</td><td>Система безпеки + інше</td><td>Доба і більше</td><td><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i></span></td><td>Аварія</td></tr>
+          <tr><td>5. Генератор з АВР</td><td>Увесь об'єкт</td><td>Доки є пальне</td><td><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i></span></td><td>Блекаут (разом з 1–4)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">Обладнання наведено як приклади з каталогу <a href="https://viatec.ua/catalog/energosistemi" target="_blank" rel="noopener">viatec.ua</a>. Актуальну наявність і характеристики дивіться на сторінках товарів.</p>
+  </div>
+</section>
+
 <!-- TASK -->
-<section class="sec alt">
+<section class="sec alt" id="t6">
   <div class="in">
     <div class="task">
       <div>
@@ -446,11 +710,36 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
         <div class="res2" id="sRes"></div>
       </div>
     </div>
+    <div class="task" style="margin-top:22px">
+      <div>
+        <span class="badge">🧮 Міні-задача 2</span>
+        <h3>Чи вистачить блока на 3 А?</h3>
+        <p class="q">Біля входу на склад від одного блока <b>PSU-1203(M) 12V/3A</b> живляться: <b>4 камери</b> по <b>0,5 А</b> і <b>контролер доступу</b> на <b>0,3 А</b>. Який сумарний струм навантаження?</p>
+        <div class="ans">
+          <input id="t2In" type="number" step="0.1" inputmode="decimal" placeholder="?" aria-label="Сумарний струм в амперах">
+          <span class="u">А</span>
+          <button class="chk" id="t2Chk">Перевірити</button>
+        </div>
+        <div class="tries" id="t2Tries"><span>Спроби:</span><i></i><i></i><i></i></div>
+        <div class="fb" id="t2Fb"></div>
+      </div>
+      <div class="solve">
+        <div class="lab">Розв'язок з'явиться тут</div>
+        <div class="sb">
+          <div class="ln"><span>4 камери</span><div><i id="u1" style="width:0;background:var(--teal)">2,0 А</i></div></div>
+          <div class="ln"><span>Контролер</span><div><i id="u2" style="width:0;background:var(--violet)">0,3 А</i></div></div>
+          <div class="ln"><span>Разом</span><div><i id="u3" style="width:0;background:var(--amber)">2,3 А</i></div></div>
+          <div class="ln"><span>Блок може</span><div><i id="u4" style="width:0;background:var(--green)">3 А</i></div></div>
+        </div>
+        <div class="res2" id="u5"></div>
+      </div>
+    </div>
+
   </div>
 </section>
 
 <!-- QUIZ -->
-<section class="sec">
+<section class="sec" id="t7">
   <div class="in">
     <div class="quiz">
       <span class="badge" style="display:inline-flex;font-size:13px;font-weight:700;color:var(--terra);background:#FCE8E1;padding:5px 12px;border-radius:999px;margin-bottom:12px">❓ Питання</span>
@@ -463,6 +752,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
       </div>
       <div class="fb" id="qFb"></div>
     </div>
+    <div class="quiz" style="margin-top:18px">
+      <span class="badge" style="display:inline-flex;font-size:13px;font-weight:700;color:var(--terra);background:#FCE8E1;padding:5px 12px;border-radius:999px;margin-bottom:12px">❓ Питання 2</span>
+      <h3>Замовник хоче, щоб охорона складу працювала навіть під час блекауту на 2–3 доби. Яке рішення правильне?</h3>
+      <div class="opts" id="opts2">
+        <button data-ok="0">Блок 12 В з акумулятором 7 А·год на кожну камеру</button>
+        <button data-ok="0">ДБЖ 220 В у серверній шафі</button>
+        <button data-ok="1">Акумуляторний резерв + генератор з АВР або сонячні панелі</button>
+        <button data-ok="0">Резерв не потрібен, світло дадуть за кілька годин</button>
+      </div>
+      <div class="fb" id="q2Fb"></div>
+    </div>
+
   </div>
 </section>
 
@@ -473,8 +774,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
       <h2>Запам'ятай</h2>
       <ul>
         <li>Системи безпеки працюють, лише поки є живлення. Без резерву об'єкт лишається без охорони з першої хвилини блекауту.</li>
+        <li>Резерв потрібен в обох «світах»: 12/24 В (камери, замки, сигналізація) і 220 В (реєстратор, PoE-комутатор, роутер).</li>
         <li>Камери перестають писати, електромагнітні замки відчиняють двері, сигналізація мовчить.</li>
         <li>Розрізняй три сценарії: графік 4–8 годин, аварія до доби, блекаут на кілька діб.</li>
+        <li>П'ять рівнів резерву: ББЖ 12/24 В, ДБЖ 220 В, зовнішні акумулятори, інвертор з LiFePO₄, генератор з АВР. На практиці їх поєднують.</li>
         <li>Акумулятор на 8 годин захищає від графіка, але не від справжнього блекауту. Для довгих відключень потрібен генератор або сонячні панелі.</li>
       </ul>
     </div>
@@ -581,6 +884,33 @@ $('tChk').onclick=()=>{if(done)return;const v=parseFloat(String($('tIn').value).
   else if(tries===2)showFb('bad','Ще одна спроба. Перед нею перечитайте умову: від загального часу без світла відніміть час роботи акумулятора.');
   else{showFb('rev','Подивіться розв\'язок праворуч: від 61 години віднімаємо 8 годин резерву.');reveal(false)}};
 $('tIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('tChk').click()});
+
+
+/* chain */
+let chOff=false;const chBtn=$('chBtn');
+chBtn.onclick=()=>{chOff=!chOff;document.querySelectorAll('.gw').forEach(p=>p.classList.toggle('dead',chOff));
+  document.querySelectorAll('.ow').forEach(p=>p.setAttribute('stroke',chOff?'#F2B134':'#2FB36D'));
+  document.querySelectorAll('.cb').forEach(b=>{b.setAttribute('fill',chOff?'#F2B134':'#2FB36D');b.setAttribute('width',chOff?34:64)});
+  const m=$('chMsg');m.textContent=chOff?'Мережі немає: усе живиться від акумуляторів':'Мережа є: живлення йде з мережі';m.setAttribute('fill',chOff?'#D9901A':'#2FB36D');
+  chBtn.textContent=chOff?'💡 Увімкнути мережу':'⚡ Вимкнути мережу';chBtn.classList.toggle('on',chOff)};
+
+/* task 2 */
+let t2=0,t2d=false;const d2=[...document.querySelectorAll('#t2Tries i')];
+function fb2(c,h){const f=$('t2Fb');f.className='fb show '+c;f.innerHTML=h}
+function rev2(){t2d=true;$('u1').style.width='66%';setTimeout(()=>$('u2').style.width='16%',350);setTimeout(()=>$('u3').style.width='76.6%',700);setTimeout(()=>$('u4').style.width='100%',1050);
+  setTimeout(()=>$('u5').innerHTML='4 × 0,5 + 0,3 = <b>2,3 А</b>. Це менше за 3 А, тож блок впорається, і ще лишиться запас 0,7 А. Але працювати на межі не варто: беріть блок із запасом 20–30 %.',1400);$('t2Chk').disabled=true;$('t2In').disabled=true}
+$('t2Chk').onclick=()=>{if(t2d)return;const v=parseFloat(String($('t2In').value).replace(',','.'));if(isNaN(v)){fb2('bad','Введіть число в амперах.');return}
+  if(Math.abs(v-2.3)<0.001){fb2('ok','✅ Правильно! 2,3 А — блок на 3 А впорається.');rev2();return}
+  t2++;d2.forEach((d,i)=>d.classList.toggle('used',i<t2));
+  if(t2===1)fb2('bad','Не зовсім. Порахуйте окремо струм усіх камер, а потім додайте контролер.');
+  else if(t2===2)fb2('bad','Остання спроба. Перечитайте умову: скільки камер і скільки споживає кожна?');
+  else{fb2('rev','Подивіться розв\'язок праворуч.');rev2()}};
+$('t2In').addEventListener('keydown',e=>{if(e.key==='Enter')$('t2Chk').click()});
+
+/* quiz 2 */
+let q2d=false;document.querySelectorAll('#opts2 button').forEach(b=>b.onclick=()=>{if(q2d)return;const ok=b.dataset.ok==='1';b.classList.add(ok?'ok':'no');const f=$('q2Fb');
+  if(ok){q2d=true;f.className='fb show ok';f.innerHTML='✅ Так. Жоден акумулятор розумного розміру не протримає систему 2–3 доби. Акумулятор закриває перші години і момент запуску, а далі працює генератор з АВР або заряджають сонячні панелі.'}
+  else{f.className='fb show bad';f.innerHTML='Не так. Подивіться таблицю порівняння варіантів: який із них розрахований на блекаут на кілька діб?'}});
 
 /* quiz */
 let qDone=false;document.querySelectorAll('#opts button').forEach(b=>b.onclick=()=>{if(qDone)return;const ok=b.dataset.ok==='1';b.classList.add(ok?'ok':'no');const f=$('qFb');
