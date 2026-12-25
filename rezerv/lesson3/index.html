@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Урок 3 · Скільки споживає система</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+.formula{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--terra);background:#FFF4EF;border:2px dashed #F2B79F;border-radius:12px;padding:12px 16px;margin:6px 0 14px;text-align:center}
+.formula.small{font-size:20px;margin:0 0 12px}
+#wheel{transform-box:fill-box;transform-origin:center;animation:spin 2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sheet{background:var(--card);border-radius:16px;box-shadow:0 6px 20px rgba(24,48,62,.08);overflow:hidden;font-family:var(--mono)}
+.sh-h{background:var(--navy);color:#fff;padding:12px 16px;font-size:14px;font-weight:600}
+.sh-r{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:12px 16px 12px 46px;border-bottom:1px solid var(--line);font-size:14px;position:relative}
+.sh-r::before{content:attr(data-n);position:absolute;left:14px;top:11px;width:22px;height:22px;border-radius:50%;background:var(--amber);color:var(--ink);font-family:var(--display);font-weight:700;font-size:12px;display:grid;place-items:center}
+.sh-r span{color:var(--muted)}
+.sh-r[data-n="2"],.sh-r[data-n="3"]{background:#FFF6E0}
+.sh-note{padding:10px 16px;font-family:var(--sans);font-size:13px;color:var(--muted)}
+.cons{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cn{background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;box-shadow:0 4px 14px rgba(24,48,62,.07)}
+.cn .ci{font-size:28px}
+.cn b{font-size:14.5px;line-height:1.25}
+.cn span{font-family:var(--display);font-weight:700;font-size:20px;color:var(--terra)}
+.cn small{font-size:12.5px;color:var(--muted)}
+.budget{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(24,48,62,.1)}
+.bh{display:flex;justify-content:space-between;align-items:baseline}
+.bh span{font-family:var(--mono);font-weight:600;font-size:18px}
+.bgbar{height:20px;border-radius:10px;background:#E3ECF1;position:relative;overflow:hidden;margin-top:8px}
+.bgbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--green);transition:width .4s,background .3s}
+.bgbar em{position:absolute;right:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(45deg,#E04A3A 0 6px,#F08070 6px 12px);transition:width .4s}
+.ports{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:14px}
+.port{height:54px;border-radius:8px;background:#E7EEF2;border:2px solid #D3E0E7;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted)}
+.port.on{background:#DDF3E7;border-color:var(--green);color:#1D7A49}
+.port.off{background:#FCE5E1;border-color:var(--red);color:#B4291B}
+.port.na{opacity:.25}
+.pbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pbtn button{cursor:pointer;border:2px solid var(--line);background:#F6FAFC;border-radius:10px;padding:9px 14px;font-weight:600;font-size:14.5px;color:var(--ink)}
+.bmsg{margin-top:10px;font-size:15px;color:var(--muted);min-height:44px}
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+.calc>*{min-width:0}
+.clist{background:var(--card);border-radius:18px;box-shadow:0 6px 20px rgba(24,48,62,.08);overflow:hidden}
+.crow{display:grid;grid-template-columns:34px 1fr auto auto;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.crow .ic{font-size:22px;text-align:center}
+.crow b{font-size:15px;display:block}
+.crow small{font-size:12.5px;color:var(--muted)}
+.crow .w{font-family:var(--mono);font-size:14px;color:var(--muted);min-width:64px;text-align:right}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:32px;height:32px;border-radius:8px;border:2px solid var(--line);background:#F6FAFC;cursor:pointer;font-size:18px;font-weight:700;color:var(--navy);line-height:1}
+.step output{font-family:var(--mono);font-weight:600;min-width:22px;text-align:center}
+.cside{position:sticky;top:70px;display:flex;flex-direction:column;gap:12px}
+.ctot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border-radius:14px;overflow:hidden}
+.ctot div{background:var(--navy);color:#fff;padding:14px;display:flex;flex-direction:column}
+.ctot span{font-size:12.5px;color:#A9C6D2}
+.ctot b{font-family:var(--mono);font-size:22px;color:var(--amber)}
+.stack{display:flex;height:42px;border-radius:10px;overflow:hidden;background:#E3ECF1}
+.stack i{height:100%;transition:width .4s;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;font-style:normal;white-space:nowrap;overflow:hidden}
+.cnote{font-size:15px;color:var(--muted);background:var(--card);border-radius:12px;padding:12px 14px}
+@media (max-width:1000px){.cons{grid-template-columns:repeat(2,1fr)}.calc{grid-template-columns:1fr}.cside{position:static}.ports{grid-template-columns:repeat(4,1fr)}.sh-r{grid-template-columns:1fr}}
+.chain .bar2 .res button{background:#F6FAFC;color:var(--ink);font-weight:600;padding:9px 16px;border-radius:999px;border:2px solid var(--line)}
+.chain .bar2 .res button[aria-pressed="true"]{border-color:var(--teal);background:#DDF0F5;color:var(--navy)}
+.ctot b{font-size:20px}
+
+</style>
+</head>
+<body data-lesson="3">
+<div class="top"><div class="in">
+  <div class="crs">Резервне живлення об'єктів безпеки · <b>Урок 3 з 8</b></div>
+  <div class="prog" aria-label="Урок 3 з 8"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Урок 3 · Скільки споживає система</p>
+      <h1>Вночі камера їсть <span>більше</span>, ніж удень</h1>
+      <p class="lead">Перш ніж рахувати акумулятор, треба знати, скільки споживає вся система. Розберемося з ватами й амперами, навчимося читати паспорт обладнання і зберемо таблицю навантаження для складу.</p>
+      <div class="chips"><span>⏱ 35 хвилин</span><span>📖 теорія</span><span>🧩 конструктор навантаження</span><span>🧮 2 задачі</span><span>❓ 2 питання</span></div>
+    </div>
+    <div class="count">
+      <div class="lbl">ІЧ-підсвітка вночі додає</div>
+      <div class="num" id="heroNum">0</div>
+      <div class="unit">% споживання камери</div>
+      <div class="sub">орієнтовно, точно — у паспорті</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Зміст уроку"><div class="in">
+  <a href="#t1">1. Вати, ампери, вольти</a>
+  <a href="#t2">2. Як читати паспорт</a>
+  <a href="#t3">3. Хто скільки споживає</a>
+  <a href="#t4">4. PoE і бюджет комутатора</a>
+  <a href="#t5">5. Конструктор навантаження</a>
+  <a href="#t6">6. Задачі</a>
+  <a href="#t7">7. Перевір себе</a>
+</div></nav>
+
+<section class="sec" id="t1"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 1</p><h2>Вати, ампери, вольти — без страху</h2>
+  <p>Три величини, з якими працюватимемо весь курс. Зручно уявити воду в трубі.</p></div>
+  <div class="theory">
+    <div class="tx">
+      <p><b>Напруга U, вольти (В)</b> — це «тиск» у трубі. Для систем безпеки найчастіше 12 В або 24 В постійного струму, а для реєстратора і комутатора — 220 В змінного.</p>
+      <p><b>Струм I, ампери (А)</b> — скільки «води» тече за секунду. Чим більше пристроїв, тим більший струм.</p>
+      <p><b>Потужність P, вати (Вт)</b> — скільки енергії пристрій споживає щосекунди. Головна формула:</p>
+      <div class="formula">P = U × I &nbsp;&nbsp;→&nbsp;&nbsp; I = P ÷ U</div>
+      <p>Камера на 6 Вт від 12 В бере 6 ÷ 12 = <b>0,5 А</b>. Та сама камера від PoE (близько 48 В) бере лише 0,125 А — напруга вища, струм менший, а потужність та сама.</p>
+      <p><b>Енергія, ват-години (Вт·год)</b> — потужність × час. Камера 6 Вт за 10 годин витрачає 60 Вт·год. Саме ват-години «зберігає» акумулятор, і саме їх ми рахуватимемо в уроці 5.</p>
+    </div>
+    <div class="chain">
+      <svg viewBox="0 0 520 330" role="img" aria-label="Аналогія з водою: напруга — тиск, струм — потік, потужність — робота">
+        <rect width="520" height="330" fill="#F6FAFC"/>
+        <rect x="30" y="40" width="90" height="170" rx="10" fill="#DDEEF4" stroke="#5895A7" stroke-width="3"/>
+        <rect id="tankW" x="33" y="80" width="84" height="127" rx="7" fill="#5895A7"/>
+        <text x="75" y="232" text-anchor="middle" font-family="Rubik,Arial" font-size="13" font-weight="700" fill="#18303E">Напруга U</text>
+        <text x="75" y="248" text-anchor="middle" font-family="IBM Plex Sans,Arial" font-size="12" fill="#557080">«тиск», В</text>
+        <path d="M120 180 H300" stroke="#9FB3BE" stroke-width="22" stroke-linecap="round"/>
+        <path id="flowP" d="M120 180 H300" stroke="#5895A7" stroke-width="12" stroke-linecap="round" class="flow" style="stroke-dasharray:14 12"/>
+        <text x="210" y="222" text-anchor="middle" font-family="Rubik,Arial" font-size="13" font-weight="700" fill="#18303E">Струм I</text>
+        <text x="210" y="238" text-anchor="middle" font-family="IBM Plex Sans,Arial" font-size="12" fill="#557080">«потік», А</text>
+        <g transform="translate(360,180)"><g id="wheel"><circle r="52" fill="#FFF3D6" stroke="#F2B134" stroke-width="4"/><path d="M0 -50 V50 M-50 0 H50 M-35 -35 L35 35 M35 -35 L-35 35" stroke="#F2B134" stroke-width="5"/></g><circle r="8" fill="#9A6406"/></g>
+        <text x="360" y="262" text-anchor="middle" font-family="Rubik,Arial" font-size="13" font-weight="700" fill="#18303E">Потужність P</text>
+        <text x="360" y="278" text-anchor="middle" font-family="IBM Plex Sans,Arial" font-size="12" fill="#557080">«робота колеса», Вт</text>
+        <text id="pTxt" x="260" y="40" text-anchor="middle" font-family="IBM Plex Mono" font-size="16" font-weight="600" fill="#DA532C">12 В × 0,5 А = 6 Вт</text>
+      </svg>
+      <div class="bar2"><div class="res" role="group" aria-label="Скільки камер">
+        <span class="t">Камер на блоці 12 В:</span>
+        <button data-c="1" aria-pressed="true">1</button><button data-c="2" aria-pressed="false">2</button><button data-c="4" aria-pressed="false">4</button><button data-c="8" aria-pressed="false">8</button>
+      </div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t2"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 2</p><h2>Як читати паспорт пристрою</h2>
+  <p>Споживання завжди беремо з паспорта (datasheet) конкретної моделі. Але в паспорті кілька цифр, і важливо взяти правильну.</p></div>
+  <div class="theory">
+    <div class="sheet">
+      <div class="sh-h">Паспорт IP-камери · Живлення</div>
+      <div class="sh-r" data-n="1"><span>Живлення</span><b>12 В DC ± 25 %, PoE (802.3af, клас 3)</b></div>
+      <div class="sh-r" data-n="2"><span>Споживання</span><b>12 В: 0,4 А, макс. 5 Вт</b></div>
+      <div class="sh-r" data-n="3"><span>PoE</span><b>макс. 6,5 Вт</b></div>
+      <div class="sh-r" data-n="4"><span>ІЧ-підсвітка</span><b>до 40 м</b></div>
+      <div class="sh-r" data-n="5"><span>Робоча температура</span><b>−30 °C … +60 °C</b></div>
+      <p class="sh-note">Приклад типової 4 Мп камери. Цифри орієнтовні.</p>
+    </div>
+    <div class="tx">
+      <p><b>① Живлення</b> — якою напругою можна живити: 12 В від блока або PoE від комутатора.</p>
+      <p><b>② і ③ Максимальне споживання</b> — беремо саме «макс.». Це режим уночі, коли увімкнена ІЧ-підсвітка і працює аналітика. Зверніть увагу: від PoE камера споживає трохи більше — частина енергії втрачається на перетворення всередині.</p>
+      <p><b>④ ІЧ-підсвітка</b> — чим далі світить, тим більше споживає вночі.</p>
+      <p><b>⑤ Температура</b> — якщо у камери є обігрівач для морозу, у паспорті буде окрема цифра «з підігрівом». Взимку вона може бути більшою за все інше.</p>
+      <div class="info"><b>Правило:</b> рахуємо систему по максимальному споживанню, тобто нічному і зимовому. Якщо резерв витримає ніч, він витримає і день.</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="t3"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 3</p><h2>Хто скільки споживає</h2>
+  <p>Типові цифри, щоб розуміти масштаб. Для реального проєкту завжди дивіться паспорт конкретної моделі.</p></div>
+  <div class="cons">
+    <div class="cn"><div class="ci">📷</div><b>IP-камера 2–4 Мп</b><span>4–7 Вт</span><small>вночі з ІЧ більше, ніж удень</small></div>
+    <div class="cn"><div class="ci">🎯</div><b>Поворотна PTZ-камера</b><span>15–40 Вт</span><small>з обігрівачем узимку — ще більше</small></div>
+    <div class="cn"><div class="ci">💾</div><b>Реєстратор 8–16 каналів</b><span>8–15 Вт</span><small>без дисків</small></div>
+    <div class="cn"><div class="ci">🗄</div><b>Жорсткий диск</b><span>5–8 Вт</span><small>на кожен диск у реєстраторі</small></div>
+    <div class="cn"><div class="ci">🔀</div><b>PoE-комутатор</b><span>5–10 Вт</span><small>власне споживання, без камер</small></div>
+    <div class="cn"><div class="ci">📡</div><b>Роутер</b><span>5–12 Вт</span><small>без нього немає віддаленого доступу</small></div>
+    <div class="cn"><div class="ci">🔒</div><b>Електромагнітний замок</b><span>5–6 Вт</span><small>споживає весь час, поки двері замкнені</small></div>
+    <div class="cn"><div class="ci">🎛</div><b>Контролер доступу + зчитувач</b><span>2–4 Вт</span><small></small></div>
+    <div class="cn"><div class="ci">🚨</div><b>Охоронний прилад + датчики</b><span>2–5 Вт</span><small>у черговому режимі</small></div>
+    <div class="cn"><div class="ci">📢</div><b>Сирена</b><span>5–15 Вт</span><small>лише під час тривоги</small></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t4"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 4</p><h2>PoE і бюджет комутатора</h2>
+  <p>PoE-комутатор живить камери по мережевому кабелю. У нього є <b>PoE-бюджет</b> — скільки ват він може віддати на всі порти разом. Це не те саме, що «ват на порт».</p></div>
+  <div class="theory">
+    <div class="tx">
+      <p><b>Стандарти PoE</b> визначають, скільки може отримати один пристрій:</p>
+      <ul>
+        <li><b>802.3af (PoE)</b> — до 15,4 Вт на порт. Вистачає для більшості камер.</li>
+        <li><b>802.3at (PoE+)</b> — до 30 Вт. Для PTZ-камер і камер з потужною підсвіткою.</li>
+        <li><b>802.3bt (PoE++)</b> — 60–90 Вт. Для потужних PTZ з обігрівом.</li>
+      </ul>
+      <p><b>Бюджет</b> — загальна межа. Комутатор на 8 портів із бюджетом 60 Вт не живитиме 8 камер по 10 Вт: 80 Вт більше за 60 Вт, і частина портів просто вимкнеться.</p>
+      <p>І головне для резерву: <b>комутатор теж треба резервувати</b>. Його споживання = власне + все, що він віддає камерам.</p>
+    </div>
+    <div class="budget">
+      <div class="bh"><b>Бюджет комутатора</b><span id="bgTxt">0 / 60 Вт</span></div>
+      <div class="bgbar"><i id="bgFill"></i><em id="bgOver"></em></div>
+      <div class="ports" id="ports"></div>
+      <div class="res" role="group" aria-label="Комутатор" style="margin-top:12px">
+        <span class="t">Комутатор:</span>
+        <button data-b="45" aria-pressed="false">4 порти · 45 Вт</button>
+        <button data-b="60" aria-pressed="true">8 портів · 60 Вт</button>
+        <button data-b="110" aria-pressed="false">8 портів · 110 Вт</button>
+      </div>
+      <div class="pbtn"><button id="addCam">＋ камера 6,5 Вт</button><button id="addPtz">＋ PTZ 25 Вт</button><button id="clrP">Очистити</button></div>
+      <p class="bmsg" id="bMsg">Додайте камери і подивіться, коли бюджет закінчиться.</p>
+    </div>
+  </div>
+  <div class="eq" style="margin-top:20px"><div class="h">PoE-комутатори на viatec.ua</div><ul>
+    <li><a href="https://viatec.ua/product/DS-3E0105P-E-M-c" target="_blank" rel="noopener"><b>Hikvision DS-3E0105P-E/M(C)</b><span>4 порти PoE, бюджет 45 Вт</span></a></li>
+    <li><a href="https://viatec.ua/product/DS-3E0106HP-E" target="_blank" rel="noopener"><b>Hikvision DS-3E0106HP-E</b><span>4 порти PoE, бюджет 60 Вт</span></a></li>
+    <li><a href="https://viatec.ua/product/DH-CS4010-8ET2GT-60" target="_blank" rel="noopener"><b>Dahua DH-CS4010-8ET2GT-60</b><span>8 портів PoE, бюджет 60 Вт</span></a></li>
+    <li><a href="https://viatec.ua/product/DH-CS4010-8ET2GT-110" target="_blank" rel="noopener"><b>Dahua DH-CS4010-8ET2GT-110</b><span>8 портів PoE, бюджет 110 Вт</span></a></li>
+  </ul></div>
+</div></section>
+
+<section class="sec" id="t5"><div class="in">
+  <div class="head"><p class="eyebrow">Інтерактив</p><h2>Конструктор навантаження</h2>
+  <p>Зберіть систему складу кнопками «+» і «−». Перемикайте день, ніч і тривогу — і дивіться, як змінюється споживання. Цю таблицю ми використаємо в уроці 5 для розрахунку акумулятора.</p></div>
+  <div class="calc">
+    <div class="clist" id="clist"></div>
+    <div class="cside">
+      <div class="res mode" role="group" aria-label="Режим">
+        <button data-m="day" aria-pressed="false">☀ День</button>
+        <button data-m="night" aria-pressed="true">🌙 Ніч</button>
+        <button data-m="alarm" aria-pressed="false">🚨 Тривога</button>
+      </div>
+      <div class="ctot">
+        <div><span>Разом</span><b id="cW">0 Вт</b></div>
+        <div><span>Струм на 12 В</span><b id="cA">0 А</b></div>
+        <div><span>За 8 годин</span><b id="cWh">0 Вт·год</b></div>
+      </div>
+      <div class="stack" id="stack"></div>
+      <p class="cnote" id="cNote"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t6"><div class="in">
+  <div class="task">
+    <div>
+      <span class="badge">🧮 Міні-задача 1</span>
+      <h3>Скільки споживає система вночі?</h3>
+      <p class="q">На складі <b>6 камер</b> по <b>6 Вт</b> уночі, <b>реєстратор 12 Вт</b> і в ньому <b>2 жорсткі диски</b> по <b>6 Вт</b>. Яка загальна потужність уночі?</p>
+      <div class="ans"><input id="aIn" type="number" step="1" inputmode="decimal" placeholder="?" aria-label="Потужність у ватах"><span class="u">Вт</span><button class="chk" id="aChk">Перевірити</button></div>
+      <div class="tries" id="aTries"><span>Спроби:</span><i></i><i></i><i></i></div>
+      <div class="fb" id="aFb"></div>
+    </div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div>
+      <div class="sb">
+        <div class="ln"><span>Камери</span><div><i id="a1" style="width:0;background:var(--teal)">6 × 6 = 36 Вт</i></div></div>
+        <div class="ln"><span>Реєстратор</span><div><i id="a2" style="width:0;background:var(--violet)">12 Вт</i></div></div>
+        <div class="ln"><span>Диски</span><div><i id="a3" style="width:0;background:var(--amber)">2 × 6 = 12 Вт</i></div></div>
+        <div class="ln"><span>Разом</span><div><i id="a4" style="width:0;background:var(--terra)">60 Вт</i></div></div>
+      </div><div class="res2" id="aRes"></div></div>
+  </div>
+  <div class="task" style="margin-top:22px">
+    <div>
+      <span class="badge">🧮 Міні-задача 2</span>
+      <h3>Який струм на 12 В?</h3>
+      <p class="q">Система з першої задачі — <b>60 Вт</b> — живиться від акумулятора <b>12 В</b> через інвертор. Який струм бере навантаження з акумулятора (без урахування втрат)?</p>
+      <div class="ans"><input id="bIn" type="number" step="0.1" inputmode="decimal" placeholder="?" aria-label="Струм в амперах"><span class="u">А</span><button class="chk" id="bChk">Перевірити</button></div>
+      <div class="tries" id="bTries"><span>Спроби:</span><i></i><i></i><i></i></div>
+      <div class="fb" id="bFb"></div>
+    </div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div>
+      <div class="formula small" id="bF">I = P ÷ U</div>
+      <div class="res2" id="bRes"></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="t7"><div class="in">
+  <div class="quiz"><span class="qbadge">❓ Питання 1</span>
+    <h3>Чому споживання системи рахують за нічним режимом?</h3>
+    <div class="opts" id="opts1">
+      <button data-ok="0">Бо вночі частіше вимикають світло</button>
+      <button data-ok="1">Бо вночі вмикається ІЧ-підсвітка камер і споживання максимальне</button>
+      <button data-ok="0">Бо вночі реєстратор записує більше</button>
+      <button data-ok="0">Бо вночі холодніше</button>
+    </div><div class="fb" id="q1Fb"></div></div>
+  <div class="quiz" style="margin-top:18px"><span class="qbadge">❓ Питання 2</span>
+    <h3>Комутатор має 8 портів PoE і бюджет 60 Вт. Чи можна підключити 8 камер по 10 Вт?</h3>
+    <div class="opts" id="opts2">
+      <button data-ok="0">Так, портів якраз 8</button>
+      <button data-ok="1">Ні: 8 × 10 = 80 Вт, це більше за бюджет 60 Вт</button>
+      <button data-ok="0">Так, якщо камери 802.3af</button>
+      <button data-ok="0">Ні, бо PoE не працює з 8 камерами</button>
+    </div><div class="fb" id="q2Fb"></div></div>
+</div></section>
+
+<section class="sec alt"><div class="in">
+  <div class="rem"><h2>Запам'ятай</h2><ul>
+    <li>P = U × I. Струм рахуємо як I = P ÷ U.</li>
+    <li>Енергія — це потужність × час, у ват-годинах. Її і зберігає акумулятор.</li>
+    <li>Споживання беремо з паспорта: максимальне, нічне з ІЧ-підсвіткою і зимове з обігрівом.</li>
+    <li>У PoE-комутатора є загальний бюджет. Сума споживання камер не має його перевищувати, бажано із запасом.</li>
+    <li>Резервувати треба все, без чого система не працює: камери, реєстратор з дисками, комутатор, роутер.</li>
+  </ul></div>
+  <div class="next"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#5895A7" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l4 4-4 4"/></svg>
+  <div><b>Далі — урок 4: Акумулятори</b><br><span>AGM, GEL і LiFePO₄: скільки енергії вони реально віддають і як поводяться на морозі.</span></div></div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+const {$,R}=RZ;RZ.count('heroNum',40);
+/* water */
+document.querySelectorAll('#t1 .res button').forEach(b=>b.onclick=()=>{const c=+b.dataset.c;document.querySelectorAll('#t1 .res button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const I=(0.5*c);$('pTxt').textContent='12 В × '+String(I).replace('.',',')+' А = '+(6*c)+' Вт';
+  $('flowP').setAttribute('stroke-width',Math.min(20,6+c*1.8));$('flowP').style.animationDuration=(1.2/Math.sqrt(c))+'s';$('wheel').style.animationDuration=(2/Math.sqrt(c))+'s'});
+/* budget */
+let budget=60,ports=[];const nP=()=>budget===45?4:8;
+function bdraw(){const n=nP();let used=0,html='';for(let i=0;i<8;i++){const d=ports[i];let cls='port',t='вільний';
+  if(i>=n){cls+=' na';t='—'}else if(d){if(used+d<=budget){used+=d;cls+=' on';t=d+' Вт'}else{cls+=' off';t='вимк.'}}
+  html+='<div class="'+cls+'"><span>порт '+(i+1)+'</span><span>'+t+'</span></div>'}
+  $('ports').innerHTML=html;const want=ports.slice(0,n).reduce((a,b)=>a+(b||0),0);
+  $('bgTxt').textContent=want+' / '+budget+' Вт';$('bgFill').style.width=Math.min(100,want/budget*100)+'%';$('bgFill').style.background=want>budget?'var(--red)':want>budget*.8?'var(--amber)':'var(--green)';
+  $('bgOver').style.width=want>budget?Math.min(40,(want-budget)/budget*100)+'%':'0';
+  $('bMsg').innerHTML=want===0?'Додайте камери і подивіться, коли бюджет закінчиться.':want>budget?'<b style="color:#B4291B">Бюджет перевищено на '+(want-budget)+' Вт.</b> Частина портів вимкнеться. Потрібен комутатор з більшим бюджетом.':want>budget*.8?'<b style="color:#9A6406">Працює, але запасу майже немає.</b> Бажано лишати 20 % бюджету вільним.':'<b style="color:#1D7A49">Усе працює.</b> Запас бюджету: '+(budget-want)+' Вт.'}
+function addP(w){const n=nP();const i=ports.slice(0,n).findIndex(x=>!x);if(i<0&&ports.filter(Boolean).length>=n){$('bMsg').textContent='Вільних портів немає.';return}ports[i<0?ports.length:i]=w;bdraw()}
+$('addCam').onclick=()=>addP(6.5);$('addPtz').onclick=()=>addP(25);$('clrP').onclick=()=>{ports=[];bdraw()};
+document.querySelectorAll('#t4 .res button').forEach(b=>b.onclick=()=>{budget=+b.dataset.b;document.querySelectorAll('#t4 .res button').forEach(x=>x.setAttribute('aria-pressed',x===b));bdraw()});
+bdraw();
+/* calculator */
+const D=[
+ {k:'cam',ic:'📷',t:'IP-камера 4 Мп',s:'удень 4 Вт, уночі 6 Вт',d:4,n:6,a:6,c:'#5895A7',q:6},
+ {k:'ptz',ic:'🎯',t:'PTZ-камера',s:'удень 18 Вт, уночі 25 Вт',d:18,n:25,a:25,c:'#3E7487',q:0},
+ {k:'nvr',ic:'💾',t:'Реєстратор 8 каналів',s:'12 Вт',d:12,n:12,a:12,c:'#7A5AE0',q:1},
+ {k:'hdd',ic:'🗄',t:'Жорсткий диск',s:'6 Вт',d:6,n:6,a:6,c:'#9C84EC',q:2},
+ {k:'sw',ic:'🔀',t:'PoE-комутатор (власне)',s:'6 Вт',d:6,n:6,a:6,c:'#2B4A5C',q:1},
+ {k:'rt',ic:'📡',t:'Роутер',s:'8 Вт',d:8,n:8,a:8,c:'#55707F',q:1},
+ {k:'lock',ic:'🔒',t:'Електромагнітний замок',s:'6 Вт',d:6,n:6,a:6,c:'#2FB36D',q:2},
+ {k:'acc',ic:'🎛',t:'Контролер + зчитувач',s:'3 Вт',d:3,n:3,a:3,c:'#64C98F',q:1},
+ {k:'al',ic:'🚨',t:'Охоронний прилад + датчики',s:'4 Вт',d:4,n:4,a:4,c:'#F2B134',q:1},
+ {k:'sir',ic:'📢',t:'Сирена',s:'0 Вт, у тривозі 12 Вт',d:0,n:0,a:12,c:'#DA532C',q:1}];
+let mode='night';
+$('clist').innerHTML=D.map((x,i)=>'<div class="crow"><span class="ic">'+x.ic+'</span><span><b>'+x.t+'</b><small>'+x.s+'</small></span><span class="w" id="w'+i+'"></span><span class="step"><button data-i="'+i+'" data-d="-1" aria-label="Менше">−</button><output id="q'+i+'">'+x.q+'</output><button data-i="'+i+'" data-d="1" aria-label="Більше">+</button></span></div>').join('');
+$('clist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=D[+b.dataset.i];x.q=Math.max(0,Math.min(32,x.q+ +b.dataset.d));calc()});
+document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});
+function calc(){let tot=0;const parts=[];D.forEach((x,i)=>{const p=x[mode==='day'?'d':mode==='night'?'n':'a']*x.q;tot+=p;$('q'+i).textContent=x.q;$('w'+i).textContent=p?p+' Вт':'—';if(p)parts.push([x,p])});
+  $('cW').textContent=tot+' Вт';$('cA').textContent=(tot/12).toFixed(1).replace('.',',')+' А';$('cWh').textContent=tot*8+' Вт·год';
+  $('stack').innerHTML=parts.map(([x,p])=>'<i style="width:'+(p/tot*100)+'%;background:'+x.c+'" title="'+x.t+': '+p+' Вт">'+(p/tot>.09?x.ic+' '+p:'')+'</i>').join('');
+  const cam=D[0].q*D[0][mode==='day'?'d':mode==='night'?'n':'a']+D[1].q*D[1][mode==='day'?'d':mode==='night'?'n':'a'];
+  $('cNote').innerHTML=mode==='day'?'Удень ІЧ-підсвітка вимкнена. Але резерв рахуємо за ніччю — перемкніть на «Ніч».':mode==='night'?'Уночі камери споживають '+cam+' Вт — це '+(tot?Math.round(cam/tot*100):0)+' % усієї системи. Саме це значення беремо для розрахунку.':'Під час тривоги вмикається сирена. Для охоронної і пожежної сигналізації цей режим рахують окремо, як у нормі «24 + 3» з уроку 2.'}
+calc();
+/* tasks */
+RZ.task('a',60,{ok:'✅ Правильно! 36 + 12 + 12 = 60 Вт.',h1:'Не зовсім. Не забудьте диски: їх два, і кожен споживає окремо.',h2:'Остання спроба: камери 6 × 6, плюс реєстратор, плюс 2 диски по 6 Вт.'},
+ ()=>{RZ.bars([['a1','60%'],['a2','20%'],['a3','20%'],['a4','100%']]);setTimeout(()=>$('aRes').innerHTML='6 × 6 + 12 + 2 × 6 = <b>60 Вт</b>. Зверніть увагу: камери — це більше половини споживання.',1500)});
+RZ.task('b',5,{ok:'✅ Правильно! 60 ÷ 12 = 5 А.',h1:'Не зовсім. Згадайте формулу: струм = потужність ÷ напруга.',h2:'Остання спроба: 60 Вт поділити на 12 В.'},
+ ()=>{$('bF').textContent='I = 60 Вт ÷ 12 В = 5 А';$('bRes').innerHTML='З акумулятора 12 В береться <b>5 А</b>. Насправді трохи більше, бо інвертор має втрати — їх врахуємо коефіцієнтом ККД в уроці 5.'});
+RZ.quiz('opts1','q1Fb','✅ Так. Уночі вмикається ІЧ-підсвітка, і камера споживає максимум. Якщо резерв витримає ніч, він витримає і день.','Не так. Згадайте конструктор: у якому режимі камери споживають найбільше?');
+RZ.quiz('opts2','q2Fb','✅ Так. Портів вистачає, але бюджет 60 Вт менший за 80 Вт. Частина камер не отримає живлення.','Не так. Порахуйте: 8 камер по 10 Вт — скільки це разом і чи вміститься в 60 Вт?');
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

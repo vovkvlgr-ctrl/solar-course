@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Урок 4 · Акумулятори</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+.formula{font-family:var(--mono);font-size:21px;font-weight:600;color:var(--terra);background:#FFF4EF;border:2px dashed #F2B79F;border-radius:12px;padding:12px 16px;margin:6px 0 14px;text-align:center}
+#b1f,#b2f{transition:height 1.2s cubic-bezier(.2,.8,.2,1),y 1.2s cubic-bezier(.2,.8,.2,1)}
+.btypes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.btypes button{cursor:pointer;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;color:var(--ink)}
+.btypes b{font-family:var(--display);font-size:22px}
+.btypes span{font-size:14px;color:var(--muted)}
+.btypes button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.btypes button[aria-pressed="true"] span{color:#C9DDE6}
+.bview{display:grid;grid-template-columns:360px 1fr;gap:24px;align-items:center;background:var(--card);border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(24,48,62,.1)}
+.bview svg{width:100%;height:auto}
+.bdesc h3{font-size:22px;margin-bottom:8px}
+.bdesc p{font-size:16px;color:var(--muted);margin-bottom:10px}
+.bdesc .tags{display:flex;flex-wrap:wrap;gap:6px}
+.bdesc .tags span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.tg-p{background:#E6F6EC;color:#1D7A49}.tg-c{background:#FDECE8;color:#B4291B}
+#inner>*{animation:pin .5s both}
+.dod{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(24,48,62,.1);display:flex;flex-direction:column;gap:16px}
+.dodrow{display:grid;grid-template-columns:1fr;gap:6px}
+.dodrow span{font-size:14px;font-weight:600;color:var(--muted)}
+.dodrow b{font-family:var(--mono);font-size:20px;color:var(--ink)}
+.dbat{height:48px;border-radius:10px;border:3px solid #3E5A6A;display:flex;overflow:hidden;position:relative}
+.dbat::after{content:"";position:absolute;right:-12px;top:12px;width:8px;height:18px;background:#3E5A6A;border-radius:0 3px 3px 0}
+.dbat .use{width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.dbat .keep{flex:1;background:repeating-linear-gradient(45deg,#E3ECF1 0 8px,#D3DFE6 8px 16px);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted);font-style:normal}
+.dnote{font-size:14px;color:var(--muted)}
+.temp{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(24,48,62,.1);display:flex;flex-direction:column;gap:12px}
+.therm{height:14px;border-radius:7px;background:linear-gradient(90deg,#5DA9E9,#E3ECF1 50%,#F2875F);position:relative}
+.thf{position:absolute;top:-6px;width:26px;height:26px;border-radius:50%;background:var(--navy);border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:left .5s;transform:translateX(-50%)}
+.trow{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center}
+.trow span{font-size:14px;color:var(--muted);font-weight:600}
+.trow b{font-family:var(--mono);font-size:15px;text-align:right}
+.tb{height:26px;border-radius:8px;background:#E3ECF1;overflow:hidden}
+.tb i{display:block;height:100%;width:0;border-radius:8px;transition:width .6s,background .3s}
+.tmsg{font-size:15px;background:#F4F8FA;border-radius:10px;padding:10px 12px;min-height:48px}
+@media (max-width:860px){.btypes{grid-template-columns:1fr}.bview{grid-template-columns:1fr}.trow{grid-template-columns:110px 1fr 56px}}
+
+</style>
+</head>
+<body data-lesson="4">
+<div class="top"><div class="in">
+  <div class="crs">Резервне живлення об'єктів безпеки · <b>Урок 4 з 8</b></div>
+  <div class="prog" aria-label="Урок 4 з 8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Урок 4 · Акумулятори</p>
+      <h1>Однакові <span>100 А·год</span> — різна енергія</h1>
+      <p class="lead">На корпусі написано 100 А·год, але свинцевий акумулятор віддасть лише половину, а літієвий — майже все. Розберемо AGM, GEL і LiFePO₄: як вони влаштовані, скільки служать, як поводяться на морозі і як вибрати під задачу.</p>
+      <div class="chips"><span>⏱ 35 хвилин</span><span>📖 теорія</span><span>🔋 порівняння</span><span>🧮 2 задачі</span><span>❓ 2 питання</span></div>
+    </div>
+    <div class="count">
+      <div class="lbl">LiFePO₄ витримує приблизно</div>
+      <div class="num" id="heroNum">0</div>
+      <div class="unit">циклів і більше</div>
+      <div class="sub">AGM — лише сотні</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Зміст уроку"><div class="in">
+  <a href="#t1">1. Ємність і енергія</a>
+  <a href="#t2">2. Три типи акумуляторів</a>
+  <a href="#t3">3. Глибина розряду</a>
+  <a href="#t4">4. Мороз і спека</a>
+  <a href="#t5">5. Порівняння</a>
+  <a href="#t6">6. Як вибрати</a>
+  <a href="#t7">7. Задачі</a>
+  <a href="#t8">8. Перевір себе</a>
+</div></nav>
+
+<section class="sec" id="t1"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 1</p><h2>Ємність і енергія: А·год і Вт·год</h2>
+  <p>На акумуляторі пишуть ємність в ампер-годинах. Але для розрахунку резерву важливіша енергія у ват-годинах.</p></div>
+  <div class="theory">
+    <div class="tx">
+      <p><b>Ємність, А·год</b> — скільки годин акумулятор може віддавати струм 1 А. Акумулятор 18 А·год теоретично віддає 1 А протягом 18 годин або 2 А протягом 9 годин.</p>
+      <p><b>Енергія, Вт·год</b> — ємність × напруга:</p>
+      <div class="formula">E (Вт·год) = U (В) × C (А·год)</div>
+      <p>Чому це важливо? Акумулятори 12 В і 24 В з однаковими «100 А·год» мають різну енергію: 1200 і 2400 Вт·год. Порівнювати акумулятори різної напруги можна лише у ват-годинах.</p>
+      <p><b>Номінальна напруга</b> різна для різних хімій: свинцевий 12 В має номінал <b>12 В</b>, а літієвий LiFePO₄ — <b>12,8 В</b>. Тому літієвий «12-вольтовий» на 100 А·год зберігає 1280 Вт·год.</p>
+    </div>
+    <div class="chain">
+      <svg viewBox="0 0 520 300" role="img" aria-label="Два акумулятори: 12 В і 24 В по 100 А·год мають різну енергію">
+        <rect width="520" height="300" fill="#F6FAFC"/>
+        <g transform="translate(60,60)">
+          <rect width="150" height="150" rx="14" fill="#3E5A6A"/><rect x="25" y="-12" width="22" height="14" rx="3" fill="#3E5A6A"/><rect x="103" y="-12" width="22" height="14" rx="3" fill="#3E5A6A"/>
+          <rect id="b1f" x="12" y="138" width="126" height="0" rx="6" fill="#5895A7"/>
+          <text x="75" y="70" text-anchor="middle" font-family="Rubik,Arial" font-size="22" font-weight="700" fill="#fff">12 В</text>
+          <text x="75" y="96" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" fill="#DCEAF0">100 А·год</text>
+          <text id="b1t" x="75" y="190" text-anchor="middle" font-family="IBM Plex Mono" font-size="18" font-weight="600" fill="#18303E">1200 Вт·год</text>
+        </g>
+        <g transform="translate(310,60)">
+          <rect width="150" height="150" rx="14" fill="#3E5A6A"/><rect x="25" y="-12" width="22" height="14" rx="3" fill="#3E5A6A"/><rect x="103" y="-12" width="22" height="14" rx="3" fill="#3E5A6A"/>
+          <rect id="b2f" x="12" y="138" width="126" height="0" rx="6" fill="#2FB36D"/>
+          <text x="75" y="70" text-anchor="middle" font-family="Rubik,Arial" font-size="22" font-weight="700" fill="#fff">24 В</text>
+          <text x="75" y="96" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" fill="#DCEAF0">100 А·год</text>
+          <text id="b2t" x="75" y="190" text-anchor="middle" font-family="IBM Plex Mono" font-size="18" font-weight="600" fill="#18303E">2400 Вт·год</text>
+        </g>
+        <text x="260" y="140" text-anchor="middle" font-family="Rubik,Arial" font-size="30" font-weight="800" fill="#DA532C">≠</text>
+        <text x="260" y="34" text-anchor="middle" font-family="IBM Plex Sans,Arial" font-size="14" fill="#557080">Однакові ампер-години — різна енергія</text>
+      </svg>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t2"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 2</p><h2>Три типи акумуляторів</h2>
+  <p>У системах безпеки найчастіше трапляються три типи. Натисніть на тип, щоб побачити, що в нього всередині.</p></div>
+  <div class="btypes" id="btypes">
+    <button data-t="agm" aria-pressed="true"><b>AGM</b><span>свинцевий, скловолокно</span></button>
+    <button data-t="gel" aria-pressed="false"><b>GEL</b><span>свинцевий, гель</span></button>
+    <button data-t="lfp" aria-pressed="false"><b>LiFePO₄</b><span>літій-залізо-фосфат</span></button>
+  </div>
+  <div class="bview">
+    <svg viewBox="0 0 360 280" id="bsvg" role="img" aria-label="Будова акумулятора">
+      <rect x="40" y="40" width="280" height="210" rx="16" fill="#3E5A6A"/>
+      <rect x="80" y="24" width="40" height="20" rx="4" fill="#DA532C"/><rect x="240" y="24" width="40" height="20" rx="4" fill="#24394A"/>
+      <text x="100" y="20" text-anchor="middle" font-family="Rubik" font-size="16" font-weight="700" fill="#DA532C">+</text><text x="260" y="20" text-anchor="middle" font-family="Rubik" font-size="16" font-weight="700" fill="#3E5A6A">−</text>
+      <g id="inner"></g>
+    </svg>
+    <div class="bdesc" id="bdesc"></div>
+  </div>
+</div></section>
+
+<section class="sec" id="t3"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 3</p><h2>Глибина розряду: скільки можна взяти</h2>
+  <p>Глибина розряду (DoD) — яку частину ємності ми забираємо з акумулятора. Від неї залежить і корисна енергія, і скільки років він прослужить.</p></div>
+  <div class="theory">
+    <div class="tx">
+      <p><b>Свинцеві AGM і GEL</b> не люблять глибокого розряду. Якщо регулярно розряджати їх «в нуль», вони швидко втрачають ємність. Для тривалої служби розраховують розряд приблизно до <b>50 %</b>.</p>
+      <p><b>LiFePO₄</b> спокійно віддає <b>80–90 %</b> ємності і при цьому витримує тисячі циклів. Від глибокого розряду його захищає вбудована плата BMS — вона вимкне акумулятор, перш ніж він пошкодиться.</p>
+      <p>Тому з двох акумуляторів «12 В 100 А·год» корисної енергії:</p>
+      <ul>
+        <li>AGM: 12 В × 100 А·год × 50 % = <b>600 Вт·год</b></li>
+        <li>LiFePO₄: 12,8 В × 100 А·год × 90 % ≈ <b>1150 Вт·год</b></li>
+      </ul>
+      <p>Майже вдвічі більше з тієї самої «сотні».</p>
+    </div>
+    <div class="dod">
+      <div class="dodrow"><span>AGM 12 В 100 А·год</span><div class="dbat"><i class="use" id="d1" style="background:var(--amber)"></i><i class="keep">не чіпаємо</i></div><b id="d1t">600 Вт·год</b></div>
+      <div class="dodrow"><span>LiFePO₄ 12,8 В 100 А·год</span><div class="dbat"><i class="use" id="d2" style="background:var(--green)"></i><i class="keep">10 %</i></div><b id="d2t">1150 Вт·год</b></div>
+      <p class="dnote">Жовта і зелена частини — енергія, яку можна безпечно використати. Сіра — запас, який лишаємо, щоб акумулятор жив довго.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t4"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 4</p><h2>Мороз і спека</h2>
+  <p>Камери і шафи часто стоять на вулиці або в неопалюваному складі. Температура сильно впливає на акумулятори.</p></div>
+  <div class="theory">
+    <div class="temp">
+      <div class="res" role="group" aria-label="Температура" id="tbtn">
+        <span class="t">Температура:</span>
+        <button data-c="25" aria-pressed="true">+25 °C</button>
+        <button data-c="0" aria-pressed="false">0 °C</button>
+        <button data-c="-20" aria-pressed="false">−20 °C</button>
+      </div>
+      <div class="therm"><div class="thf" id="thf"></div></div>
+      <div class="trow"><span>AGM: віддасть</span><div class="tb"><i id="tA"></i></div><b id="tAt"></b></div>
+      <div class="trow"><span>LiFePO₄: віддасть</span><div class="tb"><i id="tL"></i></div><b id="tLt"></b></div>
+      <div class="trow"><span>LiFePO₄: зарядиться?</span><div class="tb"><i id="tC"></i></div><b id="tCt"></b></div>
+      <p class="tmsg" id="tmsg"></p>
+    </div>
+    <div class="tx">
+      <p><b>На морозі</b> хімічні реакції сповільнюються, і акумулятор віддає менше енергії. Свинцевий втрачає помітну частину ємності, літієвий — менше.</p>
+      <p><b>Головна пастка LiFePO₄:</b> його не можна заряджати при температурі нижче 0 °C. BMS просто заблокує заряд. Тобто взимку на вулиці літієвий акумулятор розрядиться і не зарядиться назад, доки не потеплішає. Рішення — модель з <b>вбудованим підігрівом</b> або розміщення в теплому приміщенні.</p>
+      <p><b>У спеку</b> акумулятори старіють швидше. Свинцевим особливо шкодить тривала робота при +35 °C і вище. Тому шафу з акумуляторами не ставлять на сонце і біля обігрівачів.</p>
+      <p class="src">Цифри на графіку орієнтовні й показують тенденцію. Точні значення — у паспорті конкретного акумулятора.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="t5"><div class="in">
+  <div class="head"><p class="eyebrow">Порівняння</p><h2>AGM, GEL чи LiFePO₄</h2></div>
+  <div class="cmp"><table>
+    <thead><tr><th></th><th>AGM</th><th>GEL</th><th>LiFePO₄</th></tr></thead>
+    <tbody>
+      <tr><td>Номінальна напруга «12 В»</td><td>12 В</td><td>12 В</td><td>12,8 В</td></tr>
+      <tr><td>Корисна глибина розряду</td><td>≈ 50 %</td><td>≈ 50–60 %</td><td>80–90 %</td></tr>
+      <tr><td>Ресурс у циклах</td><td>сотні</td><td>більше, ніж AGM</td><td>тисячі</td></tr>
+      <tr><td>Вага при тій самій енергії</td><td>важкий</td><td>важкий</td><td>у 2–3 рази легший</td></tr>
+      <tr><td>Мороз</td><td>віддає помітно менше</td><td>трохи краще за AGM</td><td>не заряджається нижче 0 °C без підігріву</td></tr>
+      <tr><td>Зарядний пристрій</td><td>звичайний 13,8 В</td><td>звичайний, з правильною напругою</td><td>потрібна підтримка LiFePO₄</td></tr>
+      <tr><td>Ціна покупки</td><td>найнижча</td><td>вища за AGM</td><td>найвища</td></tr>
+      <tr><td>Ціна за роки служби</td><td>висока, часто міняти</td><td>середня</td><td>найнижча при частих відключеннях</td></tr>
+      <tr><td>Де доречний</td><td>рідкі відключення, малий резерв</td><td>частіші розряди, тепле приміщення</td><td>щоденні відключення, довгий резерв</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section class="sec alt" id="t6"><div class="in">
+  <div class="head"><p class="eyebrow">Практика</p><h2>Як вибрати і що є на viatec.ua</h2>
+  <p>Правило просте: <b>якщо відключення бувають щодня — LiFePO₄</b>. Якщо резерв потрібен рідко і на кілька годин — AGM дешевше. Перед заміною AGM на LiFePO₄ перевірте, чи блок живлення вміє заряджати літієві акумулятори.</p></div>
+  <div class="vars">
+    <div class="var">
+      <div class="vp" style="background:linear-gradient(135deg,#F2B134,#D9901A)"><span class="n">AGM / GEL</span><svg width="140" height="110" viewBox="0 0 140 110"><rect x="14" y="20" width="112" height="80" rx="10" fill="#2B3F4B"/><rect x="30" y="10" width="18" height="12" rx="2" fill="#DA532C"/><rect x="92" y="10" width="18" height="12" rx="2" fill="#24394A"/><text x="70" y="68" text-anchor="middle" font-family="Rubik" font-size="18" font-weight="700" fill="#F2B134">12V</text></svg></div>
+      <div class="vb"><h3>Свинцеві акумулятори для блоків живлення</h3>
+        <p>Класика для блоків безперебійного живлення 12 В і невеликих ДБЖ. Розмір 7 А·год вміщується в більшість корпусів блоків, 18 А·год — у більші металеві.</p>
+        <div class="eq"><div class="h">Приклади на viatec.ua</div><ul>
+          <li><a href="https://viatec.ua/product/Ritar-RT1270" target="_blank" rel="noopener"><b>Ritar RT1270</b><span>AGM, 12 В, 7 А·год</span></a></li>
+          <li><a href="https://viatec.ua/product/Ultracell-UL79-12-AGM-12V-9-Ah" target="_blank" rel="noopener"><b>Ultracell UL9-12</b><span>AGM, 12 В, 9 А·год</span></a></li>
+          <li><a href="https://viatec.ua/product/Full-Energy-FEP-1212" target="_blank" rel="noopener"><b>Full Energy FEP-1212</b><span>AGM, 12 В, 12 А·год</span></a></li>
+          <li><a href="https://viatec.ua/product/Ritar-RT12180" target="_blank" rel="noopener"><b>Ritar RT12180</b><span>AGM, 12 В, 18 А·год</span></a></li>
+          <li><a href="https://viatec.ua/product/MERLION-GL1270F2" target="_blank" rel="noopener"><b>Merlion GL1270F2</b><span>GEL, 12 В, 7 А·год</span></a></li>
+          <li><a href="https://viatec.ua/product/Full-Energy-FEL-1220" target="_blank" rel="noopener"><b>Full Energy FEL-1220</b><span>GEL, 12 В, 20 А·год</span></a></li>
+        </ul></div></div>
+    </div>
+    <div class="var">
+      <div class="vp" style="background:linear-gradient(135deg,#2FB36D,#1F8A52)"><span class="n">LiFePO₄</span><svg width="140" height="110" viewBox="0 0 140 110"><rect x="14" y="20" width="112" height="80" rx="10" fill="#F4F7F9"/><rect x="30" y="10" width="18" height="12" rx="2" fill="#DA532C"/><rect x="92" y="10" width="18" height="12" rx="2" fill="#24394A"/><g fill="#2FB36D"><rect x="26" y="70" width="88" height="16" rx="3"/><rect x="26" y="50" width="88" height="16" rx="3"/><rect x="26" y="30" width="88" height="16" rx="3" opacity=".45"/></g></svg></div>
+      <div class="vb"><h3>Літієві акумулятори LiFePO₄</h3>
+        <p>Маленькі 6–12 А·год замінюють свинцеві в блоках живлення (якщо блок підтримує LiFePO₄). Великі 50 А·год і 25,6 В — для інверторів і довгого резерву. Модель Ritar G3 має підігрів для роботи на морозі.</p>
+        <div class="eq"><div class="h">Приклади на viatec.ua</div><ul>
+          <li><a href="https://viatec.ua/product/Ritar-R-LFP128V6AHn" target="_blank" rel="noopener"><b>Ritar R-LFP12.8V6AH</b><span>12,8 В, 6 А·год</span></a></li>
+          <li><a href="https://viatec.ua/product/Ritar-R-LFP128V9AH" target="_blank" rel="noopener"><b>Ritar R-LFP12.8V9AH</b><span>12,8 В, 9 А·год</span></a></li>
+          <li><a href="https://viatec.ua/product/Merlion-LiFePO4-128-12v1" target="_blank" rel="noopener"><b>Merlion LiFePO4 12.8V 12Ah</b><span>12,8 В, 12 А·год</span></a></li>
+          <li><a href="https://viatec.ua/product/Ritar-R-LFP128V24AH" target="_blank" rel="noopener"><b>Ritar R-LFP12.8V24AH</b><span>12,8 В, 24 А·год</span></a></li>
+          <li><a href="https://viatec.ua/product/Ritar-R-LFP128V50AHnob" target="_blank" rel="noopener"><b>Ritar R-LFP12.8V50AH</b><span>12,8 В, 50 А·год</span></a></li>
+          <li><a href="https://viatec.ua/product/Ritar-LFP256V50AH-G3-bl-pidigriv" target="_blank" rel="noopener"><b>Ritar LFP25.6V50AH G3</b><span>25,6 В, 50 А·год, з підігрівом</span></a></li>
+        </ul></div>
+        <div class="info" style="margin-top:6px"><b>Блок, що заряджає LiFePO₄:</b> <a href="https://viatec.ua/product/psu-12055m-12-8lfp-7ah" target="_blank" rel="noopener">PSU-1205-LFP(M) 12V/5A</a> працює з LiFePO₄, GEL і AGM.</div>
+      </div>
+    </div>
+  </div>
+  <p class="src">Наявність і характеристики — на сторінках товарів viatec.ua.</p>
+</div></section>
+
+<section class="sec" id="t7"><div class="in">
+  <div class="task">
+    <div><span class="badge">🧮 Міні-задача 1</span>
+      <h3>Скільки корисної енергії в AGM?</h3>
+      <p class="q">В блоці живлення стоїть акумулятор <b>AGM 12 В 18 А·год</b>. Для тривалої служби розряджаємо його до <b>50 %</b>. Скільки ват-годин корисної енергії ми отримаємо?</p>
+      <div class="ans"><input id="aIn" type="number" step="1" inputmode="decimal" placeholder="?" aria-label="Енергія у ват-годинах"><span class="u">Вт·год</span><button class="chk" id="aChk">Перевірити</button></div>
+      <div class="tries" id="aTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="aFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div>
+      <div class="sb">
+        <div class="ln"><span>Уся енергія</span><div><i id="a1" style="width:0;background:var(--navy)">12 × 18 = 216</i></div></div>
+        <div class="ln"><span>Корисна 50 %</span><div><i id="a2" style="width:0;background:var(--amber)">108 Вт·год</i></div></div>
+      </div><div class="res2" id="aRes"></div></div>
+  </div>
+  <div class="task" style="margin-top:22px">
+    <div><span class="badge">🧮 Міні-задача 2</span>
+      <h3>А скільки в LiFePO₄?</h3>
+      <p class="q">Замість нього ставимо <b>LiFePO₄ 12,8 В 24 А·год</b> і використовуємо <b>90 %</b> ємності. Скільки ват-годин корисної енергії? Округліть до цілого.</p>
+      <div class="ans"><input id="bIn" type="number" step="1" inputmode="decimal" placeholder="?" aria-label="Енергія у ват-годинах"><span class="u">Вт·год</span><button class="chk" id="bChk">Перевірити</button></div>
+      <div class="tries" id="bTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="bFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div>
+      <div class="sb">
+        <div class="ln"><span>Уся енергія</span><div><i id="b1" style="width:0;background:var(--navy)">12,8 × 24 = 307</i></div></div>
+        <div class="ln"><span>Корисна 90 %</span><div><i id="b2" style="width:0;background:var(--green)">≈ 276 Вт·год</i></div></div>
+        <div class="ln"><span>AGM для порівн.</span><div><i id="b3" style="width:0;background:var(--amber)">108</i></div></div>
+      </div><div class="res2" id="bRes"></div></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t8"><div class="in">
+  <div class="quiz"><span class="qbadge">❓ Питання 1</span>
+    <h3>Шафа з LiFePO₄ стоїть на вулиці. Узимку −15 °C, і акумулятор після відключення не заряджається. Чому?</h3>
+    <div class="opts" id="opts1">
+      <button data-ok="0">Акумулятор зламався від морозу</button>
+      <button data-ok="1">BMS блокує заряд LiFePO₄ нижче 0 °C — потрібна модель з підігрівом або тепле місце</button>
+      <button data-ok="0">Блок живлення не працює на морозі</button>
+      <button data-ok="0">Так має бути, він зарядиться наступного дня</button>
+    </div><div class="fb" id="q1Fb"></div></div>
+  <div class="quiz" style="margin-top:18px"><span class="qbadge">❓ Питання 2</span>
+    <h3>У блоці живлення 12 В стояв AGM. Замовник хоче поставити LiFePO₄. Що треба перевірити насамперед?</h3>
+    <div class="opts" id="opts2">
+      <button data-ok="0">Колір корпусу акумулятора</button>
+      <button data-ok="0">Нічого, вони взаємозамінні</button>
+      <button data-ok="1">Чи вміє блок живлення заряджати LiFePO₄ (наприклад, PSU-1205-LFP)</button>
+      <button data-ok="0">Чи вміститься більший акумулятор</button>
+    </div><div class="fb" id="q2Fb"></div></div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div class="rem"><h2>Запам'ятай</h2><ul>
+    <li>Енергія акумулятора, Вт·год = напруга × ємність. Порівнюйте акумулятори у ват-годинах.</li>
+    <li>Свинцеві AGM і GEL розряджаємо приблизно до 50 %, LiFePO₄ — до 80–90 %.</li>
+    <li>LiFePO₄ витримує тисячі циклів і легший, але дорожчий і потребує сумісного зарядного пристрою.</li>
+    <li>На морозі акумулятори віддають менше. LiFePO₄ не заряджається нижче 0 °C без підігріву.</li>
+    <li>Щоденні відключення — LiFePO₄. Рідкі й короткі — можна AGM.</li>
+  </ul></div>
+  <div class="next"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#5895A7" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l4 4-4 4"/></svg>
+  <div><b>Далі — урок 5: Розрахунок ємності</b><br><span>Збираємо все разом: навантаження, години, тип акумулятора і запаси — і отримуємо потрібні ампер-години.</span></div></div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+const {$,R}=RZ;RZ.count('heroNum',3000);
+RZ.onView($('t1'),()=>{const set=(id,h)=>{$(id).setAttribute('height',h);$(id).setAttribute('y',138-h)};set('b1f',60);set('b2f',126)});
+/* types */
+const T={
+ agm:{h:'AGM — свинцевий з абсорбованим електролітом',p:['Електроліт (кислота) просочує склоповолокняні мати між свинцевими пластинами, тому акумулятор не тече і не потребує доливання.','Найдешевший і найпоширеніший. Стоїть у більшості блоків живлення і ДБЖ.'],pl:['Недорогий','Простий заряд 13,8 В','Не обслуговується'],mi:['Боїться глибокого розряду','Сотні циклів','Важкий'],
+  draw:()=>{let s='';for(let i=0;i<6;i++){const x=60+i*42;s+='<rect x="'+x+'" y="60" width="10" height="170" fill="#8A9AA3" style="animation-delay:'+(i*.06)+'s"/><rect x="'+(x+12)+'" y="60" width="18" height="170" fill="#F2E3B5" opacity=".9" style="animation-delay:'+(i*.06+.03)+'s"/>'}return s+'<rect x="100" y="134" width="160" height="24" rx="6" fill="#fff"/><text x="180" y="151" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="700" fill="#18303E">свинець + скломати</text>'}},
+ gel:{h:'GEL — свинцевий з гелевим електролітом',p:['Електроліт загущений до стану гелю. Пластини такі самі свинцеві.','Краще за AGM переносить глибші розряди і часті цикли, але чутливіший до напруги заряду.'],pl:['Більше циклів, ніж AGM','Не тече'],mi:['Дорожчий за AGM','Потрібна правильна напруга заряду','Важкий'],
+  draw:()=>{let s='<rect x="56" y="58" width="248" height="176" rx="8" fill="#9BD3C4" opacity=".55"/>';for(let i=0;i<6;i++){const x=64+i*40;s+='<rect x="'+x+'" y="66" width="10" height="160" fill="#8A9AA3" style="animation-delay:'+(i*.06)+'s"/>'}return s+'<rect x="110" y="134" width="140" height="24" rx="6" fill="#fff"/><text x="180" y="151" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="700" fill="#18303E">свинець у гелі</text>'}},
+ lfp:{h:'LiFePO₄ — літій-залізо-фосфатний',p:['Усередині — літієві комірки по 3,2 В. Чотири послідовно дають 12,8 В. Плата BMS стежить за кожною коміркою, температурою і струмом.','Найбезпечніша серед літієвих хімій: стабільна, не схильна до займання, як деякі інші літієві акумулятори.'],pl:['Тисячі циклів','80–90 % ємності','Легкий'],mi:['Дорожчий на старті','Не заряджається на морозі без підігріву','Потрібен сумісний заряд'],
+  draw:()=>{let s='';for(let i=0;i<4;i++){const x=62+i*62;s+='<rect x="'+x+'" y="96" width="52" height="130" rx="8" fill="#2FB36D" style="animation-delay:'+(i*.08)+'s"/><text x="'+(x+26)+'" y="166" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" font-weight="600" fill="#fff">3,2 В</text>'}
+   return s+'<rect x="62" y="56" width="238" height="28" rx="6" fill="#24394A"/><text x="181" y="75" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" font-weight="600" fill="#7EE2A0">BMS · захист і контроль</text>'}}};
+function bset(k){document.querySelectorAll('#btypes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k));const t=T[k];$('inner').innerHTML=t.draw();
+  $('bdesc').innerHTML='<h3>'+t.h+'</h3>'+t.p.map(x=>'<p>'+x+'</p>').join('')+'<div class="tags">'+t.pl.map(x=>'<span class="tg-p">+ '+x+'</span>').join('')+t.mi.map(x=>'<span class="tg-c">− '+x+'</span>').join('')+'</div>'}
+document.querySelectorAll('#btypes button').forEach(b=>b.onclick=()=>bset(b.dataset.t));bset('agm');
+/* dod */
+RZ.onView($('t3'),()=>{$('d1').style.width='50%';setTimeout(()=>$('d2').style.width='90%',300)});
+/* temperature (orientовні значення) */
+const TT={'25':[100,100,1,'При +25 °C обидва акумулятори працюють на повну.'],'0':[85,95,1,'При 0 °C свинцевий уже віддає менше. LiFePO₄ — майже повністю, але це межа, нижче якої він не заряджається.'],'-20':[55,80,0,'При −20 °C свинцевий віддає лише близько половини. LiFePO₄ розряджається, але <b>зарядитися не може</b>, якщо немає підігріву.']};
+function tset(c){document.querySelectorAll('#tbtn button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));const v=TT[c];
+  $('thf').style.left=({'25':'85%','0':'50%','-20':'12%'})[c];
+  $('tA').style.width=v[0]+'%';$('tA').style.background=v[0]>80?'var(--amber)':'var(--red)';$('tAt').textContent='≈'+v[0]+'%';
+  $('tL').style.width=v[1]+'%';$('tL').style.background='var(--green)';$('tLt').textContent='≈'+v[1]+'%';
+  $('tC').style.width=v[2]?'100%':'100%';$('tC').style.background=v[2]?'var(--green)':'repeating-linear-gradient(45deg,#E04A3A 0 8px,#F08070 8px 16px)';$('tCt').textContent=v[2]?'так':'ні';
+  $('tmsg').innerHTML=v[3]}
+document.querySelectorAll('#tbtn button').forEach(b=>b.onclick=()=>tset(b.dataset.c));tset('25');
+/* tasks */
+RZ.task('a',108,{ok:'✅ Правильно! 12 × 18 × 0,5 = 108 Вт·год.',h1:'Не зовсім. Спочатку знайдіть усю енергію: напруга × ємність.',h2:'Остання спроба: 12 В × 18 А·год, а потім візьміть половину.'},
+ ()=>{RZ.bars([['a1','100%'],['a2','50%']]);setTimeout(()=>$('aRes').innerHTML='12 В × 18 А·год = 216 Вт·год, з них корисних <b>108 Вт·год</b>. Камера на 6 Вт пропрацює від нього лише 18 годин.',800)});
+RZ.task('b',276,{ok:'✅ Правильно! 12,8 × 24 × 0,9 ≈ 276 Вт·год.',h1:'Не зовсім. Пам\'ятайте: номінал LiFePO₄ — 12,8 В, а не 12 В.',h2:'Остання спроба: 12,8 × 24, потім × 0,9.'},
+ ()=>{RZ.bars([['b1','100%'],['b2','90%'],['b3','35%']]);setTimeout(()=>$('bRes').innerHTML='12,8 × 24 × 0,9 ≈ <b>276 Вт·год</b> — у 2,5 раза більше, ніж корисна енергія AGM 18 А·год, хоча ємність на корпусі лише на третину більша.',1100)},1.01);
+RZ.quiz('opts1','q1Fb','✅ Так. Нижче 0 °C BMS блокує заряд, щоб не пошкодити комірки. Для вулиці беріть LiFePO₄ з підігрівом або ставте його в тепле місце.','Не так. Згадайте розділ «Мороз і спека»: що робить BMS при мінусовій температурі?');
+RZ.quiz('opts2','q2Fb','✅ Так. LiFePO₄ потребує іншого алгоритму заряду. Блок для AGM може не зарядити його повністю або взагалі «не побачити». Перевірте, що блок підтримує LiFePO₄, як PSU-1205-LFP(M).','Не так. Головне — чи зможе блок правильно заряджати нову хімію.');
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

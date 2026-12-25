@@ -5,14 +5,14 @@
   var LESSONS=[
     {n:1,t:"Навіщо резерв системам безпеки",ready:true},
     {n:2,t:"Вимоги і норми",ready:true},
-    {n:3,t:"Скільки споживає система",ready:false},
-    {n:4,t:"Акумулятори",ready:false},
+    {n:3,t:"Скільки споживає система",ready:true},
+    {n:4,t:"Акумулятори",ready:true},
     {n:5,t:"Розрахунок ємності",ready:false},
     {n:6,t:"Обладнання для резерву",ready:false},
     {n:7,t:"Монтаж і безпека",ready:false},
     {n:8,t:"Моніторинг і обслуговування",ready:false},
-    {n:"П",t:"Практична робота «Склад»",ready:false,cls:"pr"},
-    {n:"Т",t:"Фінальний тест",ready:false,cls:"ts"}
+    {n:"П",id:"P",dir:"practice",t:"Практична робота «Склад»",ready:false,cls:"pr"},
+    {n:"Т",id:"T",dir:"test",t:"Фінальний тест",ready:false,cls:"ts"}
   ];
   var cur=String(document.body.getAttribute('data-lesson')||'');
 
@@ -59,11 +59,11 @@
   var aside=document.createElement('aside');aside.className='cn-aside';aside.setAttribute('aria-label','Уроки курсу');
   var html='<button class="cn-close" aria-label="Закрити">×</button><div class="cn-head"><span class="k">Курс</span><b>Резервне живлення об\'єктів безпеки</b><div class="cn-bar"><i style="width:'+(done/LESSONS.length*100)+'%"></i></div><small>Готово: '+done+' з '+LESSONS.length+'</small></div><ul class="cn-list">';
   LESSONS.forEach(function(l){
-    var isCur=String(l.n)===cur;
+    var isCur=String(l.id||l.n)===cur;
     var cls='cn-item'+(l.cls?' '+l.cls:'')+(isCur?' cur':'')+(!l.ready&&!isCur?' lock':'');
     var label=(typeof l.n==='number'?'Урок '+l.n:'');
-    var inner='<span class="nm">'+l.n+'</span><span>'+l.t+'<span class="tag">'+(isCur?'Ви тут':(l.ready?label:'Скоро'))+'</span></span>';
-    if(l.ready&&!isCur&&typeof l.n==='number') html+='<li><a class="'+cls+'" href="../lesson'+l.n+'/">'+inner+'</a>';
+    var inner='<span class="nm">'+l.n+'</span><span>'+l.t+'<span class="tag">'+(isCur?'Ви тут':(l.ready?(label||'Відкрити'):'Скоро'))+'</span></span>';
+    if(l.ready&&!isCur) html+='<li><a class="'+cls+'" href="../'+(l.dir||'lesson'+l.n)+'/">'+inner+'</a>';
     else html+='<li><div class="'+cls+'"'+(isCur?' aria-current="page"':'')+'>'+inner+'</div>';
     if(isCur){
       var links=document.querySelectorAll('.toc a');
