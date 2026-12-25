@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Урок 4 · Deye та інші: що заявлено</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+.arch3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.arch3>div{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 6px 20px rgba(24,48,62,.08);border-top:6px solid var(--teal)}
+.arch3>div:nth-child(2){border-color:var(--violet)}.arch3 .best{border-color:var(--green)}
+.arch3 .tag{display:inline-block;font-family:var(--display);font-weight:800;font-size:22px;color:var(--navy);margin-bottom:6px}
+.arch3 .best .tag{color:#1D6A41}
+.arch3 h3{font-size:19px;margin-bottom:6px}.arch3 p{font-size:15px;color:var(--muted)}
+.sim{display:flex;flex-direction:column;gap:12px}
+.simrow{display:grid;grid-template-columns:190px auto 1fr;gap:10px;align-items:center}
+.simrow>span{font-weight:600;font-size:14.5px;color:var(--muted)}
+.simrow .res{grid-column:2/4}
+.u2{font-style:normal;color:var(--muted)}
+.step{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:12px;overflow:hidden;width:max-content}
+.step button{border:0;background:#F6FAFC;font-size:22px;font-weight:700;width:44px;height:40px;cursor:pointer;color:var(--navy)}
+.step b{min-width:60px;text-align:center;font-family:var(--display);font-size:20px}
+.flowbars{display:flex;flex-direction:column;gap:8px}
+.flowbars>div{display:grid;grid-template-columns:170px 1fr 70px;gap:10px;align-items:center}
+.flowbars span{font-size:14px;color:var(--muted)}
+.flowbars>div>div{height:24px;border-radius:7px;background:#E3ECF1;overflow:hidden}
+.flowbars i{display:block;height:100%;border-radius:7px;transition:width .6s}
+#fb1{background:linear-gradient(90deg,#8CC3D3,#5895A7)}#fb2{background:linear-gradient(90deg,#F2B134,#2FB36D)}
+.flowbars b{font-family:var(--display);font-size:16px;text-align:right}
+.verdict.ok{background:#1D6A41}.verdict.warn{background:#8A5A00}.verdict.bad{background:#9B2A1C}
+.verdict.ok b,.verdict.warn b,.verdict.bad b{color:#fff}
+.yesno{border-radius:16px;padding:20px 22px;background:var(--card);box-shadow:0 4px 14px rgba(24,48,62,.07)}
+.yesno h3{font-size:19px;margin-bottom:8px}.yesno p{font-size:15.5px}
+.yesno.yes{border-top:5px solid var(--green)}.yesno.yes h3{color:#1D6A41}
+.yesno.no{border-top:5px solid var(--red)}.yesno.no h3{color:#9B2A1C}
+@media(max-width:860px){.arch3{grid-template-columns:1fr}.simrow{grid-template-columns:1fr}.simrow .res{grid-column:auto}.flowbars>div{grid-template-columns:1fr 60px}.flowbars span{grid-column:1/3}}
+
+</style>
+</head>
+<body data-lesson="4">
+<div class="top"><div class="in">
+  <div class="crs">Перемикання 0 мс · <b>Урок 4 з 5</b></div>
+  <div class="prog" aria-label="Урок 4 з 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Урок 4 · Deye та інші: що заявлено</p>
+      <h1>4 мс, &lt;10 мс, 20 мс чи 0 мс: <span>що стоїть за цифрою</span></h1>
+      <p class="lead">У Deye є три різні архітектури резерву, і в кожної свій час переходу. Розберемо їх, заглянемо всередину True0ms, подивимося, як зробити безперервний вихід на двох Victron, і чесно порівняємо, що заявляють різні виробники.</p>
+      <div class="chips"><span>⏱ 40 хвилин</span><span>📖 теорія</span><span>⚖️ баланс True0ms</span><span>📊 порівняння виробників</span><span>🧮 2 задачі</span><span>❓ 2 питання</span></div>
+    </div>
+    <div class="count">
+      <div class="lbl">Діапазон потужностей системи Deye True0ms — до</div>
+      <div class="num" id="heroNum">0</div>
+      <div class="unit">МВт</div>
+      <div class="sub">від 100 кВт, за брошурою Deye</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Зміст уроку"><div class="in">
+  <a href="#t1">1. Три архітектури Deye</a>
+  <a href="#t2">2. True0ms зсередини</a>
+  <a href="#t3">3. Два MultiPlus по DC</a>
+  <a href="#t4">4. Порівняння виробників</a>
+  <a href="#t5">5. 10 чи 20 мс: дата документа</a>
+  <a href="#t6">6. Задачі</a>
+  <a href="#t7">7. Перевір себе</a>
+</div></nav>
+
+<section class="sec" id="t1"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 1</p><h2>Deye: три способи побудувати резерв</h2>
+  <p>Відмінність між ними — не в налаштуванні, а в силовому шляху. І потужність об'єкта не визначає допустиму паузу.</p></div>
+  <div class="arch3">
+    <div><span class="tag">≈ 4 мс</span><h3>Гібриди 3–80 кВт</h3><p>Мережа або автономний інвертор. 4 мс — заявлений показник лінійки в оглядовій брошурі; для конкретної моделі звіряйте з її документацією.</p></div>
+    <div><span class="tag">&lt;10 / &lt;20 мс</span><h3>PCS + статичний перемикач</h3><p>PCS 100/125 кВт з SUN-STS500L, а також комплект MS-GS215-2H3 + MS-TS500-2. Окремий блок STS на AC-стороні.</p></div>
+    <div class="best"><span class="tag">0 мс</span><h3>True0ms C&amp;I ESS</h3><p>Окремі мережевий AC/DC і вихідний PCS, спільна DC-шина. Онлайн-архітектура, діапазон 100 кВт – 2,5 МВт.</p></div>
+  </div>
+  <div class="theory" style="margin-top:20px">
+    <div class="tx">
+      <p><b>Як підключено SUN-STS500L.</b> До нього під'єднують мережу (GRID), генератор (GEN), навантаження (LOAD) і перетворювач (PCS). Батареї BOS-B Pro живлять DC-сторону PCS, а STS працює на AC-стороні.</p>
+      <p>Тому шафа перемикача без PCS і батарей резервної енергії не дає. І генератор не з'єднують з навантаженням довільною перемичкою: шляхами керує штатна система.</p>
+    </div>
+    <div class="chain"><svg viewBox="0 0 460 250" role="img" aria-label="Підключення SUN-STS500L">
+      <rect width="460" height="250" fill="#F4F8FA"/>
+      <g font-family="IBM Plex Sans,Arial" text-anchor="middle" font-size="13">
+        <path d="M110 55 H180 M110 195 H180 M280 125 H350 M230 175 V205 M230 205 H290" stroke="#F2B134" stroke-width="4" fill="none" class="flow"/>
+        <rect x="180" y="35" width="100" height="140" rx="12" fill="#7A5AE0"/><text x="230" y="100" fill="#fff" font-weight="700" font-size="15">SUN-</text><text x="230" y="118" fill="#fff" font-weight="700" font-size="15">STS500L</text>
+        <rect x="10" y="30" width="100" height="50" rx="10" fill="#1F3B4D"/><text x="60" y="60" fill="#fff" font-weight="700">GRID</text>
+        <rect x="10" y="170" width="100" height="50" rx="10" fill="#1F3B4D"/><text x="60" y="200" fill="#fff" font-weight="700">GEN</text>
+        <rect x="350" y="100" width="100" height="50" rx="10" fill="#1F3B4D"/><text x="400" y="130" fill="#fff" font-weight="700">LOAD</text>
+        <rect x="290" y="185" width="80" height="40" rx="10" fill="#DA532C"/><text x="330" y="210" fill="#fff" font-weight="700">PCS</text>
+        <rect x="380" y="185" width="70" height="40" rx="10" fill="#2FB36D"/><text x="415" y="210" fill="#fff" font-weight="700" font-size="11.5">BOS-B</text>
+        <path d="M370 205 H380" stroke="#2FB36D" stroke-width="4"/>
+      </g></svg></div>
+  </div>
+  <p class="src">Джерела: Deye Introduction (15.05.2025); посібник PCS+MPPT+STS V1.1.0; брошура MS-GS215-2H3 (10.02.2026). Функціональна схема портів, не монтажна.</p>
+</div></section>
+
+<section class="sec alt" id="t2"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 2</p><h2>Deye True0ms зсередини</h2>
+  <p>Це та сама онлайн-схема з уроку 2, тільки промислового масштабу: два ступені перетворення і спільна DC-шина.</p></div>
+  <div class="theory">
+    <div class="tx">
+      <p><b>SUN-80K-CG01-C</b> — мережевий AC/DC-модуль на 80 кВт. Приймає мережу і живить DC-шину.</p>
+      <p><b>SUN-100/125K-PCS02HP3</b> — вихідний PCS на 100 або 125 кВт. Постійно формує живлення критичної групи.</p>
+      <p><b>BOS-B Pro-A3</b> — батарейна система на DC-шині. За потреби додається MPPT-модуль для сонячних панелей.</p>
+      <p>Коли мережа зникає, AC/DC перестає подавати енергію, і DC-шину тримає батарея. PCS не стартує з нуля — він і до аварії створював AC. Deye заявляє для цієї архітектури <b>0 мс</b>.</p>
+      <div class="info"><b>Важливо:</b> додавання звичайного STS до довільного гібрида цю схему не відтворює. І 0 мс — характеристика переходу за працездатної системи, а не протокол наших вимірювань.</div>
+    </div>
+    <div class="nr sim">
+      <div style="font-weight:700">Баланс потужності True0ms</div>
+      <div class="simrow"><span>Навантаження</span><div class="step"><button id="lM" aria-label="Менше">−</button><b id="lV">125</b><button id="lP" aria-label="Більше">+</button></div><em class="u2">кВт</em></div>
+      <div class="simrow"><span>Модулів AC/DC по 80 кВт</span><div class="res" id="acdc"><button data-v="1" aria-pressed="true">1</button><button data-v="2">2</button><button data-v="3">3</button></div></div>
+      <div class="simrow"><span>PCS</span><div class="res" id="pcs"><button data-v="100">100 кВт</button><button data-v="125" aria-pressed="true">125 кВт</button></div></div>
+      <div class="simrow"><span>Мережа</span><div class="res" id="gr"><button data-v="1" aria-pressed="true">є</button><button data-v="0">немає</button></div></div>
+      <div class="flowbars">
+        <div><span>З мережі через AC/DC</span><div><i id="fb1"></i></div><b id="fv1"></b></div>
+        <div><span>З батареї</span><div><i id="fb2"></i></div><b id="fv2"></b></div>
+      </div>
+      <div class="verdict" id="tVer"><b id="tNum"></b><span id="tTxt"></span></div>
+    </div>
+  </div>
+  <p class="src">Умовний баланс без урахування втрат. У проєкті перевіряють кількість модулів AC/DC, доступну потужність батареї, обмеження BMS і генерацію сонячних панелей (уночі вона нульова). Джерело: брошура Deye True0ms Switching C&amp;I ESS.</p>
+  <div class="two">
+    <div class="lockc"><div style="font-size:34px">♻️</div><div><h3>ККД двох ступенів</h3><p>Deye заявляє для шляху від входу AC до виходу PCS понад 95 %. При 100 кВт виходу і ККД 95 % на вході потрібно 100 ÷ 0,95 = 105,26 кВт — втрати 5,26 кВт. Це арифметика, а не виміряні втрати.</p></div></div>
+    <div class="lockc"><div style="font-size:34px">🚀</div><div><h3>Перевантаження</h3><p>Для True0ms Deye заявляє пік до 2 × номінальної потужності на 10 с в автономному режимі. Це характеристика системи з документа, а не дозвіл запускати будь-який двигун удвічі більшої потужності.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="t3"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 3</p><h2>Другий інвертор: важливо, як його включити</h2>
+  <p>Популярна ідея — «поставимо другий інвертор». Але все залежить від схеми.</p></div>
+  <div class="two" style="margin-top:0">
+    <div class="yesno no"><h3>✕ Каскад по AC</h3><p>AC OUT першого подають на AC IN другого. Другий апарат просто пропускає напругу і теж має власний перехід на інвертування. Нульової паузи це не дає.</p></div>
+    <div class="yesno yes"><h3>✔ Ролі через спільну DC-шину</h3><p>Перший MultiPlus-II — у режимі «тільки зарядний» (Charger Only): AC IN з мережі, AC OUT не використовується. Другий — увімкнений інвертор: AC IN не підключений, критичне навантаження на AC OUT-1. Обидва і батарея — на спільній DC-шині 48 В.</p></div>
+  </div>
+  <div class="chain" style="margin-top:16px"><svg viewBox="0 0 900 230" id="mpSvg" role="img" aria-label="Два MultiPlus по DC"></svg>
+    <div class="bar2"><button id="mpBtn">⚡ Вимкнути мережу</button><span>Мережа зникла — зарядний пристрій зупинився, батарея тримає DC-шину, другий апарат працює далі.</span></div></div>
+  <div class="info"><b>Нюанси, без яких схема небезпечна або не працює:</b> зарядний тракт має покривати навантаження — один зарядний каскад 70 А × 55,2 В ≈ 3,86 кВт DC, а 4 кВт AC потребують понад 72,5 А DC. На DC — окремі запобіжники й роз'єднувачі. BMS має окремо дозволяти заряд і розряд для обох апаратів. На невикористаному AC OUT першого апарата може бути мережева напруга. І це не новий сертифікований показник «0 мс» — паспортні &lt;20 мс стандартного режиму MultiPlus-II лишаються такими.</div>
+</div></section>
+
+<section class="sec alt" id="t4"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 4</p><h2>Deye, Victron, Solis, FoxESS: що заявлено</h2>
+  <p>Це порівняння характеристик у документах виробників, а не одночасний незалежний стендовий тест. Модель і суфікс важливіші за логотип.</p></div>
+  <div class="cmp" style="margin-top:0"><table><thead><tr><th>Обладнання</th><th>Фази</th><th>Заявлений перехід</th></tr></thead><tbody>
+    <tr><td>Deye, гібриди 3–80 кВт</td><td>1 / 3</td><td>4 мс (оглядова брошура)</td></tr>
+    <tr><td>Victron MultiPlus-II</td><td>1 / система з 3</td><td>&lt;20 мс</td></tr>
+    <tr><td>Solis S6-EH1P8K-L-PRO</td><td>1</td><td>&lt;4 мс</td></tr>
+    <tr><td>Solis S6-EH3P(15–20)K-H</td><td>3</td><td>&lt;10 мс</td></tr>
+    <tr><td>FoxESS H3 Pro 15–30 кВт</td><td>3</td><td>&lt;10 мс</td></tr>
+    <tr><td>FoxESS P3 Plus 50–125 кВт</td><td>3</td><td>&lt;10 мс</td></tr>
+    <tr><td>FoxESS Power Beast H3 Plus + CQ20</td><td>3</td><td>до 0 мс* (з умовою)</td></tr>
+  </tbody></table></div>
+  <div class="theory" style="margin-top:18px">
+    <div class="tx">
+      <p><b>* Умова FoxESS для 0 мс.</b> У даташиті Power Beast H3 Plus + CQ20 (V1.1, 27.10.2026) нуль заявлено без зовнішнього АВР за умови: і номінал інвертора, і доступна потужність батареї мають <b>перевищувати</b> сумарне резервне навантаження.</p>
+      <p>Найменше число в таблиці не означає рейтингу надійності. Для підбору важливі резервний вихід, перевантаження, батарея, фазні струми і допустима пауза самого споживача.</p>
+    </div>
+    <div class="nr sim">
+      <div style="font-weight:700">Перевірка умови «до 0 мс»</div>
+      <div class="simrow"><span>Резервне навантаження</span><div class="res" id="fl"><button data-v="30">30 кВт</button><button data-v="40" aria-pressed="true">40 кВт</button><button data-v="60">60 кВт</button></div></div>
+      <div class="simrow"><span>Номінал інвертора</span><div class="res" id="fi"><button data-v="50" aria-pressed="true">50 кВт</button><button data-v="80">80 кВт</button></div></div>
+      <div class="simrow"><span>Доступна потужність батареї</span><div class="res" id="fbt"><button data-v="35" aria-pressed="true">35 кВт</button><button data-v="50">50 кВт</button><button data-v="70">70 кВт</button></div></div>
+      <div class="verdict" id="fVer"><b id="fNum"></b><span id="fTxt"></span></div>
+    </div>
+  </div>
+  <p class="src">Джерела: Deye Introduction (15.05.2025); Victron, сторінка MultiPlus-II; Solis Seminar 54 і сторінка S6-EH3P(12-20)K-H; FoxESS H3 Pro Manual V1.0.4; FoxESS P3 Plus Datasheet V1.3; FoxESS Power Beast H3 Plus + CQ20 Datasheet V1.1.</p>
+</div></section>
+
+<section class="sec" id="t5"><div class="in">
+  <div class="head"><p class="eyebrow">Практика читання документів</p><h2>10 чи 20 мс? Перевіряємо дату документа</h2>
+  <p>Навіть в одного виробника для одного пристрою можна знайти різні цифри.</p></div>
+  <div class="cmp" style="margin-top:0"><table><thead><tr><th>Обладнання / документ</th><th>Де вказано</th><th>Значення</th></tr></thead><tbody>
+    <tr><td>SUN-STS500L, посібник V1.1.0 від 26.12.2025</td><td>с. 92</td><td>&lt;10 мс</td></tr>
+    <tr><td>SUN-STS500L, посібник V1.1.0 від 30.09.2025</td><td>с. 95</td><td>&lt;20 мс</td></tr>
+    <tr><td>MS-GS215-2H3 + MS-TS500-2, брошура V1.0 від 10.02.2026</td><td>с. 7, заголовок / таблиця</td><td>&lt;20 мс / 20 мс</td></tr>
+  </tbody></table></div>
+  <div class="info"><b>Що робити:</b> обидва посібники STS500L мають однаковий номер версії, тому дивіться на дату наприкінці документа. Коли для процесу важлива строга межа — запросіть письмову специфікацію на поставлений комплект і перевірте перехід під навантаженням.</div>
+  <div class="vars" style="margin-top:18px">
+    <div class="var">
+      <div class="vp" style="background:linear-gradient(135deg,#7A5AE0,#5636B8)"><span class="n">C&amp;I</span><svg width="140" height="110" viewBox="0 0 140 110"><rect x="20" y="8" width="44" height="94" rx="6" fill="#F4F7F9"/><rect x="76" y="8" width="44" height="94" rx="6" fill="#F4F7F9"/><g fill="#2FB36D"><rect x="28" y="20" width="28" height="12" rx="2"/><rect x="28" y="38" width="28" height="12" rx="2"/><rect x="28" y="56" width="28" height="12" rx="2"/></g><rect x="84" y="20" width="28" height="22" rx="3" fill="#1F3B4D"/></svg></div>
+      <div class="vb"><h3>Промислові системи Deye на viatec.ua</h3>
+        <p>Модульні PCS, шафи систем накопичення і стійки для комерційних об'єктів.</p>
+        <div class="eq"><div class="h">Каталог viatec.ua</div><ul>
+          <li><a href="https://viatec.ua/catalog/sistemi-nakopichennia-energii" target="_blank" rel="noopener"><b>Deye SUN-125K-PCS01HP3</b><span>модульний інвертор 125 кВт</span></a></li>
+          <li><a href="https://viatec.ua/catalog/sistemi-nakopichennia-energii" target="_blank" rel="noopener"><b>Deye MS-GS215-2H3</b><span>система накопичення енергії</span></a></li>
+          <li><a href="https://viatec.ua/catalog/sistemi-nakopichennia-energii" target="_blank" rel="noopener"><b>Deye BOS-B</b><span>стійка з аксесуарами для гібридних інверторів</span></a></li>
+          <li><a href="https://viatec.ua/catalog/invertori/tip-invertoru:gibrid-soniachnii" target="_blank" rel="noopener"><b>Deye SUN-80K-SG02HP3</b><span>гібрид 80 кВт, трифазний</span></a></li>
+        </ul></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t6"><div class="in">
+  <div class="task">
+    <div><span class="badge">🧮 Міні-задача 1</span>
+      <h3>Чи вистачить одного AC/DC?</h3>
+      <p class="q">Навантаження споживає <b>125 кВт</b>, а один модуль AC/DC подає на DC-шину <b>80 кВт</b>. Скільки кіловат щонайменше має покривати батарея або інше джерело (без урахування втрат)?</p>
+      <div class="ans"><input id="aIn" type="number" step="1" inputmode="decimal" placeholder="?" aria-label="кВт"><span class="u">кВт</span><button class="chk" id="aChk">Перевірити</button></div>
+      <div class="tries" id="aTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="aFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div><div class="res2" id="aRes"></div></div>
+  </div>
+  <div class="task" style="margin-top:22px">
+    <div><span class="badge">🧮 Міні-задача 2</span>
+      <h3>Умова FoxESS</h3>
+      <p class="q">Резервне навантаження <b>40 кВт</b>, інвертор <b>50 кВт</b>, батарея може віддати не більше <b>35 кВт</b>. Скільки кіловат щонайменше бракує батареї, щоб умова виконувалась?</p>
+      <div class="ans"><input id="bIn" type="number" step="1" inputmode="decimal" placeholder="?" aria-label="кВт"><span class="u">кВт</span><button class="chk" id="bChk">Перевірити</button></div>
+      <div class="tries" id="bTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="bFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div><div class="res2" id="bRes"></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="t7"><div class="in">
+  <div class="quiz"><span class="qbadge">❓ Питання 1</span>
+    <h3>Чи можна отримати таку саму схему, як Deye True0ms, додавши звичайний STS до будь-якого гібридного інвертора?</h3>
+    <div class="opts" id="opts1">
+      <button data-ok="0">Так, STS і дає 0 мс</button>
+      <button data-ok="0">Так, якщо STS від Deye</button>
+      <button data-ok="1">Ні: True0ms — це окремі AC/DC і PCS зі спільною DC-шиною, а STS лише перемикає AC-джерела</button>
+      <button data-ok="0">Так, якщо інвертор потужніший за навантаження</button>
+    </div><div class="fb" id="q1Fb"></div></div>
+  <div class="quiz" style="margin-top:18px"><span class="qbadge">❓ Питання 2</span>
+    <h3>Два посібники SUN-STS500L з однаковим номером версії дають &lt;10 мс і &lt;20 мс. Що робити, якщо для процесу важлива строга межа?</h3>
+    <div class="opts" id="opts2">
+      <button data-ok="0">Взяти менше значення — воно новіше, отже правильне</button>
+      <button data-ok="1">Запросити письмову специфікацію на поставлений комплект і перевірити перехід під навантаженням</button>
+      <button data-ok="0">Взяти середнє — 15 мс</button>
+      <button data-ok="0">Ігнорувати: різниця несуттєва</button>
+    </div><div class="fb" id="q2Fb"></div></div>
+</div></section>
+
+<section class="sec alt"><div class="in">
+  <div class="rem"><h2>Запам'ятай</h2><ul>
+    <li>Deye: гібриди 3–80 кВт ≈ 4 мс, PCS + STS — &lt;10 / &lt;20 мс, True0ms — 0 мс завдяки онлайн-архітектурі.</li>
+    <li>True0ms: AC/DC 80 кВт + PCS 100/125 кВт + батарея на спільній DC-шині. Баланс потужностей рахують окремо.</li>
+    <li>Два MultiPlus: ролі через DC (зарядний + інвертор), а не каскад по AC. Зі всіма захистами і BMS.</li>
+    <li>Порівнюйте той самий перехід за однакових умов. Найменше число — не рейтинг надійності.</li>
+    <li>Читайте зірочки й дати документів. Для строгих вимог — письмова специфікація і тест.</li>
+  </ul></div>
+  <div class="next"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#5895A7" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l4 4-4 4"/></svg>
+  <div><b>Далі — як перевірити: паспорт і осцилограф</b><br><span>Чотири питання до даташита, як побачити 10 мс на екрані і як безпечно виміряти перехід на об'єкті.</span></div></div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+const {$,R}=RZ;RZ.count('heroNum',2.5,1);
+function pick(id,fn,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');fn(+b.dataset.v);cb()})}
+/* True0ms */
+let L=125,A=1,P=125,G=1;
+pick('acdc',v=>A=v,t0);pick('pcs',v=>P=v,t0);pick('gr',v=>G=v,t0);
+$('lM').onclick=()=>{if(L>10){L-=5;t0()}};$('lP').onclick=()=>{if(L<300){L+=5;t0()}};
+function t0(){$('lV').textContent=L;const ac=G?Math.min(L,A*80):0,bat=L-ac,mx=Math.max(L,1);
+  $('fb1').style.width=(ac/mx*100)+'%';$('fb2').style.width=(bat/mx*100)+'%';$('fv1').textContent=ac+' кВт';$('fv2').textContent=bat+' кВт';
+  let cls,txt;
+  if(L>P){cls='bad';txt='Навантаження більше за номінал PCS ('+P+' кВт). Потрібен потужніший PCS або кілька модулів.'}
+  else if(!G){cls='warn';txt='Мережі немає: усі '+L+' кВт дає батарея. Перевірте доступну потужність розряду і запас енергії на потрібний час.'}
+  else if(bat>0){cls='warn';txt='Навіть з мережею батарея докриває '+bat+' кВт і розряджається. Додайте модуль AC/DC, щоб мережа покривала навантаження і заряд.'}
+  else{cls='ok';txt='Мережа через AC/DC покриває навантаження ('+(A*80)+' кВт ≥ '+L+' кВт), лишається запас на заряд батареї.'}
+  $('tVer').className='verdict '+cls;$('tNum').textContent=L+' кВт';$('tTxt').textContent=txt}
+t0();
+/* FoxESS */
+let fl=40,fi=50,fb=35;pick('fl',v=>fl=v,f0);pick('fi',v=>fi=v,f0);pick('fbt',v=>fb=v,f0);
+function f0(){const okI=fi>fl,okB=fb>fl;let cls,txt;
+  if(okI&&okB){cls='ok';txt='Обидві умови виконано: інвертор '+fi+' кВт і батарея '+fb+' кВт перевищують навантаження '+fl+' кВт.'}
+  else{cls='bad';txt=(!okI?'Інвертор '+fi+' кВт не перевищує навантаження. ':'')+(!okB?'Батарея може віддати лише '+fb+' кВт — бракує щонайменше '+(fl-fb>0?fl-fb:0)+' кВт, а «рівно» теж не підходить. ':'')+'Умова для 0 мс не виконана.'}
+  $('fVer').className='verdict '+cls;$('fNum').textContent=okI&&okB?'✔ умова':'✕ ні';$('fTxt').textContent=txt}
+f0();
+/* два MultiPlus */
+let mpOff=false;
+function mp(){const g=!mpOff;const B=(x,y,w,h,c,t1,t2)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${c}"/><text x="${x+w/2}" y="${y+h/2-4}" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="700" font-family="IBM Plex Sans,Arial">${t1}</text><text x="${x+w/2}" y="${y+h/2+15}" text-anchor="middle" fill="#DCEAF0" font-size="12" font-family="IBM Plex Sans,Arial">${t2}</text></g>`;
+  const Ln=(d,on)=>`<path d="${d}" fill="none" stroke="${on?'#F2B134':'#C9D6DE'}" stroke-width="5" ${on?'class="flow"':''}/>`;
+  let h='<rect width="900" height="230" fill="#F4F8FA"/>';
+  h+=Ln('M150 70 H230',g)+Ln('M330 110 V160',g)+Ln('M560 160 V110',true)+Ln('M660 70 H740',true)+Ln('M450 200 V180',!g)+Ln('M450 180 V160',true);
+  h+=`<rect x="300" y="150" width="300" height="20" rx="6" fill="#F2B134"/><text x="450" y="145" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F3B4D" font-family="IBM Plex Sans,Arial">спільна DC-шина 48 В</text>`;
+  h+=B(20,35,130,70,g?'#1F3B4D':'#9FB0BB','Мережа',g?'230 В':'немає');h+=B(230,35,200,75,g?'#5895A7':'#9FB0BB','MultiPlus-II №1','CHARGER ONLY');
+  h+=B(470,35,190,75,'#DA532C','MultiPlus-II №2','ON: інвертор');h+=B(740,35,140,70,'#1F3B4D','Критичний','споживач');h+=B(395,190,110,36,'#2FB36D','АКБ',g?'':'');
+  h+=`<text x="330" y="132" font-size="11.5" fill="#557080" font-family="IBM Plex Sans,Arial" text-anchor="middle">${g?'заряд DC':'зупинився'}</text><text x="565" y="132" font-size="11.5" fill="#557080" font-family="IBM Plex Sans,Arial" text-anchor="middle">з DC</text>`;
+  $('mpSvg').innerHTML=h}
+$('mpBtn').onclick=()=>{mpOff=!mpOff;$('mpBtn').textContent=mpOff?'⚡ Повернути мережу':'⚡ Вимкнути мережу';$('mpBtn').classList.toggle('on',mpOff);mp()};mp();
+RZ.task('a',45,{h1:'Від навантаження відніміть те, що подає AC/DC: 125 − 80.',h2:'125 − 80 = ? Подивіться на баланс True0ms вище.',ok:'Так! Щонайменше 45 кВт має дати батарея або інше джерело.'},()=>{$('aRes').innerHTML='125 − 80 = <b>45 кВт</b> дефіциту.<br><span style="color:var(--muted)">Батарея розряджатиметься навіть при наявній мережі. Рішення — ще один модуль AC/DC або менше критичне навантаження.</span>'},0);
+RZ.task('b',5,{h1:'Порівняйте навантаження і доступну потужність батареї: 40 і 35.',h2:'40 − 35 = ? І пам’ятайте: потрібно перевищення, а не рівність.',ok:'Правильно! Бракує щонайменше 5 кВт — і ще трохи, бо «рівно 40» умову теж не виконує.'},()=>{$('bRes').innerHTML='40 − 35 = <b>5 кВт</b> щонайменше.<br><span style="color:var(--muted)">Інвертора на 50 кВт достатньо, але умову для 0 мс не виконано через батарею. Перевіряють доступну потужність розряду, а не лише ємність у кВт·год.</span>'},0);
+RZ.quiz('opts1','q1Fb','Так. Різниця в силовому шляху, а не в одному блоці.','Ні. True0ms — це онлайн-архітектура: окремі AC/DC і PCS зі спільною DC-шиною.');
+RZ.quiz('opts2','q2Fb','Правильно: письмова специфікація і тест під навантаженням.','Ні. Коли межа важлива, потрібні письмова специфікація на комплект і тест.');
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

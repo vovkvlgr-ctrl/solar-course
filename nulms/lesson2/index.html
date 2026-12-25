@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Урок 2 · Як перемикаються різні схеми</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+.steps4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.s4{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(24,48,62,.07);display:flex;flex-direction:column;gap:4px;animation:pin .5s both}
+.s4:nth-child(2){animation-delay:.15s}.s4:nth-child(3){animation-delay:.3s}.s4:nth-child(4){animation-delay:.45s}
+.s4 i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-family:var(--display);background:var(--terra);color:#fff}
+.s4 b{font-family:var(--display);font-size:17px;margin-top:6px}.s4 span{font-size:14.5px;color:var(--muted)}
+#simWave{border-top:1px solid var(--line);background:#fff}
+.simtxt{padding:12px 16px;border-top:1px solid var(--line);font-size:15.5px;min-height:48px}
+.chain .bar2 .res button{background:#F6FAFC;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14.5px}
+.chain .bar2 .res button[aria-pressed="true"]{border-color:var(--teal);background:#DDF0F5;color:var(--navy)}
+.lossbar{display:flex;height:34px;border-radius:10px;overflow:hidden;margin-top:12px}
+.lossbar i{display:flex;align-items:center;padding-left:10px;background:var(--green);color:#fff;font-weight:700;font-size:14px;font-style:normal;white-space:nowrap}
+@media(max-width:860px){.steps4{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body data-lesson="2">
+<div class="top"><div class="in">
+  <div class="crs">Перемикання 0 мс · <b>Урок 2 з 5</b></div>
+  <div class="prog" aria-label="Урок 2 з 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Урок 2 · Як перемикаються різні схеми</p>
+      <h1>Звідки беруться мілісекунди — <span>і де справді нуль</span></h1>
+      <p class="lead">Гібридний інвертор, автоматичне введення резерву, статичний перемикач і онлайн-ДБЖ — усі резервують живлення, але роблять це по-різному. Розберемо, що відбувається всередині кожної схеми в мить, коли зникає мережа.</p>
+      <div class="chips"><span>⏱ 35 хвилин</span><span>📖 теорія</span><span>🔀 симулятор схем</span><span>🧮 2 задачі</span><span>❓ 2 питання</span></div>
+    </div>
+    <div class="count">
+      <div class="lbl">Пауза на виході онлайн-схеми при втраті мережі</div>
+      <div class="num" id="heroNum">0</div>
+      <div class="unit">мс</div>
+      <div class="sub">вихід і до аварії формував інвертор</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Зміст уроку"><div class="in">
+  <a href="#t1">1. Гібрид з реле</a>
+  <a href="#t2">2. Симулятор схем</a>
+  <a href="#t3">3. Статичний перемикач STS</a>
+  <a href="#t4">4. Онлайн: подвійне перетворення</a>
+  <a href="#t5">5. Порівняння і обладнання</a>
+  <a href="#t6">6. Задачі</a>
+  <a href="#t7">7. Перевір себе</a>
+</div></nav>
+
+<section class="sec" id="t1"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 1</p><h2>Гібридний інвертор з реле</h2>
+  <p>Розберемо на зрозумілому прикладі Victron MultiPlus-II — апарата, який пропускає мережу через себе.</p></div>
+  <div class="theory">
+    <div class="tx">
+      <p><b>Мережа є.</b> Внутрішнє реле з'єднує вхід AC IN з виходом AC OUT. Споживач живиться від мережі напряму, а зарядний пристрій заряджає батарею.</p>
+      <p><b>Мережа зникла.</b> Апарат помічає неприйнятну напругу, розмикає реле і починає інвертувати: батарея через силовий каскад живить резервний вихід.</p>
+      <p>Саме цей перехід описує паспортний час. Для MultiPlus-II виробник заявляє <b>менше 20 мс</b>. В інших моделей інших виробників можна побачити 4 або 10 мс.</p>
+      <div class="info"><b>Важливо:</b> гібрид з функцією ДБЖ (UPS) не стає автоматично онлайн-ДБЖ. У режимі мережі вихід живиться напряму через реле, а не через два перетворення.</div>
+    </div>
+    <div class="steps4">
+      <div class="s4"><i>1</i><b>Виявити збій</b><span>Напруга чи частота вийшли за межі</span></div>
+      <div class="s4"><i>2</i><b>Відокремити мережу</b><span>Розімкнути реле або ключі</span></div>
+      <div class="s4"><i>3</i><b>Підтримати вихід</b><span>Інвертор живиться від батареї</span></div>
+      <div class="s4"><i>4</i><b>Стабілізувати</b><span>Вийти на номінальну напругу і частоту</span></div>
+    </div>
+  </div>
+  <p class="src">Етапи можуть перекриватися. Реальний час визначає вся система, а не тільки реле. Джерело: Victron, MultiPlus-II 230V manual, розділ Operation; сторінка продукту MultiPlus-II.</p>
+</div></section>
+
+<section class="sec alt" id="t2"><div class="in">
+  <div class="head"><p class="eyebrow">Інтерактив</p><h2>Симулятор: що бачить споживач</h2>
+  <p>Оберіть схему і вимкніть мережу. Стрілки покажуть шлях енергії, а графік — напругу на виході.</p></div>
+  <div class="chain">
+    <svg viewBox="0 0 900 300" id="simSvg" role="img" aria-label="Схема резервного живлення"></svg>
+    <svg viewBox="0 0 900 120" id="simWave" role="img" aria-label="Напруга на виході"></svg>
+    <div class="bar2">
+      <div class="res" id="arch"><button data-v="hyb" aria-pressed="true">Гібрид з реле</button><button data-v="sts">STS + інвертор</button><button data-v="onl">Онлайн</button></div>
+      <button id="gridBtn">⚡ Вимкнути мережу</button>
+    </div>
+    <div class="simtxt" id="simTxt"></div>
+  </div>
+  <p class="src">Тривалість пауз на графіку — умовна, для порівняння схем. Реальні значення беруть з документації конкретної моделі.</p>
+</div></section>
+
+<section class="sec" id="t3"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 2</p><h2>Статичний перемикач (STS)</h2>
+  <p>STS — static transfer switch — швидко обирає, з якого з двох джерел змінного струму напруга надходить до навантаження.</p></div>
+  <div class="cards">
+    <div class="card"><div class="pic" style="background:#E3F1F5;font-size:38px">🔀</div><div><h3>Перемикає між AC-джерелами</h3><p>Мережа працює — STS подає її на навантаження, а інвертор готовий. Мережа зникла — STS від'єднує мережу і підключає інвертор.</p></div></div>
+    <div class="card"><div class="pic" style="background:#FCE8E4;font-size:38px">🔋</div><div><h3>Батарея сама — не AC-джерело</h3><p>Щоб STS мав куди перемкнутися, потрібен перетворювач (PCS), який з батареї робить змінну напругу. Шафа STS без PCS і батарей резервної енергії не дає.</p></div></div>
+    <div class="card"><div class="pic" style="background:#FFF3D6;font-size:38px">⏱️</div><div><h3>Пауза все одно є</h3><p>Якщо напруга відновиться за 10 мс, касі з запасом 12 мс лишиться 2 мс. Якщо резерв ще запускається, очікування може перевищити можливості блока живлення.</p></div></div>
+    <div class="card"><div class="pic" style="background:#EAE4FB;font-size:38px">⚙️</div><div><h3>АВР ≠ STS</h3><p>Механічне автоматичне введення резерву (АВР, ATS) і статичний перемикач мають різну конструкцію, алгоритми і час. Не називайте їх одним і тим самим.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t4"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 3</p><h2>Онлайн: подвійне перетворення</h2>
+  <p>Ось де «0 мс» — не маркетинг, а фізика. У цій схемі немає AC-перемикання на виході взагалі.</p></div>
+  <div class="theory">
+    <div class="tx">
+      <p><b>Мережа є.</b> Випрямляч (AC → DC) живить DC-шину, а вихідний інвертор (DC → AC) <b>постійно</b> формує напругу для споживача. Батарея підключена до тієї самої DC-шини.</p>
+      <p><b>Мережа зникла.</b> Випрямляч перестає подавати енергію, але батарея далі підтримує DC-шину. Вихідний інвертор працює, як і працював. <b>Змінюється джерело DC, а не джерело AC</b> для споживача.</p>
+      <p>Звідси фізичний зміст нульової перерви: споживачеві нема на що «перемикатися», його і так живив інвертор.</p>
+      <div class="info"><b>Межі «0 мс»:</b> це про втрату мережі в нормальному онлайн-режимі. Байпас, ECO-режим, розряджена батарея чи відмова вихідного каскаду — інші події з іншими наслідками.</div>
+    </div>
+    <div class="nr">
+      <div style="font-weight:700;margin-bottom:8px">Ціна безперервності — втрати</div>
+      <p style="font-size:15.5px;color:var(--muted)">Енергія постійно проходить два перетворення, і в кожному є втрати. При ККД всього тракту 95 % і навантаженні 5 кВт на вході потрібно 5 ÷ 0,95 ≈ 5,26 кВт.</p>
+      <div class="lossbar"><i style="width:95%">5 кВт — навантаженню</i><i style="width:5%;background:var(--terra)"></i></div>
+      <p style="font-size:15px;margin-top:10px">Втрати ≈ <b>0,26 кВт</b>, а за добу безперервної роботи — близько <b>6,3 кВт·год</b>. Навчальний розрахунок, не виміряне споживання конкретного ДБЖ.</p>
+    </div>
+  </div>
+  <p class="src">Джерела: Schneider Electric FAQ000268416 «UPS transfer time»; Eaton «Choosing the optimal UPS topology».</p>
+</div></section>
+
+<section class="sec" id="t5"><div class="in">
+  <div class="head"><p class="eyebrow">Підсумок</p><h2>АВР, STS, гібрид і онлайн-ДБЖ: у чому різниця</h2></div>
+  <div class="cmp" style="margin-top:0"><table><thead><tr><th>Рішення</th><th>Що робить</th><th>Що має бути готовим</th><th>Пауза на виході</th></tr></thead><tbody>
+    <tr><td>АВР / ATS</td><td>Перемикає між джерелами за заданою логікою</td><td>Мережа або вже запущений генератор / інвертор</td><td>Від часу перемикання + часу запуску джерела</td></tr>
+    <tr><td>STS</td><td>Швидко перемикає між AC-джерелами</td><td>Резервне AC-джерело, синхронізація</td><td>Мілісекунди, за паспортом комплекту</td></tr>
+    <tr><td>Гібрид з резервним виходом</td><td>При втраті мережі живить резервний вихід від батареї</td><td>Батарея, інвертор, допустиме навантаження</td><td>Зазвичай одиниці–десятки мс</td></tr>
+    <tr><td>Онлайн-ДБЖ</td><td>Постійно формує вихід через інвертор</td><td>DC-шина, батарея, вихідний каскад</td><td>0 мс при втраті мережі в онлайн-режимі</td></tr>
+  </tbody></table></div>
+  <div class="info"><b>Не плутайте:</b> час запуску генератора і час перемикання АВР — окремі параметри. Генератор може запускатися десятки секунд, тому його завжди доповнюють батарейним буфером.</div>
+  <div class="vars" style="margin-top:18px">
+    <div class="var">
+      <div class="vp" style="background:linear-gradient(135deg,#2FB36D,#1F8A52)"><span class="n">онлайн</span><svg width="140" height="110" viewBox="0 0 140 110"><rect x="16" y="14" width="108" height="84" rx="10" fill="#F4F7F9"/><rect x="28" y="26" width="84" height="22" rx="4" fill="#1F3B4D"/><text x="70" y="42" text-anchor="middle" fill="#5BD08F" font-family="IBM Plex Mono" font-size="12">ONLINE</text><path d="M30 76 q10 -14 20 0 t20 0 t20 0 t20 0" stroke="#2FB36D" stroke-width="3" fill="none"/></svg></div>
+      <div class="vb"><h3>Онлайн-ДБЖ з подвійним перетворенням</h3>
+        <p>Для серверної, каси, мережевого обладнання — локально, на критичну групу.</p>
+        <div class="eq"><div class="h">Приклади на viatec.ua</div><ul>
+          <li><a href="https://viatec.ua/product/KRF-T1000VA-1KWLCD" target="_blank" rel="noopener"><b>Kraft KRF-T1000VA Ex Pro Online</b><span>1 кВА / 1 кВт, онлайн, зовнішня АКБ 36 В</span></a></li>
+          <li><a href="https://viatec.ua/product/Kraft-KRF-T2000VA" target="_blank" rel="noopener"><b>Kraft KRF-T2000VA Ex Pro Online</b><span>2 кВА / 2 кВт, онлайн, зовнішня АКБ 72 В</span></a></li>
+          <li><a href="https://viatec.ua/product/2E-OD1000-1000va" target="_blank" rel="noopener"><b>2E OD1000</b><span>1000 ВА / 900 Вт, онлайн</span></a></li>
+          <li><a href="https://viatec.ua/product/2E-OD2000-2000va" target="_blank" rel="noopener"><b>2E OD2000</b><span>2000 ВА / 1800 Вт, онлайн</span></a></li>
+          <li><a href="https://viatec.ua/product/Legrand-DAKER-DK-Plus-1000" target="_blank" rel="noopener"><b>Legrand DAKER DK Plus 1000</b><span>1000 ВА / 900 Вт, онлайн, tower / rack</span></a></li>
+          <li><a href="https://viatec.ua/product/daker-dk-plus-5000va-rt-8c13" target="_blank" rel="noopener"><b>Legrand DAKER DK Plus 5000</b><span>5000 ВА / 5000 Вт, онлайн</span></a></li>
+        </ul></div></div>
+    </div>
+    <div class="var">
+      <div class="vp" style="background:linear-gradient(135deg,#5895A7,#3E7487)"><span class="n">гібрид / АВР</span><svg width="140" height="110" viewBox="0 0 140 110"><rect x="24" y="10" width="92" height="90" rx="10" fill="#F4F7F9"/><rect x="36" y="22" width="68" height="24" rx="4" fill="#1F3B4D"/><circle cx="70" cy="74" r="12" fill="#5895A7"/></svg></div>
+      <div class="vb"><h3>Гібрид з функцією ДБЖ і генератор з АВР</h3>
+        <p>Коли коротка пауза допустима і підтверджена для споживачів.</p>
+        <div class="eq"><div class="h">Приклади на viatec.ua</div><ul>
+          <li><a href="https://viatec.ua/product/MultiPlus-II-48k5-55-32-230" target="_blank" rel="noopener"><b>Victron MultiPlus-II 48/4k5</b><span>4 кВт, 48 В, UPS-функція &lt;20 мс</span></a></li>
+          <li><a href="https://viatec.ua/product/Deye-SUN-8K-SG01LP1-EU-WiFipd" target="_blank" rel="noopener"><b>Deye SUN-8K-SG01/03LP1-EU</b><span>гібрид 8 кВт, резервний вихід</span></a></li>
+          <li><a href="https://viatec.ua/product/Hyundai-HHY-7050FE-ATS" target="_blank" rel="noopener"><b>Hyundai HHY 7050FE ATS</b><span>генератор з АВР</span></a></li>
+        </ul></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t6"><div class="in">
+  <div class="task">
+    <div><span class="badge">🧮 Міні-задача 1</span>
+      <h3>STS і каса</h3>
+      <p class="q">STS відновлює напругу на виході за <b>10 мс</b>. Блок живлення каси тримає <b>12 мс</b>. Скільки мілісекунд запасу лишається?</p>
+      <div class="ans"><input id="aIn" type="number" step="1" inputmode="decimal" placeholder="?" aria-label="мс"><span class="u">мс</span><button class="chk" id="aChk">Перевірити</button></div>
+      <div class="tries" id="aTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="aFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div><div class="res2" id="aRes"></div></div>
+  </div>
+  <div class="task" style="margin-top:22px">
+    <div><span class="badge">🧮 Міні-задача 2</span>
+      <h3>Генератор без батареї</h3>
+      <p class="q">На об'єкті є лише генератор з АВР, без батареї. Після зникнення мережі генератор запускається і приймає навантаження за <b>15 секунд</b>. Скільки це мілісекунд без живлення?</p>
+      <div class="ans"><input id="bIn" type="number" step="1" inputmode="decimal" placeholder="?" aria-label="мс"><span class="u">мс</span><button class="chk" id="bChk">Перевірити</button></div>
+      <div class="tries" id="bTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="bFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div><div class="res2" id="bRes"></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="t7"><div class="in">
+  <div class="quiz"><span class="qbadge">❓ Питання 1</span>
+    <h3>Чому онлайн-ДБЖ з подвійним перетворенням дає 0 мс при втраті мережі?</h3>
+    <div class="opts" id="opts1">
+      <button data-ok="0">У нього дуже швидке реле</button>
+      <button data-ok="1">Вихідний інвертор і до аварії формував напругу, змінюється лише джерело DC</button>
+      <button data-ok="0">Він має більшу батарею</button>
+      <button data-ok="0">Він передбачає відключення заздалегідь</button>
+    </div><div class="fb" id="q1Fb"></div></div>
+  <div class="quiz" style="margin-top:18px"><span class="qbadge">❓ Питання 2</span>
+    <h3>Гібридний інвертор має «функцію ДБЖ». Чи означає це, що він працює як онлайн-ДБЖ?</h3>
+    <div class="opts" id="opts2">
+      <button data-ok="0">Так, будь-яка функція ДБЖ — це онлайн</button>
+      <button data-ok="0">Так, якщо підключена батарея</button>
+      <button data-ok="0">Так, якщо інвертор трифазний</button>
+      <button data-ok="1">Ні: у режимі мережі вихід часто живиться через реле, і при аварії є перехід</button>
+    </div><div class="fb" id="q2Fb"></div></div>
+</div></section>
+
+<section class="sec alt"><div class="in">
+  <div class="rem"><h2>Запам'ятай</h2><ul>
+    <li>Гібрид з реле: виявити збій → відокремити мережу → підтримати вихід → стабілізувати. Звідси мілісекунди.</li>
+    <li>STS швидко перемикає між AC-джерелами, але батарея без PCS — не AC-джерело.</li>
+    <li>Онлайн: вихідний інвертор працює постійно, при аварії змінюється лише джерело DC — тому 0 мс.</li>
+    <li>Гібрид з функцією ДБЖ ≠ онлайн-ДБЖ. АВР ≠ STS.</li>
+    <li>Безперервність коштує втрат на подвійне перетворення — їх рахують.</li>
+  </ul></div>
+  <div class="next"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#5895A7" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l4 4-4 4"/></svg>
+  <div><b>Далі — хто помічає паузу</b><br><span>Лампа, роутер, комп'ютер, холодильник, насос і верстат з ЧПУ: хто як реагує на перехід і що перевіряти.</span></div></div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+const {$,R}=RZ;RZ.count('heroNum',0);
+function wave(o){const {x0,y0,amp,t0,t1,pxms,g0=-1,g1=-1}=o;let d='';for(let t=t0;t<=t1;t+=0.25){let v=Math.sin(2*Math.PI*t/20);if(t>=g0&&t<g1)v=0;d+=(d?'L':'M')+(x0+(t-t0)*pxms).toFixed(1)+' '+(y0-v*amp).toFixed(1)}return d}
+let arch='hyb',grid=true;
+const BOX=(x,y,w,h,c,t1,t2,id)=>`<g ${id?'id="'+id+'"':''}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${c}"/><text x="${x+w/2}" y="${y+h/2-4}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="IBM Plex Sans,Arial">${t1}</text><text x="${x+w/2}" y="${y+h/2+16}" text-anchor="middle" fill="#DCEAF0" font-size="12.5" font-family="IBM Plex Sans,Arial">${t2}</text></g>`;
+const LINE=(d,on)=>`<path d="${d}" fill="none" stroke="${on?'#F2B134':'#C9D6DE'}" stroke-width="5" ${on?'class="flow"':''}/>`;
+function draw(){let h='',ln='',bg='';
+  const gc=grid?'#1F3B4D':'#9FB0BB';
+  h+=BOX(20,110,130,80,gc,'Мережа',grid?'230 В':'немає');h+=BOX(740,110,140,80,'#1F3B4D','Споживач','каса, сервер');
+  if(arch==='hyb'){bg+=BOX(330,40,240,220,'#5895A7','','');bg+=`<text x="450" y="64" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="IBM Plex Sans,Arial">Гібридний інвертор</text>`;
+    h+=`<g><rect x="380" y="85" width="140" height="40" rx="8" fill="${grid?'#2FB36D':'#E04A3A'}"/><text x="450" y="110" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="IBM Plex Sans,Arial">реле ${grid?'замкнене':'розімкнене'}</text></g>`;
+    h+=BOX(380,150,140,50,'#DA532C','Інвертор',grid?'заряджає АКБ':'DC → AC');h+=BOX(400,215,100,36,'#2FB36D','АКБ','');
+    ln+=LINE('M150 150 H330 M330 105 H380',grid)+LINE('M520 105 H600 V150 H740',grid);
+    ln+=LINE('M450 215 V200',true)+LINE('M520 175 H600 V150',!grid);}
+  if(arch==='sts'){h+=BOX(340,95,150,110,'#7A5AE0','STS','перемикач');h+=BOX(330,220,170,60,'#DA532C','PCS / інвертор','від АКБ');
+    ln+=LINE('M150 150 H340',grid)+LINE('M490 150 H740',true)+LINE('M415 220 V205',!grid);
+    h+=`<text x="560" y="135" fill="#557080" font-size="13" font-family="IBM Plex Sans,Arial">${grid?'зараз: від мережі':'зараз: від PCS'}</text>`;}
+  if(arch==='onl'){h+=BOX(200,100,150,100,grid?'#5895A7':'#9FB0BB','Випрямляч','AC → DC');h+=`<rect x="380" y="140" width="150" height="20" rx="6" fill="#F2B134"/><text x="455" y="130" text-anchor="middle" fill="#1F3B4D" font-size="13" font-weight="700" font-family="IBM Plex Sans,Arial">DC-шина</text>`;
+    h+=BOX(560,100,150,100,'#DA532C','Інвертор','працює постійно');h+=BOX(405,200,100,50,'#2FB36D','АКБ',grid?'заряд':'розряд');
+    ln+=LINE('M150 150 H200',grid)+LINE('M350 150 H380',grid)+LINE('M530 150 H560',true)+LINE('M710 150 H740',true)+LINE('M455 200 V160',!grid);}
+  $('simSvg').innerHTML='<rect width="900" height="300" fill="#F4F8FA"/>'+bg+ln+h;
+  // хвиля
+  const gap=grid?0:(arch==='hyb'?10:arch==='sts'?6:0);let w='<rect width="900" height="120" fill="#fff"/>';
+  w+=`<text x="16" y="20" font-size="13" fill="#557080" font-family="IBM Plex Sans,Arial">Напруга на виході для споживача</text><line x1="20" y1="66" x2="880" y2="66" stroke="#DCE6EC"/>`;
+  w+=`<path d="${wave({x0:20,y0:66,amp:36,t0:0,t1:86,pxms:10,g0:30,g1:30+gap})}" fill="none" stroke="#DA532C" stroke-width="3"/>`;
+  if(!grid){w+=`<line x1="320" y1="24" x2="320" y2="112" stroke="#B4291B" stroke-dasharray="4 4"/><text x="326" y="112" font-size="12" fill="#B4291B" font-family="IBM Plex Sans,Arial">мережа зникла</text>`;
+    if(gap)w+=`<rect x="320" y="26" width="${gap*10}" height="80" fill="#E04A3A" opacity=".14"/><text x="${320+gap*5}" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B4291B" font-family="Rubik,Arial">пауза</text>`;}
+  $('simWave').innerHTML=w;
+  const T={hyb:[ 'Мережа є: реле замкнене, споживач живиться напряму від мережі, інвертор заряджає батарею.','Мережа зникла: реле розімкнулося, інвертор запускається від батареї. На виході — коротка пауза.'],
+    sts:['Мережа є: STS подає мережу на споживача, PCS готовий.','Мережа зникла: STS перемкнувся на PCS. Пауза коротка, але є.'],
+    onl:['Мережа є: споживача живить інвертор через DC-шину, а не мережа напряму.','Мережа зникла: випрямляч зупинився, батарея тримає DC-шину, інвертор працює далі. Паузи на виході немає.']};
+  $('simTxt').textContent=T[arch][grid?0:1];}
+document.querySelectorAll('#arch button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#arch button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');arch=b.dataset.v;draw()});
+$('gridBtn').onclick=()=>{grid=!grid;$('gridBtn').textContent=grid?'⚡ Вимкнути мережу':'⚡ Повернути мережу';$('gridBtn').classList.toggle('on',!grid);draw()};
+draw();
+RZ.task('a',2,{h1:'Від запасу блока живлення відніміть час відновлення напруги: 12 − 10.',h2:'12 − 10 = ? Перечитайте розділ про STS.',ok:'Так! Лише 2 мс — дуже малий запас.'},()=>{$('aRes').innerHTML='12 − 10 = <b>2 мс</b> запасу.<br><span style="color:var(--muted)">Формально вистачає, але за більшого навантаження чи старіння конденсаторів каса може перезапуститися. Такий запас перевіряють тестом.</span>'},0);
+RZ.task('b',15000,{h1:'В одній секунді 1000 мілісекунд.',h2:'15 × 1000 = ?',ok:'Правильно! 15 000 мс — жоден блок живлення стільки не протримає.'},()=>{$('bRes').innerHTML='15 с × 1000 = <b>15 000 мс</b>.<br><span style="color:var(--muted)">Тому генератор з АВР завжди доповнюють батареєю або ДБЖ: вони тримають навантаження, поки генератор запускається.</span>'},0);
+RZ.quiz('opts1','q1Fb','Так. Споживачеві нема на що перемикатися: його і до аварії живив інвертор.','Ні. Річ у схемі: інвертор постійно формує вихід, змінюється лише джерело DC.');
+RZ.quiz('opts2','q2Fb','Правильно. Функція ДБЖ у гібриді — це швидкий перехід, а не обов’язково онлайн-схема.','Ні. У режимі мережі вихід гібрида часто йде через реле, тому при аварії є перехід.');
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

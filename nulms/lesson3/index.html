@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Урок 3 · Хто помічає паузу</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;1,500;1,600&display=swap");
+.dev{display:grid;grid-template-columns:260px 1fr;gap:18px}
+.devbtns{display:flex;flex-direction:column;gap:8px}
+.devbtns button{cursor:pointer;text-align:left;display:flex;gap:12px;align-items:center;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;font:inherit;font-weight:600;font-size:15.5px;color:var(--ink)}
+.devbtns button span{font-size:24px}
+.devbtns button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.devcard{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 6px 20px rgba(24,48,62,.08);display:flex;flex-direction:column;gap:12px;animation:pin .4s both}
+.devcard h3{font-size:22px}
+.devcard .row{display:grid;grid-template-columns:150px 1fr;gap:10px;background:#F4F8FA;border-radius:12px;padding:12px 14px}
+.devcard .row b{font-size:14px;color:var(--terra);text-transform:uppercase;letter-spacing:.04em}
+.devcard .row span{font-size:15.5px}
+.bigf{background:#FFFDF8;background-image:linear-gradient(#EEF3F6 1px,transparent 1px),linear-gradient(90deg,#EEF3F6 1px,transparent 1px);background-size:22px 22px;border:1px solid #E3EAEE;border-radius:20px;padding:28px 20px 18px;overflow-x:auto}
+.ff{font-family:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;font-size:clamp(26px,4.2vw,44px);line-height:1;color:#1F3B4D;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.ff .v{font-style:italic;font-weight:500;padding:0 .04em}.ff .v sub{font-size:.48em;font-style:normal;vertical-align:-.35em;margin-left:.03em}
+.ff .op{color:#5F7A89;padding:0 .2em}.ff .op.ope{padding:0 .3em;color:#1F3B4D}.ff .num{padding:0 .04em}
+.ff .c1{color:#5A3BC4}.ff .c2{color:#C23A26}
+.ffu{margin-top:14px;text-align:center;font-family:var(--mono);font-size:14px;color:var(--muted)}
+.simtxt{padding:12px 16px;border-top:1px solid var(--line);font-size:15.5px;min-height:48px}
+.chain .bar2 .res button{background:#F6FAFC;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14.5px}
+.chain .bar2 .res button[aria-pressed="true"]{border-color:var(--teal);background:#DDF0F5;color:var(--navy)}
+@media(max-width:860px){.dev{grid-template-columns:1fr}.devbtns{flex-direction:row;flex-wrap:wrap}.devcard .row{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body data-lesson="3">
+<div class="top"><div class="in">
+  <div class="crs">Перемикання 0 мс · <b>Урок 3 з 5</b></div>
+  <div class="prog" aria-label="Урок 3 з 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Урок 3 · Хто помічає паузу</p>
+      <h1>Світло блимнуло, роутер працює, <span>а насос зупинився</span></h1>
+      <p class="lead">Однакова пауза на виході інвертора — а прилади реагують по-різному. Лампа, роутер, комп'ютер, холодильник, насос і верстат з ЧПУ мають різні «слабкі місця». Вчимося питати не «скільки мілісекунд?», а «що станеться з процесом?».</p>
+      <div class="chips"><span>⏱ 35 хвилин</span><span>📖 теорія</span><span>🔌 прилади</span><span>〰️ фазовий стрибок</span><span>🧮 2 задачі</span><span>❓ 2 питання</span></div>
+    </div>
+    <div class="count">
+      <div class="lbl">Пуск трифазного двигуна 100 А при 400 В потребує близько</div>
+      <div class="num" id="heroNum">0</div>
+      <div class="unit">кВА</div>
+      <div class="sub">0 мс цієї потужності не додають</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Зміст уроку"><div class="in">
+  <a href="#t1">1. Побутові прилади</a>
+  <a href="#t2">2. Двигуни і пусковий струм</a>
+  <a href="#t3">3. Фазовий стрибок</a>
+  <a href="#t4">4. Верстат з ЧПУ</a>
+  <a href="#t5">5. Пріоритети</a>
+  <a href="#t6">6. Задачі</a>
+  <a href="#t7">7. Перевір себе</a>
+</div></nav>
+
+<section class="sec" id="t1"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 1</p><h2>Однакова пауза — різна реакція</h2>
+  <p>Оберіть прилад і подивіться, що може статися при короткій паузі та що перевіряти. Універсальної межі мілісекунд для всіх приладів немає.</p></div>
+  <div class="dev">
+    <div class="devbtns" id="devs"></div>
+    <div class="devcard" id="devCard"></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t2"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 2</p><h2>Двигуни: важливий не лише час переходу</h2>
+  <p>Мотор, компресор і електронний контролер можуть реагувати по-різному. Для двигуна, крім паузи, вирішальні пусковий струм і автоматика.</p></div>
+  <div class="cards">
+    <div class="card"><div class="pic" style="background:#E3F1F5;font-size:38px">▶️</div><div><h3>Під час роботи</h3><p>Коротка перерва може бути непомітною або викликати зупинку автоматики.</p></div></div>
+    <div class="card"><div class="pic" style="background:#FFF3D6;font-size:38px">⏸️</div><div><h3>Після зупинки</h3><p>Контролер холодильника чи компресора може мати затримку повторного пуску. Тоді навіть коротка пауза дає простій на хвилини.</p></div></div>
+    <div class="card"><div class="pic" style="background:#FCE8E4;font-size:38px">🚀</div><div><h3>При пуску</h3><p>Пусковий струм може в рази перевищувати робочий. Інвертор має його витримати — це перевіряють за перевантажувальною кривою.</p></div></div>
+    <div class="card"><div class="pic" style="background:#E6F6EC;font-size:38px">🎛️</div><div><h3>Спосіб пуску</h3><p>Прямий пуск, плавний пуск чи частотний перетворювач дають зовсім різні струми й реакцію на перехід.</p></div></div>
+  </div>
+  <div class="bigf" style="margin-top:20px">
+    <div class="ff" role="math" aria-label="S пуск дорівнює корінь з трьох помножити на U міжфазна помножити на I пуск поділити на 1000">
+      <span class="v c0">S<sub>пуск</sub></span><span class="op ope">≈</span><span class="num">√3</span><span class="op">·</span><span class="v c1">U<sub>мф</sub></span><span class="op">·</span><span class="v c2">I<sub>пуск</sub></span><span class="op">÷</span><span class="num">1000</span>
+    </div>
+    <div class="ffu">S — кВА, U — міжфазна напруга, В (400 В), I — пусковий струм, А</div>
+  </div>
+  <div class="info"><b>Головне:</b> 0 мс не збільшує доступний струм. Якщо інвертор не витримує пуску двигуна, нульова пауза його не врятує. Для True0ms Deye заявляє пік до 2 × номінальної потужності на 10 с в автономному режимі — але це не дозвіл запускати будь-який двигун удвічі більший за номінал.</div>
+</div></section>
+
+<section class="sec" id="t3"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 3</p><h2>Фазовий стрибок: однакова пауза, різна фаза</h2>
+  <p>Насос працює, мережа зникає на 10 мс. Чи продовжить резерв попередню хвилю «в такт»? Від цього залежить, що відчує двигун.</p></div>
+  <div class="theory">
+    <div class="chain">
+      <svg viewBox="0 0 460 230" id="phSvg" role="img" aria-label="Фазовий стрибок"></svg>
+      <div class="bar2"><div class="res" id="ph"><button data-v="0" aria-pressed="true">Без стрибка</button><button data-v="90">Стрибок +90°</button></div></div>
+    </div>
+    <div class="tx">
+      <p>Сіра лінія показує, якою була б хвиля без відключення. За 10 мс паузи вона проходить <b>180°</b> — пів періоду.</p>
+      <p><b>Без стрибка</b> напруга повертається в очікуваній фазі. <b>Зі стрибком +90°</b> хвиля випереджає очікувану на чверть періоду — <b>5 мс</b> при 50 Гц. Сам час паузи кут стрибка не визначає.</p>
+      <p><b>Двигун без частотного перетворювача</b> живиться напряму. Поки ротор обертається, на клемах є залишкова напруга. Якщо її фаза не збігається з резервом — можливі кидок струму, ривок вала або спрацювання захисту.</p>
+      <p><b>З частотним перетворювачем</b> стрибок фази на вході не повторюється на виході: перетворювач сам формує три фази. Поки в його DC-ланці є запас енергії, двигун працює. Деякі приводи вміють використовувати кінетичну енергію механізму, знижуючи оберти.</p>
+    </div>
+  </div>
+  <p class="src">Навчальна модель для 50 Гц. Джерела: Schneider Electric і SEL — технічні матеріали про перемикання двигунових навантажень; Siemens SINAMICS G120C, Kinetic buffering.</p>
+</div></section>
+
+<section class="sec alt" id="t4"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 4</p><h2>Верстат з ЧПУ: живлення контролера ще не рятує деталь</h2>
+  <p>Розкладемо машину на підсистеми. Оберіть «Резерв лише 24 В», щоб побачити, що станеться з обробкою.</p></div>
+  <div class="chain">
+    <svg viewBox="0 0 900 260" id="cncSvg" role="img" aria-label="Підсистеми верстата з ЧПУ"></svg>
+    <div class="bar2"><div class="res" id="cnc"><button data-v="all" aria-pressed="true">Мережа є</button><button data-v="ctrl">Резерв лише 24 В</button><button data-v="full">Резерв усіх кіл циклу</button></div></div>
+    <div class="simtxt" id="cncTxt"></div>
+  </div>
+  <div class="info"><b>Технічне завдання має звучати чітко:</b> зберегти дані й безпечно зупинитися — чи продовжити технологічний цикл? Для другого резервують усі вузли, потрібні для циклу: керування, приводи, контактори і ланцюги дозволу. PLC — програмований контролер, HMI — панель оператора.</div>
+</div></section>
+
+<section class="sec" id="t5"><div class="in">
+  <div class="head"><p class="eyebrow">Підсумок</p><h2>Коли потрібне живлення без перерви</h2>
+  <p>Орієнтир для розмови з клієнтом, а не універсальні числові норми. Починаємо з вимог самого обладнання і наслідків припинення живлення.</p></div>
+  <div class="cmp" style="margin-top:0"><table><thead><tr><th>Навантаження</th><th>Що критично</th><th>Що зробити перед вибором</th></tr></thead><tbody>
+    <tr><td>Освітлення, обігрів</td><td>Мерехтіння чи коротка пауза часто допустимі</td><td>Перевірити електроніку і пуск</td></tr>
+    <tr><td>Роутери, ПК, відеоспостереження</td><td>Мережеві сесії, запис, дані</td><td>Перевірити hold-up і наслідки перезапуску</td></tr>
+    <tr><td>PLC, ЧПУ, частотні приводи</td><td>Дозволи, позиціонування, цикл, захисти</td><td>Узгодити тест з технологом</td></tr>
+    <tr><td>Медичні й життєво важливі системи</td><td>Безпека пацієнтів, вимоги виробника</td><td>Проєкт за нормами, спеціалізовані рішення</td></tr>
+  </tbody></table></div>
+  <div class="info"><b>Не обіцяйте результат без паспорта і випробування.</b> Немає групи приладів, яка завжди перезапускається при певній паузі, і немає «0 мс для всіх серверів».</div>
+</div></section>
+
+<section class="sec alt" id="t6"><div class="in">
+  <div class="task">
+    <div><span class="badge">🧮 Міні-задача 1</span>
+      <h3>Пускова потужність двигуна</h3>
+      <p class="q">Трифазний двигун, міжфазна напруга <b>400 В</b>, виміряний пусковий струм <b>100 А</b>. Яку повну потужність має витримати інвертор під час пуску? Округліть до десятих.</p>
+      <div class="ans"><input id="aIn" type="number" step="0.1" inputmode="decimal" placeholder="?" aria-label="кВА"><span class="u">кВА</span><button class="chk" id="aChk">Перевірити</button></div>
+      <div class="tries" id="aTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="aFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div><div class="res2" id="aRes"></div></div>
+  </div>
+  <div class="task" style="margin-top:22px">
+    <div><span class="badge">🧮 Міні-задача 2</span>
+      <h3>Фазовий стрибок у мілісекундах</h3>
+      <p class="q">Після переходу напруга повернулася зі стрибком фази <b>+90°</b>. На скільки мілісекунд хвиля випереджає очікувану при частоті 50 Гц?</p>
+      <div class="ans"><input id="bIn" type="number" step="0.1" inputmode="decimal" placeholder="?" aria-label="мс"><span class="u">мс</span><button class="chk" id="bChk">Перевірити</button></div>
+      <div class="tries" id="bTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="bFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div><div class="res2" id="bRes"></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="t7"><div class="in">
+  <div class="quiz"><span class="qbadge">❓ Питання 1</span>
+    <h3>Інвертор не витримує пуску компресора. Чи допоможе система з перемиканням 0 мс тієї самої потужності?</h3>
+    <div class="opts" id="opts1">
+      <button data-ok="0">Так, 0 мс знімає проблему пуску</button>
+      <button data-ok="1">Ні: 0 мс не збільшує доступний струм, треба перевіряти перевантажувальну здатність</button>
+      <button data-ok="0">Так, якщо компресор однофазний</button>
+      <button data-ok="0">Так, якщо батарея повністю заряджена</button>
+    </div><div class="fb" id="q1Fb"></div></div>
+  <div class="quiz" style="margin-top:18px"><span class="qbadge">❓ Питання 2</span>
+    <h3>На верстаті з ЧПУ зарезервували лише живлення 24 В контролера і панелі. Що станеться з обробкою деталі при відключенні?</h3>
+    <div class="opts" id="opts2">
+      <button data-ok="0">Обробка продовжиться без змін</button>
+      <button data-ok="0">Верстат перейде на батарею повністю</button>
+      <button data-ok="1">Програма може лишитися в пам'яті, але обробка зупиниться: приводи і дозволи без живлення</button>
+      <button data-ok="0">Нічого: верстати не реагують на паузи</button>
+    </div><div class="fb" id="q2Fb"></div></div>
+</div></section>
+
+<section class="sec alt"><div class="in">
+  <div class="rem"><h2>Запам'ятай</h2><ul>
+    <li>Однакова пауза — різна реакція: лампа блимне, роутер може перезавантажитися, ПК — втратити дані.</li>
+    <li>Для двигунів важливі пусковий струм, спосіб пуску і затримка повторного пуску. 0 мс струму не додає.</li>
+    <li>S пуску ≈ √3 · U · I ÷ 1000. Порівнюйте з перевантажувальною кривою інвертора.</li>
+    <li>Фазовий стрибок +90° — це 5 мс при 50 Гц. Частотний перетворювач його «згладжує».</li>
+    <li>Спершу мета: зберегти дані й зупинитися чи продовжити цикл? Від неї залежить, що резервувати.</li>
+  </ul></div>
+  <div class="next"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#5895A7" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l4 4-4 4"/></svg>
+  <div><b>Далі — Deye та інші: що заявлено</b><br><span>Три архітектури Deye, True0ms зсередини, два MultiPlus по DC і порівняння виробників.</span></div></div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+const {$,R}=RZ;RZ.count('heroNum',69.3,1);
+const D=[['💡','Лампа, LED-драйвер','Коротке мерехтіння або непомітна пауза','Ефект залежить від драйвера і його запасу енергії','Зазвичай нічого: мерехтіння рідко критичне'],
+ ['📶','Роутер, ONU','Робота триває або перезавантаження','Інтернет може відновлюватися значно довше за саму паузу — хвилини на перезапуск','Hold-up блока живлення; живлення роутера від ДБЖ чи DC'],
+ ['🖥️','ПК, каса','Робота триває або програма переривається','Ризик втрати незбережених даних і незавершеної операції','Hold-up блока живлення і поведінку програми при перезапуску'],
+ ['🧊','Холодильник, компресор','Робота триває, зупинка або повторний пуск','Контролер може мати затримку повторного пуску; пусковий струм вищий за робочий','Інструкцію приладу, пусковий струм, перевантажувальну здатність інвертора'],
+ ['💧','Насос','Продовжує обертатися, зупиняється або дає ривок','При поверненні напруги з іншою фазою можливі кидок струму і ривок вала','Спосіб пуску (прямий чи частотний перетворювач), захисти, тиск у системі']];
+const dv=$('devs');D.forEach((d,i)=>{const b=document.createElement('button');b.innerHTML='<span>'+d[0]+'</span>'+d[1];b.setAttribute('aria-pressed',i===0?'true':'false');b.onclick=()=>{dv.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');card(i)};dv.appendChild(b)});
+function card(i){const d=D[i];const c=$('devCard');c.style.animation='none';c.offsetHeight;c.style.animation='';
+  c.innerHTML='<h3>'+d[0]+' '+d[1]+'</h3><div class="row"><b>Що може статися</b><span>'+d[2]+'</span></div><div class="row"><b>Чому це важливо</b><span>'+d[3]+'</span></div><div class="row"><b>Що перевірити</b><span>'+d[4]+'</span></div>'}
+card(0);
+/* фазовий стрибок */
+function ph(j){document.querySelectorAll('#ph button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==j?'true':'false'));
+  const x0=30,px=10,y0=110,amp=70,g0=10,g1=20;let exp='',act='';
+  for(let t=0;t<=40;t+=0.25){const x=(x0+t*px).toFixed(1);const ve=Math.sin(2*Math.PI*t/20);exp+=(exp?'L':'M')+x+' '+(y0-ve*amp).toFixed(1);
+    let va=t<g0?ve:t<g1?0:Math.sin(2*Math.PI*t/20+j*Math.PI/180);act+=(act?'L':'M')+x+' '+(y0-va*amp).toFixed(1)}
+  let h='<rect width="460" height="230" fill="#F4F8FA"/>';for(let t=0;t<=40;t+=5){const x=x0+t*px;h+=`<line x1="${x}" y1="25" x2="${x}" y2="195" stroke="#DCE6EC"/><text x="${x}" y="214" text-anchor="middle" font-size="11" fill="#557080" font-family="IBM Plex Mono">${t}</text>`}
+  h+=`<rect x="${x0+g0*px}" y="30" width="${(g1-g0)*px}" height="160" fill="#E04A3A" opacity=".1"/><text x="${x0+15*px}" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#B4291B" font-family="Rubik,Arial">пауза 10 мс</text>`;
+  h+=`<path d="${exp}" fill="none" stroke="#9FB0BB" stroke-width="2" stroke-dasharray="5 4"/><path d="${act}" fill="none" stroke="#DA532C" stroke-width="3"/>`;
+  h+=`<text x="${x0+22*px}" y="${j?52:200}" font-size="12.5" font-weight="700" fill="${j?'#B4291B':'#1D6A41'}" font-family="IBM Plex Sans,Arial">${j?'хвиля на ¼ періоду попереду':'хвиля продовжується в такт'}</text>`;
+  $('phSvg').innerHTML=h}
+document.querySelectorAll('#ph button').forEach(b=>b.onclick=()=>ph(+b.dataset.v));ph(0);
+/* ЧПУ */
+function cnc(m){document.querySelectorAll('#cnc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m?'true':'false'));
+  const on={ctl:true,drv:m!=='ctrl',per:m!=='ctrl'};const C=(x,y,w,h,ok,t1,t2)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${ok?'#1F3B4D':'#C9D6DE'}"/><text x="${x+w/2}" y="${y+h/2-4}" text-anchor="middle" fill="${ok?'#fff':'#557080'}" font-size="14.5" font-weight="700" font-family="IBM Plex Sans,Arial">${t1}</text><text x="${x+w/2}" y="${y+h/2+15}" text-anchor="middle" fill="${ok?'#8CC3D3':'#7B8F9C'}" font-size="12" font-family="IBM Plex Sans,Arial">${t2}</text></g>`;
+  let h='<rect width="900" height="260" fill="#F4F8FA"/>';
+  h+=`<path d="M170 130 H250 M410 130 H470 M630 130 H690" stroke="#9FB6C4" stroke-width="3"/>`;
+  h+=C(20,90,150,80,true,'Ввід машини','3 × 400 В');h+=C(250,30,160,70,on.ctl,'БЖ 24 В → PLC / HMI','керування, панель');
+  h+=C(250,160,160,70,on.per,'Контактори','дозволи, захисти');h+=C(470,90,160,80,on.drv,'Приводи осей','і шпинделя');
+  h+=`<g><rect x="690" y="90" width="190" height="80" rx="12" fill="${m==='ctrl'?'#E04A3A':'#2FB36D'}"/><text x="785" y="126" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="IBM Plex Sans,Arial">Технологічний цикл</text><text x="785" y="147" text-anchor="middle" fill="#fff" font-size="13" font-family="IBM Plex Sans,Arial">${m==='ctrl'?'зупинився':'триває'}</text></g>`;
+  h+=`<path d="M330 100 V160" stroke="#9FB6C4" stroke-width="3" stroke-dasharray="5 4"/>`;
+  $('cncSvg').innerHTML=h;
+  $('cncTxt').textContent=m==='all'?'Мережа є: усі підсистеми працюють, деталь обробляється.':m==='ctrl'?'Мережі немає, резерв лише на 24 В: програма в пам’яті, панель світиться, але приводи й дозволи без живлення — обробка зупинилася.':'Мережі немає, зарезервовано всі кола циклу: керування, приводи, контактори. Обробка триває — якщо резерв витримує пускові й робочі струми приводів.'}
+document.querySelectorAll('#cnc button').forEach(b=>b.onclick=()=>cnc(b.dataset.v));cnc('all');
+RZ.task('a',69.3,{h1:'√3 ≈ 1,732. Помножте 1,732 × 400 × 100 і поділіть на 1000.',h2:'1,732 × 400 = 692,8; × 100 = 69 280; ÷ 1000 = ? Перечитайте розділ про двигуни.',ok:'Так! ≈ 69,3 кВА.'},()=>{$('aRes').innerHTML='S ≈ 1,732 × 400 × 100 ÷ 1000 ≈ <b>69,3 кВА</b><br><span style="color:var(--muted)">Робочі кіловати на шильдику двигуна значно менші. Інвертор має витримати саме пусковий імпульс і його тривалість.</span>'},0.15);
+RZ.task('b',5,{h1:'Повний період 50 Гц — 20 мс, це 360°. Яку частину становлять 90°?',h2:'90° — це ¼ від 360°. ¼ × 20 мс = ?',ok:'Правильно! 90° = ¼ періоду = 5 мс.'},()=>{$('bRes').innerHTML='360° = 20 мс → 1° = 20/360 мс<br>90° × 20/360 = <b>5 мс</b>'},0.05);
+RZ.quiz('opts1','q1Fb','Так. Мілісекунди і струм — різні характеристики. Пуск перевіряють за перевантажувальною кривою.','Ні. 0 мс не додає струму: інвертор має витримати пусковий імпульс сам.');
+RZ.quiz('opts2','q2Fb','Правильно. Щоб продовжити цикл, резервують усі вузли, які в ньому беруть участь.','Ні. Без живлення приводів і дозволів обробка зупиниться, хоч програма й лишиться в пам’яті.');
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

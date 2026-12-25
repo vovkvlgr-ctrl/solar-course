@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Урок 5 · Як перевірити: паспорт і осцилограф</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+.flip4{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.flip4 button{cursor:pointer;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:18px;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:8px;min-height:120px;transition:all .25s}
+.flip4 button b{font-family:var(--display);font-size:19px}
+.flip4 button .a{display:none;font-size:15px}
+.flip4 button .a em{font-style:normal;font-weight:700;color:var(--terra)}
+.flip4 button .h{font-size:13px;color:var(--muted)}
+.flip4 button.open{border-color:var(--teal);background:#F2FAFC}
+.flip4 button.open .a{display:block;animation:pin .35s both}.flip4 button.open .h{display:none}
+.scope{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}
+.screen{background:#0C1A22;border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.screen svg{width:100%;height:auto;display:block}
+.sclab{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:#9FBFCC;padding:8px 4px 2px}
+.sclab .c1{color:#E8C547}.sclab .c2{color:#4FC3E8}
+.scctl{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 6px 20px rgba(24,48,62,.08);display:flex;flex-direction:column;gap:12px}
+.scscore{font-weight:700;color:var(--navy)}
+.warnbox{margin-top:14px;background:#FDEDEA;border-left:5px solid var(--red);border-radius:12px;padding:14px 16px}
+.warnbox b{color:#9B2A1C}.warnbox ul{margin:8px 0 0;padding-left:20px}.warnbox li{font-size:15px;margin-bottom:4px}
+.arch3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.arch3>div{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 6px 20px rgba(24,48,62,.08);border-top:6px solid var(--teal)}
+.arch3>div:nth-child(2){border-color:var(--violet)}.arch3 .best{border-color:var(--green)}
+.arch3 .tag{display:inline-block;font-family:var(--display);font-weight:800;font-size:24px;color:var(--navy);margin-bottom:6px}
+.arch3 h3{font-size:19px;margin-bottom:6px}.arch3 p{font-size:15px;color:var(--muted)}.arch3 p b{color:var(--ink)}
+@media(max-width:860px){.flip4,.scope,.arch3{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body data-lesson="5">
+<div class="top"><div class="in">
+  <div class="crs">Перемикання 0 мс · <b>Урок 5 з 5</b></div>
+  <div class="prog" aria-label="Урок 5 з 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Урок 5 · Як перевірити: паспорт і осцилограф</p>
+      <h1>Не вірити напису «0 мс» — <span>а перевірити</span></h1>
+      <p class="lead">Перш ніж обіцяти клієнту безперервність, треба знайти умови, за яких виробник заявив цифру, а на об'єкті — побачити перехід на екрані. Вчимося читати даташит, осцилограму і безпечно вимірювати.</p>
+      <div class="chips"><span>⏱ 35 хвилин</span><span>📖 теорія</span><span>📄 питання до паспорта</span><span>📺 віртуальний осцилограф</span><span>🧮 2 задачі</span><span>❓ 2 питання</span></div>
+    </div>
+    <div class="count">
+      <div class="lbl">Пік синусоїди 230 В на екрані осцилографа — близько</div>
+      <div class="num" id="heroNum">0</div>
+      <div class="unit">В</div>
+      <div class="sub">230 × √2</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Зміст уроку"><div class="in">
+  <a href="#t1">1. Чотири питання до паспорта</a>
+  <a href="#t2">2. Віртуальний осцилограф</a>
+  <a href="#t3">3. Тест на об'єкті</a>
+  <a href="#t4">4. Від розмови до рішення</a>
+  <a href="#t5">5. То чи існує 0 мс?</a>
+  <a href="#t6">6. Задачі</a>
+  <a href="#t7">7. Перевір себе</a>
+</div></nav>
+
+<section class="sec" id="t1"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 1</p><h2>Чотири питання до напису «0 мс» у даташиті</h2>
+  <p>Шукайте не тільки цифру, а й зірочки та примітки. Натисніть на кожне питання.</p></div>
+  <div class="flip4" id="flip"></div>
+  <div class="info"><b>Якщо виробник не вказав умови</b> — потрібне письмове підтвердження або стендовий тест. Не припускайте, що 0 мс діє при виході з байпасу, старті без мережі чи перевантаженні.</div>
+</div></section>
+
+<section class="sec alt" id="t2"><div class="in">
+  <div class="head"><p class="eyebrow">Інтерактив</p><h2>Віртуальний осцилограф: визначте паузу</h2>
+  <p>CH1 (жовтий) — напруга мережі на вході, CH2 (блакитний) — напруга на резервному виході. Розгортка — <b>5 мс на поділку</b>. Визначте паузу за каналом CH2.</p></div>
+  <div class="scope">
+    <div class="screen"><svg viewBox="0 0 600 340" id="scSvg" role="img" aria-label="Екран осцилографа"></svg>
+      <div class="sclab"><span class="c1">CH1 · вхід 200 В/под</span><span class="c2">CH2 · вихід 200 В/под</span><span>5 мс/под · 50 Гц</span></div></div>
+    <div class="scctl">
+      <div class="res" id="scAns"><span class="t">Пауза на виході:</span><button data-v="0">0 мс</button><button data-v="4">4 мс</button><button data-v="10">10 мс</button><button data-v="20">20 мс</button></div>
+      <div class="fb" id="scFb"></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="big" id="scNew">🔄 Нова осцилограма</button><span id="scScore" class="scscore">Правильно: 0 з 0</span></div>
+    </div>
+  </div>
+  <p class="src">Навчальна модель для 50 Гц: повне обнулення і відновлення в тій самій фазі. Природний перехід через нуль — не перерва.</p>
+</div></section>
+
+<section class="sec" id="t3"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 2</p><h2>Як перевірити перехід на об'єкті</h2>
+  <p>Щоб зіставити втрату мережі з реакцією виходу, потрібні щонайменше два синхронні канали.</p></div>
+  <div class="theory">
+    <div class="tx">
+      <p><b>CH1 — напруга входу.</b> Фіксує подію в мережі. На неї налаштовують запуск (тригер).</p>
+      <p><b>CH2 — напруга виходу.</b> Саме за нею визначають паузу: курсори ставлять на межах, де вихідна напруга вийшла за узгоджений критерій.</p>
+      <p><b>Перевіряйте обидва переходи:</b> і зникнення мережі, і її повернення. Алгоритм повернення може бути іншим.</p>
+      <p><b>Записуйте умови:</b> модель і прошивку, навантаження по фазах, рівень заряду (SOC), температуру. Без умов знімок не є повним доказом характеристики.</p>
+      <p><b>Тест — на самому процесі.</b> Перевірка завершується роботою навантаження під час тесту (чи збереглася операція на касі, чи працює термінал), а не лише наявністю напруги на клемах.</p>
+    </div>
+    <div>
+      <div class="chain"><svg viewBox="0 0 460 210" role="img" aria-label="Схема вимірювання">
+        <rect width="460" height="210" fill="#F4F8FA"/>
+        <g font-family="IBM Plex Sans,Arial" text-anchor="middle" font-size="13">
+          <path d="M100 60 H180 M280 60 H360" stroke="#F2B134" stroke-width="4" class="flow"/>
+          <rect x="10" y="35" width="90" height="50" rx="10" fill="#1F3B4D"/><text x="55" y="65" fill="#fff" font-weight="700">Мережа</text>
+          <rect x="180" y="35" width="100" height="50" rx="10" fill="#DA532C"/><text x="230" y="58" fill="#fff" font-weight="700">Інвертор</text><text x="230" y="74" fill="#fff" font-size="11">/ УЗЕ</text>
+          <rect x="360" y="35" width="90" height="50" rx="10" fill="#1F3B4D"/><text x="405" y="65" fill="#fff" font-weight="700">Навантаження</text>
+          <path d="M140 60 V140" stroke="#E8C547" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M320 60 V140" stroke="#4FC3E8" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <rect x="110" y="140" width="240" height="56" rx="10" fill="#18303E"/><text x="230" y="163" fill="#fff" font-weight="700">Осцилограф / реєстратор</text><text x="230" y="182" fill="#9FBFCC" font-size="11.5">синхронний запис, спільна шкала часу</text>
+          <text x="140" y="132" fill="#9A7A00" font-weight="700" font-size="12">CH1</text><text x="320" y="132" fill="#1E7FA3" font-weight="700" font-size="12">CH2</text>
+        </g></svg></div>
+      <div class="warnbox"><b>⚠️ Безпека вимірювань</b><ul>
+        <li>Вимірювання виконує кваліфікований фахівець.</li>
+        <li>Для мережі — придатні високовольтні диференційні або ізольовані пробники і прилад відповідної категорії.</li>
+        <li>Затискач «землі» звичайного осцилографа <b>ніколи</b> не приєднують до фази.</li>
+        <li>Захисне заземлення осцилографа <b>не від'єднують</b>.</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="info"><b>Як виглядає хороший результат.</b> У прикладі Yokogawa для ДБЖ (методика за IEC 62040-3) струм, який ДБЖ бере з мережі, зникає, а напруга на виході триває без видимої паузи. Це ілюстрація методу, а не підтвердження 0 мс для конкретної системи Deye.</div>
+  <p class="src">Джерела: Tektronix, Floating Measurements Selection Guide; Yokogawa, Validating UPS Transfer Time According to IEC 62040-3.</p>
+</div></section>
+
+<section class="sec alt" id="t4"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 3</p><h2>Від розмови з клієнтом до технічного рішення</h2>
+  <p>Спершу три бізнес-питання. Потім — архітектура і конкретні моделі.</p></div>
+  <div class="cmp" style="margin-top:0"><table><thead><tr><th>Питання клієнту</th><th>Технічна вимога</th></tr></thead><tbody>
+    <tr><td>Що у вас критичне?</td><td>Перелік кіл: керування, приводи, мережа, допоміжні вузли</td></tr>
+    <tr><td>Що буде, якщо воно перезапуститься?</td><td>Допустимі пауза, провал напруги і спосіб відновлення</td></tr>
+    <tr><td>Скільки коштує година простою?</td><td>Потрібний рівень резервування і запас автономності</td></tr>
+  </tbody></table></div>
+  <div class="arch3" style="margin-top:18px">
+    <div><span class="tag">А</span><h3>Допустима пауза 20 мс</h3><p><b>Рішення:</b> гібрид або комплект зі STS з підтвердженим часом.<br><b>Перевірити:</b> перехід, блок живлення споживача, потужність і пуск.</p></div>
+    <div><span class="tag">Б</span><h3>Критична лише серверна</h3><p><b>Рішення:</b> УЗЕ або гібрид для всього + локальний онлайн-ДБЖ для серверної.<br><b>Перевірити:</b> потужність ДБЖ, заряд, сумісність входу.</p></div>
+    <div class="best"><span class="tag">В</span><h3>Трифазний цикл без зупинки</h3><p><b>Рішення:</b> онлайн-архітектура для всіх потрібних кіл.<br><b>Перевірити:</b> фази, пуск, батарею, відмову вихідного каскаду.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="t5"><div class="in">
+  <div class="head"><p class="eyebrow">Підсумок курсу</p><h2>То чи існує 0 мс насправді?</h2></div>
+  <div class="arch3">
+    <div class="best"><span class="tag">Так</span><h3>Фізично можливо</h3><p>В онлайн-топології вихідний інвертор уже створює AC, а при аварії змінюється лише джерело DC.</p></div>
+    <div><span class="tag">Умовно</span><h3>Залежить від режиму</h3><p>У гібридів і STS результат залежить від реалізації та умов. Часто є пауза — і часто вона допустима.</p></div>
+    <div><span class="tag">Перевірка</span><h3>Робота під час тесту</h3><p>Оцінюємо форму напруги, струм, автономність і роботу конкретного процесу.</p></div>
+  </div>
+  <div class="info"><b>Найкраще рішення</b> — те, що витримало вимоги навантаження в потрібних режимах. А 0 мс в онлайн-режимі — реальний принцип, але не гарантія відсутності всіх збурень і відмов.</div>
+</div></section>
+
+<section class="sec alt" id="t6"><div class="in">
+  <div class="task">
+    <div><span class="badge">🧮 Міні-задача 1</span>
+      <h3>Пік синусоїди</h3>
+      <p class="q">Діюче значення напруги — <b>230 В</b>. Яку амплітуду (пік) ви побачите на осцилографі? √2 ≈ 1,414. Округліть до цілого.</p>
+      <div class="ans"><input id="aIn" type="number" step="1" inputmode="decimal" placeholder="?" aria-label="В"><span class="u">В</span><button class="chk" id="aChk">Перевірити</button></div>
+      <div class="tries" id="aTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="aFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div><div class="res2" id="aRes"></div></div>
+  </div>
+  <div class="task" style="margin-top:22px">
+    <div><span class="badge">🧮 Міні-задача 2</span>
+      <h3>Читаємо поділки</h3>
+      <p class="q">Розгортка осцилографа — <b>10 мс на поділку</b>. На каналі виходу напруги немає протягом <b>півтори поділки</b>. Яка пауза?</p>
+      <div class="ans"><input id="bIn" type="number" step="1" inputmode="decimal" placeholder="?" aria-label="мс"><span class="u">мс</span><button class="chk" id="bChk">Перевірити</button></div>
+      <div class="tries" id="bTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="bFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div><div class="res2" id="bRes"></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="t7"><div class="in">
+  <div class="quiz"><span class="qbadge">❓ Питання 1</span>
+    <h3>Ви вимірюєте перехід двома каналами. За яким каналом визначають тривалість паузи?</h3>
+    <div class="opts" id="opts1">
+      <button data-ok="0">За CH1 — напругою мережі на вході</button>
+      <button data-ok="1">За CH2 — напругою на резервному виході; CH1 лише фіксує подію в мережі</button>
+      <button data-ok="0">За будь-яким — вони однакові</button>
+      <button data-ok="0">За струмом батареї</button>
+    </div><div class="fb" id="q1Fb"></div></div>
+  <div class="quiz" style="margin-top:18px"><span class="qbadge">❓ Питання 2</span>
+    <h3>Як правильно підключити звичайний осцилограф до мережевої напруги?</h3>
+    <div class="opts" id="opts2">
+      <button data-ok="0">Затискач землі пробника — на фазу, щупом — нуль</button>
+      <button data-ok="0">Від'єднати захисне заземлення осцилографа, щоб не було замикання</button>
+      <button data-ok="1">Через високовольтні диференційні або ізольовані пробники, не чіпаючи захисне заземлення</button>
+      <button data-ok="0">Будь-як, якщо вимірювання коротке</button>
+    </div><div class="fb" id="q2Fb"></div></div>
+</div></section>
+
+<section class="sec alt"><div class="in">
+  <div class="rem"><h2>Запам'ятай</h2><ul>
+    <li>Чотири питання до «0 мс»: яка модель, на якому виході, в якому режимі, за яких умов.</li>
+    <li>Осцилограф: CH1 — вхід (подія), CH2 — вихід (пауза). Перевіряйте і зникнення, і повернення мережі.</li>
+    <li>Безпека: диференційні або ізольовані пробники, землю пробника — ніколи на фазу, захисне заземлення не від'єднувати.</li>
+    <li>Записуйте умови тесту і перевіряйте роботу самого процесу, а не лише напругу на клемах.</li>
+    <li>0 мс існує в онлайн-схемі. Але найкраще рішення — те, що витримало вимоги навантаження.</li>
+  </ul></div>
+  <div class="next"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#5895A7" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l4 4-4 4"/></svg>
+  <div><b>Далі — практична робота «Підбір під процес»</b><br><span>Реальний клієнт: каса, серверна, компресор. Ставите питання, рахуєте і обираєте архітектуру.</span></div></div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+const {$,R}=RZ;RZ.count('heroNum',325);
+const F=[['Яка точна модель?','Суфікс, редакцію документа, прошивку','Різні серії одного бренду відрізняються, а цифра з оглядової брошури стосується лінійки, не моделі.'],
+ ['На якому виході?','EPS / LOAD, окремий UPS-вихід, байпас','Не кожна лінія інвертора є резервною. 0 мс може стосуватися лише одного виходу.'],
+ ['Який режим?','Втрата мережі, повернення мережі, ECO, генератор','Різні переходи можуть мати різний час. Повернення мережі перевіряють окремо.'],
+ ['За яких умов?','SOC, обмеження BMS, ВА/Вт, фазні струми','0 мс не знімає обмежень потужності: як у FoxESS — батарея й інвертор мають перевищувати навантаження.']];
+const fl=$('flip');F.forEach(f=>{const b=document.createElement('button');b.innerHTML='<b>'+f[0]+'</b><span class="h">Натисніть, щоб побачити, що шукати →</span><span class="a"><em>Що шукати:</em> '+f[1]+'<br><em>Чому:</em> '+f[2]+'</span>';b.onclick=()=>b.classList.toggle('open');fl.appendChild(b)});
+/* осцилограф */
+let cur=4,ok=0,tot=0,answered=false;
+function scope(g){const W=600,H=340,x0=0,div=60,pxms=12,mid1=90,mid2=250,amp=69;let h='<rect width="600" height="340" fill="#0C1A22"/>';
+  for(let i=0;i<=10;i++)h+=`<line x1="${i*div}" y1="0" x2="${i*div}" y2="${H}" stroke="#1E3442" stroke-width="${i===5?1.5:1}"/>`;
+  for(let j=0;j<=8;j++)h+=`<line x1="0" y1="${j*42.5}" x2="${W}" y2="${j*42.5}" stroke="#1E3442"/>`;
+  const tf=10;let p1='',p2='';
+  for(let t=0;t<=50;t+=0.2){const x=(t*pxms).toFixed(1);const s=Math.sin(2*Math.PI*t/20);
+    const v1=t<tf?s:0;const v2=(t>=tf&&t<tf+g)?0:s;p1+=(p1?'L':'M')+x+' '+(mid1-v1*amp).toFixed(1);p2+=(p2?'L':'M')+x+' '+(mid2-v2*amp).toFixed(1)}
+  h+=`<path d="${p1}" fill="none" stroke="#E8C547" stroke-width="2.2"/><path d="${p2}" fill="none" stroke="#4FC3E8" stroke-width="2.2"/>`;
+  h+=`<text x="6" y="16" fill="#E8C547" font-size="12" font-family="IBM Plex Mono,monospace">CH1</text><text x="6" y="${mid2-amp-8}" fill="#4FC3E8" font-size="12" font-family="IBM Plex Mono,monospace">CH2</text>`;
+  h+=`<line x1="${tf*pxms}" y1="0" x2="${tf*pxms}" y2="${H}" stroke="#DA532C" stroke-width="1.2" stroke-dasharray="4 4"/><text x="${tf*pxms+4}" y="330" fill="#F2875F" font-size="11" font-family="IBM Plex Mono">T</text>`;
+  $('scSvg').innerHTML=h}
+function newScope(){const opts=[0,4,10,20].filter(v=>v!==cur);cur=opts[Math.floor(Math.random()*opts.length)];answered=false;$('scFb').className='fb';document.querySelectorAll('#scAns button').forEach(b=>{b.setAttribute('aria-pressed','false');b.disabled=false});scope(cur)}
+document.querySelectorAll('#scAns button').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;tot++;const v=+b.dataset.v;b.setAttribute('aria-pressed','true');const f=$('scFb');
+  if(v===cur){ok++;f.className='fb show ok';f.innerHTML='✅ Так, '+cur+' мс'+(cur===0?': вихід не перервався — як в онлайн-схемі.':'. Поділка 5 мс: пауза займає '+(cur/5)+' '+(cur===20?'поділки':cur===10?'поділки':'поділки')+'.')}
+  else{f.className='fb show bad';f.innerHTML='Ні, тут '+cur+' мс. Рахуйте поділки по 5 мс на CH2 від червоної мітки T, де зник вхід.'}
+  document.querySelectorAll('#scAns button').forEach(x=>x.disabled=true);$('scScore').textContent='Правильно: '+ok+' з '+tot});
+$('scNew').onclick=newScope;scope(cur);
+RZ.task('a',325,{h1:'Помножте діюче значення на √2: 230 × 1,414.',h2:'230 × 1,414 = 325,2. Округліть до цілого.',ok:'Так! ≈ 325 В.'},()=>{$('aRes').innerHTML='230 × 1,414 ≈ <b>325 В</b><br><span style="color:var(--muted)">На екрані синусоїда коливається від +325 до −325 В.</span>'},1);
+RZ.task('b',15,{h1:'Одна поділка — 10 мс. Скільки це півтори поділки?',h2:'1,5 × 10 = ?',ok:'Правильно! 15 мс.'},()=>{$('bRes').innerHTML='1,5 поділки × 10 мс = <b>15 мс</b><br><span style="color:var(--muted)">Для каси з запасом 12 мс це вже на 3 мс більше гарантованого.</span>'},0);
+RZ.quiz('opts1','q1Fb','Так. CH1 показує, коли зникла мережа, а паузу видно на виході — CH2.','Ні. Паузу визначають за напругою на виході (CH2). CH1 лише фіксує подію в мережі.');
+RZ.quiz('opts2','q2Fb','Правильно. Затискач землі на фазу і від’єднане заземлення — небезпечні помилки.','Ні. Тільки диференційні або ізольовані пробники; захисне заземлення не від’єднують, землю пробника на фазу не чіпляють.');
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Практична робота · Підбір під процес</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+.tzbox{background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(24,48,62,.1);overflow:hidden}
+.tzh{background:var(--navy);color:#fff;padding:14px 20px;font-family:var(--display);font-weight:600;font-size:18px}
+.tzg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.tzg div{background:var(--card);padding:14px 18px;display:flex;flex-direction:column;gap:4px}
+.tzg b{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--terra)}
+.tzg span{font-size:15.5px}
+.pbar{height:10px;border-radius:5px;background:#D3E0E7;overflow:hidden;margin-bottom:20px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--terra));transition:width .5s}
+.pst{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(24,48,62,.1);margin-bottom:18px;animation:pin .5s both}
+.pst.done{opacity:.75}
+.pst .n{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--violet);background:#EEE8FD;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.pst h3{font-size:22px;margin-bottom:8px}
+.pst .q{font-size:16.5px;margin-bottom:6px}
+.pst .hint{font-size:14.5px;color:var(--muted)}
+.pst .ans{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.pst input{font:inherit;font-size:22px;font-family:var(--mono);width:150px;padding:10px 12px;border:2px solid var(--line);border-radius:10px}
+.pst .opts{margin-top:14px}
+.pst .expl{margin-top:12px;background:#F4F8FA;border-radius:12px;padding:12px 14px;font-size:15.5px;display:none}
+.pst .expl.show{display:block;animation:pin .4s both}
+.pst .nxt{margin-top:12px;border:0;cursor:pointer;background:var(--navy);color:#fff;font-weight:700;font-size:16px;padding:12px 20px;border-radius:10px}
+.spec{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(24,48,62,.1);display:flex;flex-direction:column;gap:16px}
+.spec pre{margin:0;background:#F4F8FA;border:1px dashed var(--line);border-radius:12px;padding:18px;font-family:var(--mono);font-size:14px;line-height:1.6;white-space:pre-wrap}
+.score{display:flex;gap:16px;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:16px 20px}
+.score b{font-family:var(--display);font-size:44px;color:var(--amber)}
+.again{cursor:pointer;border:2px solid var(--line);background:#F6FAFC;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px}
+@media (max-width:800px){.tzg{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body data-lesson="P">
+<div class="top"><div class="in">
+  <div class="crs">Перемикання 0 мс · <b>Практична робота</b></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Практична робота · Підбір під процес</p>
+      <h1>Клієнт хоче «0 мс». <span>Що йому насправді потрібно?</span></h1>
+      <p class="lead">Невелике виробництво з магазином: каси, серверна з обліком, холодильна камера з компресором і освітлення. Власник прочитав рекламу і просить «систему з перемиканням 0 мс на все». Пройдіть шлях від правильних питань до технічного рішення.</p>
+      <div class="chips"><span>⏱ 25–30 хвилин</span><span>🧭 8 кроків</span><span>📋 технічне рішення</span></div>
+    </div>
+    <div class="count">
+      <div class="lbl">Пройдено кроків</div>
+      <div class="num" id="heroNum">0</div>
+      <div class="unit">з 8</div>
+      <div class="sub" id="heroSub">почніть з даних об'єкта нижче</div>
+    </div>
+  </div>
+</header>
+
+<section class="sec"><div class="in">
+  <div class="tzbox">
+    <div class="tzh">📄 Дані об'єкта</div>
+    <div class="tzg">
+      <div><b>Каси</b><span>2 POS-термінали, блок живлення кожного гарантовано тримає 12 мс</span></div>
+      <div><b>Серверна</b><span>Сервер обліку і мережа, 2,5 кВт. Власник: «Перезапуск сервера — це година простою і ризик втрати даних»</span></div>
+      <div><b>Холодильна камера</b><span>Трифазний компресор, 400 В, виміряний пусковий струм 30 А. Після зупинки контролер чекає 3 хв перед повторним пуском</span></div>
+      <div><b>Освітлення і решта</b><span>LED-освітлення цеху і магазину, обігрівачі. Коротке мерехтіння допустиме</span></div>
+      <div><b>Уже є</b><span>Гібридна система Deye зі заявленим часом переходу 4 мс для лінійки 3–80 кВт</span></div>
+      <div><b>Бажання власника</b><span>«Хочу 0 мс на все, як у рекламі»</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt"><div class="in">
+  <div class="pbar"><i id="pb"></i></div>
+  <div id="steps"></div>
+</div></section>
+
+<section class="sec" id="final" hidden><div class="in">
+  <div class="head"><p class="eyebrow">Результат</p><h2>Технічне рішення для клієнта</h2></div>
+  <div class="spec">
+    <div class="score" id="score"></div>
+    <pre id="specText"></pre>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="chk" id="cpy">📋 Скопіювати рішення</button><button class="again" id="restart">↺ Пройти ще раз</button></div>
+  </div>
+  <div class="next" style="justify-content:space-between;flex-wrap:wrap"><div><b>Далі — фінальний тест</b><br><span>15 питань за всім курсом. Тест проходить окремим уроком у Kwiga.</span></div><button type="button" class="rz-btn-test" data-rz-test>Перейти до фінального тесту →</button></div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+const {$}=RZ;
+const S=[
+ {t:'opt',h:'З чого почати розмову',q:'Власник просить «0 мс на все». Яке питання поставити першим?',o:['Який бюджет на систему?','Що у вас критичне і що станеться, якщо воно перезапуститься?','Яку марку інвертора ви хочете?','Скільки у вас фаз на вводі?'],a:1,
+  ex:'Спершу — <b>що критичне і які наслідки перезапуску</b>. Відповіді перетворюються на технічні вимоги: перелік кіл, допустима пауза, рівень резервування.',spec:'Критичне: сервер обліку (перезапуск = година простою); каси; холодильна камера. Мерехтіння освітлення допустиме'},
+ {t:'num',h:'Каси і наявний гібрид',q:'Блок живлення каси тримає 12 мс. Наявний гібрид переходить за 4 мс. Скільки мілісекунд запасу лишається?',a:8,u:'мс',tol:0,
+  h1:'Не зовсім. Від запасу блока живлення відніміть паузу.',h2:'Остання спроба: 12 − 4 = ?',
+  ex:'12 − 4 = <b>8 мс</b> запасу. Для кас наявний гібрид, найімовірніше, підходить — але підтверджуємо тестом: чи збереглася операція на касі під час переходу.',spec:'Каси: гібрид 4 мс, запас 8 мс до hold-up 12 мс — підтвердити тестом на касі'},
+ {t:'opt',h:'Серверна',q:'Сервер не повинен перезапускатися. Решта споживачів паузу терпить. Яке рішення раціональне?',o:['Замінити всю систему на промислову True0ms','Залишити гібрид для всього і додати локальний онлайн-ДБЖ для серверної','Нічого не міняти: 4 мс — це майже нуль','Поставити генератор з АВР'],a:1,
+  ex:'Це кейс Б з уроку 5: <b>загальний резерв + локальний онлайн-ДБЖ</b> на критичну групу. Онлайн-ДБЖ постійно формує вихід, і серверу нема на що перемикатися.',spec:'Серверна: локальний онлайн-ДБЖ з подвійним перетворенням після гібрида'},
+ {t:'opt',h:'Потужність онлайн-ДБЖ',q:'Серверна споживає 2,5 кВт. Який онлайн-ДБЖ підходить за потужністю?',o:['Kraft KRF-T1000VA — 1 кВт','2E OD2000 — 1,8 кВт','Kraft KRF-T2000VA — 2 кВт','Legrand DAKER DK Plus 5000 — 5 кВт'],a:3,
+  ex:'Потрібно більше за 2,5 кВт з запасом. З наведених підходить лише <b>Legrand DAKER DK Plus 5000 (5 кВт)</b>: запас на пуск і зростання. Моделі на 1–2 кВт перевантажаться.',spec:'Онлайн-ДБЖ: Legrand DAKER DK Plus 5000 ВА / 5000 Вт (viatec.ua)'},
+ {t:'num',h:'Втрати онлайн-ДБЖ',q:'Серверна 2,5 кВт працює через онлайн-ДБЖ цілодобово, ККД умовно 95 %. Скільки енергії йде у втрати за добу? Округліть до десятих.',a:3.2,u:'кВт·год',tol:0.06,
+  h1:'Не зовсім. Спершу вхідна потужність: 2,5 ÷ 0,95.',h2:'Вхід ≈ 2,632 кВт, втрати ≈ 0,132 кВт. Тепер × 24 год.',
+  ex:'2,5 ÷ 0,95 ≈ 2,632 кВт; втрати ≈ 0,132 кВт × 24 ≈ <b>3,2 кВт·год за добу</b>. Ціна безперервності, яку закладають у розрахунок енергії.',spec:'Втрати онлайн-ДБЖ: ≈ 3,2 кВт·год/добу (ККД 95 %, навчальний розрахунок)'},
+ {t:'num',h:'Пуск компресора',q:'Трифазний компресор: 400 В, пусковий струм 30 А. Яку повну потужність має витримати інвертор під час пуску? Округліть до десятих.',a:20.8,u:'кВА',tol:0.15,
+  h1:'Не зовсім. Формула: √3 × U × I ÷ 1000, √3 ≈ 1,732.',h2:'Остання спроба: 1,732 × 400 × 30 ÷ 1000 = ?',
+  ex:'1,732 × 400 × 30 ÷ 1000 ≈ <b>20,8 кВА</b>. Порівнюємо з перевантажувальною кривою гібрида. 0 мс тут нічого не дає — важливий струм.',spec:'Компресор: пуск ≈ 20,8 кВА — звірити з перевантажувальною здатністю гібрида'},
+ {t:'opt',h:'Компресор і пауза',q:'Контролер компресора після зупинки чекає 3 хвилини. Що головне для холодильної камери?',o:['Обов’язково 0 мс для компресора','Щоб інвертор витримав пуск і компресор не зупинявся від переходу; затримку 3 хв враховують у ризиках','Поставити компресор на онлайн-ДБЖ серверної','Нічого: компресори не реагують на паузи'],a:1,
+  ex:'Для камери важливі <b>пусковий струм і відсутність зупинки</b>. Якщо компресор зупиниться, контролер дасть 3 хв простою — це допустимо для камери? Обговорюємо з технологом. Ставити компресор на ДБЖ серверної не можна: його пуск перевантажить ДБЖ.',spec:'Холодильна камера: живлення від гібрида; перевірити пуск і реакцію на перехід; затримка 3 хв погоджена з технологом'},
+ {t:'opt',h:'Приймальний тест',q:'Як підтвердити рішення на об’єкті?',o:['Подивитися, що на виході є 230 В','Осцилограф: CH1 — вхід, CH2 — вихід, диференційні пробники; тест зникнення і повернення мережі; перевірка роботи кас, сервера і компресора; запис умов','Повірити даташиту','Вимкнути автомат і подивитися, чи блимне світло'],a:1,
+  ex:'Повний тест: <b>два канали, безпечні пробники, обидва переходи</b>, робота самого процесу і запис умов — модель, прошивка, навантаження по фазах, SOC, температура.',spec:'Приймання: осцилограф 2 канали (вхід/вихід), тест втрати і повернення мережі, перевірка кас/сервера/компресора, протокол умов'}];
+let cur=0,pts=0,first=0;const res=[];
+function render(){const box=$('steps');box.innerHTML='';
+  for(let i=0;i<=cur&&i<S.length;i++){const s=S[i];const el=document.createElement('div');el.className='pst'+(i<cur?' done':'');el.id='st'+i;
+    let inner='<span class="n">Крок '+(i+1)+' з '+S.length+'</span><h3>'+s.h+'</h3><p class="q">'+s.q+'</p>'+(s.hint?'<p class="hint">'+s.hint+'</p>':'');
+    if(s.t==='num')inner+='<div class="ans"><input id="in'+i+'" type="number" step="any" inputmode="decimal" placeholder="?" aria-label="Відповідь"><span class="u">'+s.u+'</span><button class="chk" id="ck'+i+'">Перевірити</button></div>';
+    else{if(!s.ord)s.ord=s.o.map((o,j)=>j).sort(()=>Math.random()-.5);inner+='<div class="opts" id="op'+i+'">'+s.ord.map(j=>'<button data-j="'+j+'">'+s.o[j]+'</button>').join('')+'</div>'}
+    inner+='<div class="tries" id="tr'+i+'"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="fb'+i+'"></div><div class="expl'+(i<cur?' show':'')+'" id="ex'+i+'">'+s.ex+'</div>'+(i===cur?'<button class="nxt" id="nx'+i+'" hidden>'+(i===S.length-1?'Отримати специфікацію →':'Далі →')+'</button>':'');
+    el.innerHTML=inner;box.appendChild(el);if(i<cur){el.querySelectorAll('input,button').forEach(x=>x.disabled=true);if(res[i]&&s.t==='num')el.querySelector('input').value=s.a}}
+  bind(cur);$('pb').style.width=(cur/S.length*100)+'%';$('heroNum').textContent=cur;}
+function bind(i){if(i>=S.length)return;const s=S[i];let tries=0,done=false;const dots=[...document.querySelectorAll('#tr'+i+' i')];
+  const fb=(c,t)=>{const f=$('fb'+i);f.className='fb show '+c;f.innerHTML=t};
+  const finish=ok=>{done=true;res[i]=ok;if(ok){pts+=tries===0?1:0.5;if(tries===0)first++}$('ex'+i).classList.add('show');const n=$('nx'+i);n.hidden=false;n.onclick=()=>{cur++;if(cur>=S.length){render();final()}else{render();$('st'+cur).scrollIntoView({behavior:'smooth',block:'start'})}};
+    document.querySelectorAll('#st'+i+' input, #st'+i+' .chk, #op'+i+' button').forEach(x=>x.disabled=true)};
+  const wrong=()=>{tries++;dots.forEach((d,k)=>d.classList.toggle('used',k<tries));if(tries>=3){fb('rev','Подивіться пояснення нижче.');finish(false)}else fb('bad',s.t==='num'?(tries===1?s.h1:s.h2):(tries===1?'Не так. Подумайте ще раз.':'Остання спроба. Перечитайте технічне завдання.'))};
+  if(s.t==='num'){const go=()=>{if(done)return;const v=parseFloat(String($('in'+i).value).replace(',','.'));if(isNaN(v)){fb('bad','Введіть число.');return}if(Math.abs(v-s.a)<=s.tol){fb('ok','✅ Правильно!');finish(true)}else wrong()};$('ck'+i).onclick=go;$('in'+i).addEventListener('keydown',e=>{if(e.key==='Enter')go()})}
+  else document.querySelectorAll('#op'+i+' button').forEach(b=>b.onclick=()=>{if(done)return;const j=+b.dataset.j;if(j===s.a){b.classList.add('ok');fb('ok','✅ Правильно!');finish(true)}else{b.classList.add('no');wrong()}})}
+function final(){$('final').hidden=false;$('pb').style.width='100%';$('heroNum').textContent=S.length;$('heroSub').textContent='практичну роботу завершено';
+  const pc=Math.round(pts/S.length*100);
+  $('score').innerHTML='<b>'+pc+' %</b><span>З першої спроби: '+first+' з '+S.length+'. '+(pc>=80?'Відмінно — ви готові до реальних проєктів.':'Перегляньте уроки, де були помилки, і спробуйте ще раз.')+'</span>';
+  $('specText').textContent='ТЕХНІЧНЕ РІШЕННЯ · ВИРОБНИЦТВО З МАГАЗИНОМ\n\n'+S.map((s,i)=>(i+1)+'. '+s.spec).join('\n')+'\n\nВисновок: «0 мс на все» не потрібні. Онлайн-живлення — лише для серверної; каси і камера — від гібрида з підтвердженням тестом.';
+  $('final').scrollIntoView({behavior:'smooth'})}
+$('cpy').onclick=()=>{const t=$('specText').textContent;const ok=()=>$('cpy').textContent='✅ Скопійовано';if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,sel);else sel()};
+function sel(){const r=document.createRange();r.selectNodeContents($('specText'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('cpy').textContent='Текст виділено — Ctrl+C'}
+$('restart').onclick=()=>{S.forEach(x=>delete x.ord);cur=0;pts=0;first=0;res.length=0;$('final').hidden=true;render();$('steps').scrollIntoView({behavior:'smooth'})};
+render();
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

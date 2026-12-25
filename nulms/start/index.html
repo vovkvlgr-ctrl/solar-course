@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Перемикання 0 мс — про курс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+.st-hero .in{padding-block:60px 50px}
+.st-go{display:inline-flex;align-items:center;gap:12px;margin-top:28px;background:var(--terra);color:#fff;text-decoration:none;font-family:var(--display);font-weight:700;font-size:22px;padding:18px 34px;border-radius:16px;box-shadow:0 10px 30px rgba(218,83,44,.45);transition:transform .15s,background .15s;animation:stPulse 2.4s ease-in-out infinite}
+.st-go span{transition:transform .2s}
+.st-go:hover{background:#c2461f;transform:translateY(-2px)}
+.st-go:hover span{transform:translateX(5px)}
+.st-go.big{font-size:24px;padding:20px 40px;margin-top:0}
+@keyframes stPulse{0%,100%{box-shadow:0 10px 30px rgba(218,83,44,.45),0 0 0 0 rgba(218,83,44,.45)}50%{box-shadow:0 10px 30px rgba(218,83,44,.45),0 0 0 14px rgba(218,83,44,0)}}
+.st-scene{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px}
+.st-scene svg{width:100%;height:auto;display:block}
+.st-cap{margin:10px 4px 0;font-size:14px;color:#9FBFCC}
+.st-scene .ln{stroke:#5895A7;animation:stFlow 1s linear infinite}
+.st-scene .ln0.off{stroke:#3E6683;animation:none;opacity:.4}
+@keyframes stFlow{to{stroke-dashoffset:-14}}
+.gridSt{fill:#5BD08F}.gridSt.off{fill:#F2875F}
+.st-who{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.st-who>div{background:var(--card);border-radius:16px;padding:22px;box-shadow:0 4px 14px rgba(24,48,62,.07)}
+.st-who span{font-size:36px;display:block}
+.st-who b{display:block;font-family:var(--display);font-size:18px;margin:10px 0 6px}
+.st-who p{color:var(--muted);font-size:15.5px;margin:0}
+.st-prog{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.st-prog a,.st-prog button{display:flex;align-items:center;gap:16px;width:100%;background:var(--card);border:2px solid transparent;border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 3px 10px rgba(24,48,62,.06);transition:border-color .15s,transform .15s}
+.st-prog a:hover,.st-prog button:hover{border-color:var(--teal);transform:translateX(4px)}
+.st-prog i{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-family:var(--display);font-weight:800;font-size:18px;background:var(--navy);color:#fff}
+.st-prog .pr i{background:var(--violet)}.st-prog .ts i{background:var(--terra)}
+.st-prog .ts button{border:2px dashed var(--terra)}
+.st-prog div{flex:1;min-width:0}
+.st-prog b{display:block;font-family:var(--display);font-size:17.5px}
+.st-prog span{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.st-prog em{font-style:normal;font-family:var(--mono);font-size:13.5px;color:var(--teal);white-space:nowrap}
+.st-res{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.st-res>div{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:14px;padding:16px 18px}
+.st-res b{flex:0 0 30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:15px}
+.st-res p{margin:0;font-size:16px}
+.st-bonus{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+.st-bonus>div{background:var(--navy);color:#fff;border-radius:16px;padding:22px}
+.st-bonus span{font-size:34px}
+.st-bonus b{display:block;font-family:var(--display);font-size:20px;margin:8px 0 4px;color:var(--amber)}
+.st-bonus p{margin:0;color:#C9DDE6}
+.st-how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.st-how>div{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 3px 10px rgba(24,48,62,.06)}
+.st-how i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--navy);font-style:normal;font-weight:800;font-family:var(--display)}
+.st-how p{margin:10px 0 0;font-size:15.5px}
+.st-final{margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,#1A3550,#2B4E68);color:#fff;border-radius:20px;padding:28px 30px}
+.st-final b{display:block;font-family:var(--display);font-size:28px}
+.st-final span{color:#C9DDE6;font-size:16.5px}
+@media(max-width:980px){.st-who,.st-how{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.st-who,.st-how,.st-res,.st-bonus{grid-template-columns:1fr}.st-prog em{display:none}.st-go{font-size:19px;padding:16px 26px}.st-final{padding:22px}}
+@media(max-width:860px){.st-hero .in{grid-template-columns:1fr}.st-scene{max-width:460px}}
+.scr{background:#0C1A22;border-radius:14px;padding:10px}
+.scr svg{width:100%;height:auto;display:block}
+.casel{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:#C9DDE6;font-size:14px}
+.casel b{font-family:var(--display);font-size:22px;color:#F2B134}
+
+</style>
+</head>
+<body data-lesson="0">
+<div class="top"><div class="in">
+  <div class="crs">Viatec Academy · <b>Перемикання 0 мс: міф чи реальність</b></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero st-hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Мінікурс Viatec Academy</p>
+      <h1>Перемикання 0 мс: <span>міф чи реальність?</span></h1>
+      <p class="lead">Чому одна установка переживає відключення мережі, а інша зупиняється, хоча батарея є в обох? Розберемо, звідки беруться мілісекунди, хто їх помічає, як влаштовані гібриди, STS і онлайн-схеми, що заявляють Deye та інші виробники — і як перевірити це осцилографом.</p>
+      <div class="chips"><span>📚 5 уроків</span><span>🛠 практична робота</span><span>📝 фінальний тест</span><span>⏱ ≈ 3,5 години</span><span>🎛 симулятори і задачі</span></div>
+      <a class="st-go" href="../lesson1/">Почати курс <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="st-scene" aria-hidden="true">
+      <div class="scr"><svg viewBox="0 0 420 220" id="stScr"></svg></div>
+      <div class="casel"><span id="stCase">Гібрид з реле</span><b id="stMs">20 мс</b></div>
+      <p class="st-cap">Мережа зникає в момент червоної мітки. Що бачить споживач у різних схемах резерву?</p>
+    </div>
+  </div>
+</header>
+
+<section class="sec" id="about"><div class="in">
+  <div class="head"><p class="eyebrow">Про курс</p><h2>Про що цей курс</h2>
+  <p>«0 мс» — одна з найпопулярніших цифр у рекламі систем резервного живлення. Курс пояснює, коли нуль — це фізика, коли — умова з зірочкою, і як підібрати систему не під цифру, а під процес клієнта.</p></div>
+  <div class="cards">
+    <div class="card"><div class="pic" style="background:#E3F1F5;font-size:38px">〰️</div><div><h3>Мілісекунди без магії</h3><p>Синусоїда, hold-up time блока живлення і чому каса переживає 4 мс, але може не пережити 20.</p></div></div>
+    <div class="card"><div class="pic" style="background:#FCE8E4;font-size:38px">🔀</div><div><h3>Як влаштовані схеми</h3><p>Гібрид з реле, АВР, статичний перемикач STS і онлайн-ДБЖ з подвійним перетворенням — у симуляторі.</p></div></div>
+    <div class="card"><div class="pic" style="background:#FFF3D6;font-size:38px">⚙️</div><div><h3>Хто помічає паузу</h3><p>Роутер, компресор, насос, верстат з ЧПУ: пусковий струм, фазовий стрибок і що реально треба резервувати.</p></div></div>
+    <div class="card"><div class="pic" style="background:#E6F6EC;font-size:38px">📺</div><div><h3>Deye, даташити й осцилограф</h3><p>Три архітектури Deye і True0ms, порівняння виробників, питання до паспорта і безпечне вимірювання.</p></div></div>
+  </div>
+  <p class="src">Курс створено за матеріалами вебінару Академії VIATEC «Перемикання 0 мс: міф чи реальність?» (доповідач — Іван Яшанов). Дані виробників — з їхніх брошур, посібників і даташитів.</p>
+</div></section>
+
+<section class="sec alt" id="who"><div class="in">
+  <div class="head"><p class="eyebrow">Для кого</p><h2>Кому буде корисно</h2></div>
+  <div class="st-who">
+    <div><span>📐</span><b>Проєктувальникам та інтеграторам</b><p>Щоб обирати архітектуру резерву під вимоги процесу, а не під рекламну цифру.</p></div>
+    <div><span>🧰</span><b>Монтажникам і сервісу</b><p>Щоб розуміти, що відбувається в мить переходу, і вміти його перевірити.</p></div>
+    <div><span>💼</span><b>Менеджерам з продажу</b><p>Щоб чесно пояснювати клієнту різницю між 4, 10, 20 і 0 мс і не обіцяти зайвого.</p></div>
+    <div><span>🏭</span><b>Енергетикам підприємств</b><p>Щоб правильно сформулювати ТЗ: що критичне і що буде після перезапуску.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="program"><div class="in">
+  <div class="head"><p class="eyebrow">Програма</p><h2>З чого складається курс</h2>
+  <p>5 уроків з теорією, інтерактивами, прикладами обладнання, двома задачами і двома питаннями в кожному. Наприкінці — практична робота і тест.</p></div>
+  <ol class="st-prog">
+    <li><a href="../lesson1/"><i>1</i><div><b>Мілісекунди і запас приладу</b><span>мс, кВт і кВт·год, синусоїда 50 Гц, hold-up time, перерва, провал і стрибок.</span></div><em>30 хв</em></a></li>
+    <li><a href="../lesson2/"><i>2</i><div><b>Як перемикаються різні схеми</b><span>Гібрид з реле, STS, онлайн-ДБЖ, АВР — у симуляторі з графіком напруги.</span></div><em>35 хв</em></a></li>
+    <li><a href="../lesson3/"><i>3</i><div><b>Хто помічає паузу</b><span>Побутові прилади, двигуни і пусковий струм, фазовий стрибок, верстат з ЧПУ.</span></div><em>35 хв</em></a></li>
+    <li><a href="../lesson4/"><i>4</i><div><b>Deye та інші: що заявлено</b><span>Три архітектури Deye, True0ms зсередини, два MultiPlus по DC, порівняння виробників.</span></div><em>40 хв</em></a></li>
+    <li><a href="../lesson5/"><i>5</i><div><b>Як перевірити: паспорт і осцилограф</b><span>Чотири питання до даташита, віртуальний осцилограф, безпечний тест на об'єкті.</span></div><em>35 хв</em></a></li>
+    <li class="pr"><a href="../practice/"><i>П</i><div><b>Практична робота «Підбір під процес»</b><span>Клієнт з касою, серверною і компресором: від питань до технічного рішення.</span></div><em>30 хв</em></a></li>
+    <li class="ts"><button type="button" data-rz-test><i>Т</i><div><b>Фінальний тест</b><span>15 питань: 5 легких, 5 середніх, 5 складних. Окремим уроком у Kwiga.</span></div><em>≈ 15 хв</em></button></li>
+  </ol>
+</div></section>
+
+<section class="sec alt" id="result"><div class="in">
+  <div class="head"><p class="eyebrow">Результат</p><h2>Що ви отримаєте наприкінці</h2></div>
+  <div class="st-res">
+    <div><b>✔</b><p>Розрізняти час переходу, потужність і автономність — і пояснювати це клієнту.</p></div>
+    <div><b>✔</b><p>Оцінювати, чи переживе прилад паузу, за його hold-up time.</p></div>
+    <div><b>✔</b><p>Пояснювати, чим гібрид з реле, STS і онлайн-схема відрізняються в мить аварії.</p></div>
+    <div><b>✔</b><p>Враховувати пускові струми і фазовий стрибок для двигунових навантажень.</p></div>
+    <div><b>✔</b><p>Читати даташити Deye та інших виробників разом із зірочками й датами.</p></div>
+    <div><b>✔</b><p>Планувати безпечний тест переходу осцилографом і фіксувати умови.</p></div>
+  </div>
+  <div class="st-bonus">
+    <div><span>📋</span><b>Технічне рішення для клієнта</b><p>З практичної роботи — готовий опис рішення з розрахунками, який можна взяти за зразок.</p></div>
+    <div><span>🎓</span><b>Сертифікат</b><p>Після успішного фінального тесту — сертифікат Viatec Academy.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="how"><div class="in">
+  <div class="head"><p class="eyebrow">Як проходити</p><h2>Кілька порад перед стартом</h2></div>
+  <div class="st-how">
+    <div><i>1</i><p>Проходьте уроки по черзі: кожен спирається на попередній.</p></div>
+    <div><i>2</i><p>Натисніть <b>«На весь екран»</b> — так зручніше працювати з симуляторами.</p></div>
+    <div><i>3</i><p>Кнопка <b>«☰ Усі уроки»</b> відкриває список уроків і розділів.</p></div>
+    <div><i>4</i><p>На кожну задачу є 3 спроби, а перед останньою — підказка.</p></div>
+  </div>
+  <div class="st-final">
+    <div><b>Готові?</b><span>Перший урок — 30 хвилин, і ви читатимете синусоїду та знатимете, скільки «тримає» каса.</span></div>
+    <a class="st-go big" href="../lesson1/">Почати курс <span aria-hidden="true">→</span></a>
+  </div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+(function(){
+  const C=[['Гібрид з реле',20],['STS',10],['Гібрид, 4 мс',4],['Онлайн-схема',0]];let k=0;const R=window.RZ&&RZ.R;
+  function draw(g){const pxms=7,tf=10;let p1='',p2='';for(let t=0;t<=60;t+=0.25){const x=(t*pxms).toFixed(1),s=Math.sin(2*Math.PI*t/20);p1+=(p1?'L':'M')+x+' '+(55-(t<tf?s:0)*38).toFixed(1);p2+=(p2?'L':'M')+x+' '+(160-((t>=tf&&t<tf+g)?0:s)*38).toFixed(1)}
+    let h='<rect width="420" height="220" fill="#0C1A22"/>';for(let i=0;i<=12;i++)h+=`<line x1="${i*35}" y1="0" x2="${i*35}" y2="220" stroke="#1E3442"/>`;
+    h+=`<path d="${p1}" fill="none" stroke="#E8C547" stroke-width="2.2"/><path d="${p2}" fill="none" stroke="#4FC3E8" stroke-width="2.4"/>`;
+    if(g)h+=`<rect x="${tf*pxms}" y="112" width="${g*pxms}" height="96" fill="#E04A3A" opacity=".2"/>`;
+    h+=`<line x1="${tf*pxms}" y1="0" x2="${tf*pxms}" y2="220" stroke="#DA532C" stroke-dasharray="4 4"/><text x="6" y="14" fill="#E8C547" font-size="11" font-family="IBM Plex Mono,monospace">мережа</text><text x="6" y="118" fill="#4FC3E8" font-size="11" font-family="IBM Plex Mono,monospace">вихід для споживача</text>`;
+    document.getElementById('stScr').innerHTML=h;document.getElementById('stCase').textContent=C[k][0];document.getElementById('stMs').textContent=g+' мс'}
+  draw(C[0][1]);if(!R)setInterval(()=>{k=(k+1)%C.length;draw(C[k][1])},2600);
+})();
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>
