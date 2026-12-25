@@ -444,7 +444,7 @@ $(&#x27;restart&#x27;).onclick=()=&gt;{S.forEach(x=&gt;delete x.ord);cur=0;pts=0
 render();
 
 &lt;/script&gt;
-&lt;script&gt;window.RZ_STANDALONE=true;
+&lt;script&gt;
 /* Бокова панель курсу */
 (function(){
   var LESSONS=[
@@ -508,7 +508,7 @@ render();
     var cls=&#x27;cn-item&#x27;+(l.cls?&#x27; &#x27;+l.cls:&#x27;&#x27;)+(isCur?&#x27; cur&#x27;:&#x27;&#x27;)+(!l.ready&amp;&amp;!isCur?&#x27; lock&#x27;:&#x27;&#x27;);
     var label=(typeof l.n===&#x27;number&#x27;?&#x27;Урок &#x27;+l.n:&#x27;&#x27;);
     var inner=&#x27;&lt;span class=&quot;nm&quot;&gt;&#x27;+l.n+&#x27;&lt;/span&gt;&lt;span&gt;&#x27;+l.t+&#x27;&lt;span class=&quot;tag&quot;&gt;&#x27;+(isCur?&#x27;Ви тут&#x27;:(l.ready?(label||&#x27;Відкрити&#x27;):&#x27;Скоро&#x27;))+&#x27;&lt;/span&gt;&lt;/span&gt;&#x27;;
-    if(l.ready&amp;&amp;!isCur&amp;&amp;!window.RZ_STANDALONE) html+=&#x27;&lt;li&gt;&lt;a class=&quot;&#x27;+cls+&#x27;&quot; href=&quot;../&#x27;+(l.dir||&#x27;lesson&#x27;+l.n)+&#x27;/&quot;&gt;&#x27;+inner+&#x27;&lt;/a&gt;&#x27;;
+    if(l.ready&amp;&amp;!isCur) html+=&#x27;&lt;li&gt;&lt;a class=&quot;&#x27;+cls+&#x27;&quot; href=&quot;https://vovkvlgr-ctrl.github.io/solar-course/rezerv/&#x27;+(l.dir||&#x27;lesson&#x27;+l.n)+&#x27;/?v=8&quot;&gt;&#x27;+inner+&#x27;&lt;/a&gt;&#x27;;
     else html+=&#x27;&lt;li&gt;&lt;div class=&quot;&#x27;+cls+&#x27;&quot;&#x27;+(isCur?&#x27; aria-current=&quot;page&quot;&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+inner+&#x27;&lt;/div&gt;&#x27;;
     if(isCur){
       var links=document.querySelectorAll(&#x27;.toc a&#x27;);

@@ -676,7 +676,7 @@ quiz('opts2','q2Fb','✅ Так. У черговому режимі спожив
 })();
 </script>
 
-<script>window.RZ_STANDALONE=true;
+<script>
 /* Бокова панель курсу */
 (function(){
   var LESSONS=[
@@ -740,7 +740,7 @@ quiz('opts2','q2Fb','✅ Так. У черговому режимі спожив
     var cls='cn-item'+(l.cls?' '+l.cls:'')+(isCur?' cur':'')+(!l.ready&&!isCur?' lock':'');
     var label=(typeof l.n==='number'?'Урок '+l.n:'');
     var inner='<span class="nm">'+l.n+'</span><span>'+l.t+'<span class="tag">'+(isCur?'Ви тут':(l.ready?(label||'Відкрити'):'Скоро'))+'</span></span>';
-    if(l.ready&&!isCur&&!window.RZ_STANDALONE) html+='<li><a class="'+cls+'" href="../'+(l.dir||'lesson'+l.n)+'/">'+inner+'</a>';
+    if(l.ready&&!isCur) html+='<li><a class="'+cls+'" href="https://vovkvlgr-ctrl.github.io/solar-course/rezerv/'+(l.dir||'lesson'+l.n)+'/?v=8">'+inner+'</a>';
     else html+='<li><div class="'+cls+'"'+(isCur?' aria-current="page"':'')+'>'+inner+'</div>';
     if(isCur){
       var links=document.querySelectorAll('.toc a');
