@@ -33,15 +33,6 @@
   .cn-about{display:inline-block;margin-top:8px;font-size:13px;color:#8CC3D3;text-decoration:none}.cn-about:hover{color:#fff;text-decoration:underline}
   button.cn-item{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer}
   .cn-item.ts.go{border:1.5px dashed #DA532C;margin-top:4px}
-  .rz-modal{position:fixed;inset:0;z-index:10000;background:rgba(10,22,30,.72);display:grid;place-items:center;padding:20px}
-  .rz-modal[hidden]{display:none}
-  .rz-modal .box{max-width:520px;background:#fff;color:#1F3B4D;border-radius:18px;padding:26px 26px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:'IBM Plex Sans',Arial,sans-serif}
-  .rz-modal h3{margin:0 0 10px;font-family:Rubik,Arial,sans-serif;font-size:24px}
-  .rz-modal p{margin:0 0 10px;font-size:16px;line-height:1.5}
-  .rz-modal ol{margin:0 0 16px;padding-left:22px;font-size:16px;line-height:1.55}
-  .rz-modal .ok{border:0;border-radius:10px;background:#DA532C;color:#fff;font:700 16px Rubik,Arial,sans-serif;padding:12px 20px;cursor:pointer}
-  .rz-btn-test{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;background:#DA532C;color:#fff;font:700 17px Rubik,Arial,sans-serif;padding:14px 22px;cursor:pointer;box-shadow:0 6px 18px rgba(218,83,44,.35)}
-  .rz-btn-test:hover{background:#c2461f}
   .cn-item .nm{flex:0 0 28px;height:28px;border-radius:8px;display:grid;place-items:center;font-family:Rubik,Arial,sans-serif;font-weight:700;font-size:13px;background:#24435A;color:#BFD6E0}
   .cn-item.cur{background:#F2B134;color:#18303E;font-weight:600}
   .cn-item.cur .nm{background:#18303E;color:#F2B134}
@@ -120,6 +111,7 @@
 
 /* Фінальний тест — окремий квіз у Kwiga */
 (function(){
+  var st=document.createElement('style');st.textContent='.rz-modal{position:fixed;inset:0;z-index:10000;background:rgba(10,22,30,.72);display:grid;place-items:center;padding:20px}\n.rz-modal[hidden]{display:none}\n.rz-modal .box{max-width:520px;background:#fff;color:#1F3B4D;border-radius:18px;padding:26px 26px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:\'IBM Plex Sans\',Arial,sans-serif}\n.rz-modal h3{margin:0 0 10px;font-family:Rubik,Arial,sans-serif;font-size:24px}\n.rz-modal p{margin:0 0 10px;font-size:16px;line-height:1.5}\n.rz-modal ol{margin:0 0 16px;padding-left:22px;font-size:16px;line-height:1.55}\n.rz-modal .ok{border:0;border-radius:10px;background:#DA532C;color:#fff;font:700 16px Rubik,Arial,sans-serif;padding:12px 20px;cursor:pointer}\n.rz-btn-test{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;background:#DA532C;color:#fff;font:700 17px Rubik,Arial,sans-serif;padding:14px 22px;cursor:pointer;box-shadow:0 6px 18px rgba(218,83,44,.35)}\n.rz-btn-test:hover{background:#c2461f}';document.head.appendChild(st);
   var m=document.createElement('div');m.className='rz-modal';m.hidden=true;
   m.innerHTML='<div class="box" role="dialog" aria-modal="true" aria-labelledby="rzmT"><h3 id="rzmT">Фінальний тест</h3><p>Тест проходить окремим уроком у Kwiga: 30 питань — 10 легких, 10 середніх і 10 складних.</p><ol><li>Закрийте це вікно.</li><li>У меню курсу Kwiga відкрийте урок <b>«Фінальний тест»</b>.</li><li>Після тесту ви побачите свій результат.</li></ol><button type="button" class="ok">Зрозуміло</button></div>';
   document.body.appendChild(m);
