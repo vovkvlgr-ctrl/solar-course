@@ -9,7 +9,7 @@
     {n:4,t:"Deye та інші: що заявлено",ready:true},
     {n:5,t:"Як перевірити: паспорт і осцилограф",ready:true},
     {n:"П",id:"P",dir:"practice",t:"Практична робота «Підбір під процес»",ready:true,cls:"pr"},
-    {n:"Т",id:"T",dir:"test",t:"Фінальний тест",ready:true,cls:"ts",kw:true}
+    {n:"Т",id:"T",dir:"test",t:"Фінальний тест",ready:true,cls:"ts"}
   ];
   var cur=String(document.body.getAttribute('data-lesson')||'');
   if(cur==='0')return;
@@ -121,6 +121,6 @@
   function close(){m.hidden=true}
   m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('ok'))close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
-  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-rz-test]');if(t){e.preventDefault();if(!window.RZ_INLINE){location.href='../test/';return}open()}});
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-rz-test]');if(t){e.preventDefault();if(window.RZ_INLINE){try{parent.postMessage({rzGo:'test'},'*')}catch(err){}return}location.href='../test/'}});
   window.RZ_OPEN_TEST=open;
 })();
