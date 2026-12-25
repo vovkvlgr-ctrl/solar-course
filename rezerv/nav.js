@@ -94,7 +94,7 @@
 /* Оболонка для Kwiga: повний екран тримає зовнішня сторінка, щоб не злітав при переході між уроками */
 (function(){
   if(window.parent===window)return;
-  window.addEventListener('message',function(e){if(e.data&&e.data.rzShell)window.RZ_SHELL=true});
+  window.addEventListener('message',function(e){if(e.data&&e.data.rzShell){window.RZ_SHELL=true;var b=document.getElementById('fsBtn');if(b)b.style.visibility='hidden'}});
   try{window.parent.postMessage('rz-hello','*')}catch(e){}
   document.addEventListener('click',function(e){
     if(!window.RZ_SHELL)return;

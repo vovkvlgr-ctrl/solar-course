@@ -1,19 +1,24 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Резервне живлення об'єктів безпеки</title>
-<style>html,body{margin:0;height:100%;background:#13212c}#c{border:0;width:100%;height:100%;display:block}</style>
+<style>
+html,body{margin:0;height:100%;background:#13212c}
+#c{border:0;width:100%;height:100%;display:block}
+#fs{position:fixed;top:10px;right:18px;z-index:9;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:0;border-radius:10px;background:#2b4c62;color:#fff;font:700 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#fs:hover{background:#5895A7}
+</style>
 </head><body>
-<iframe id="c" src="https://vovkvlgr-ctrl.github.io/solar-course/rezerv/lesson1/?v=9" allow="fullscreen" allowfullscreen title="Курс"></iframe>
+<iframe id="c" src="https://vovkvlgr-ctrl.github.io/solar-course/rezerv/lesson1/?v=10" allow="fullscreen" allowfullscreen title="Курс"></iframe>
+<button id="fs" type="button">⤢ На весь екран</button>
 <script>
-var f=document.getElementById('c');
+var f=document.getElementById('c'),b=document.getElementById('fs'),d=document,el=d.documentElement;
+function isFs(){return !!(d.fullscreenElement||d.webkitFullscreenElement)}
 function hi(){try{f.contentWindow.postMessage({rzShell:1},'*')}catch(e){}}
+function toggle(){if(!isFs()){var r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(function(){})}else{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}}
+function lbl(){b.textContent=isFs()?'✕ Звичайний екран':'⤢ На весь екран'}
+b.onclick=toggle;
+d.addEventListener('fullscreenchange',lbl);d.addEventListener('webkitfullscreenchange',lbl);
 f.addEventListener('load',hi);
-addEventListener('message',function(e){
-  if(e.source!==f.contentWindow)return;
-  if(e.data==='rz-hello')hi();
-  if(e.data==='rz-fs'){var d=document,el=d.documentElement;
-    if(!(d.fullscreenElement||d.webkitFullscreenElement)){(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el)}
-    else{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}}
-});
+addEventListener('message',function(e){if(e.source!==f.contentWindow)return;if(e.data==='rz-hello')hi();if(e.data==='rz-fs')toggle()});
 </script>
 </body></html>
