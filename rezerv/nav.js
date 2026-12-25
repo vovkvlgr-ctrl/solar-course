@@ -1,0 +1,92 @@
+/* Бокова панель курсу «Резервне живлення об'єктів безпеки».
+   Один файл для всіх уроків: список уроків змінюється тільки тут.
+   Підключення в уроці: <body data-lesson="1"> і <script src="../nav.js"></script> перед </body>. */
+(function(){
+  var LESSONS=[
+    {n:1,t:"Навіщо резерв системам безпеки",ready:true},
+    {n:2,t:"Вимоги і норми",ready:false},
+    {n:3,t:"Скільки споживає система",ready:false},
+    {n:4,t:"Акумулятори",ready:false},
+    {n:5,t:"Розрахунок ємності",ready:false},
+    {n:6,t:"Обладнання для резерву",ready:false},
+    {n:7,t:"Монтаж і безпека",ready:false},
+    {n:8,t:"Моніторинг і обслуговування",ready:false},
+    {n:"П",t:"Практична робота «Склад»",ready:false,cls:"pr"},
+    {n:"Т",t:"Фінальний тест",ready:false,cls:"ts"}
+  ];
+  var cur=String(document.body.getAttribute('data-lesson')||'');
+
+  var css=`
+  .cn-aside{position:fixed;left:0;top:0;bottom:0;width:290px;z-index:60;background:#132836;color:#DCEAF0;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .3s ease;box-shadow:4px 0 24px rgba(0,0,0,.25);font-family:"IBM Plex Sans",system-ui,sans-serif}
+  .cn-aside.open{transform:none}
+  .cn-head{padding:18px 18px 14px;border-bottom:1px solid #24435A;display:flex;flex-direction:column;gap:6px}
+  .cn-head .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#F2B134}
+  .cn-head b{font-family:Rubik,Arial,sans-serif;font-size:18px;line-height:1.2;color:#fff}
+  .cn-bar{height:6px;border-radius:3px;background:#24435A;overflow:hidden;margin-top:6px}
+  .cn-bar i{display:block;height:100%;background:#F2B134}
+  .cn-head small{font-size:12.5px;color:#9FBFCC}
+  .cn-list{flex:1;overflow-y:auto;padding:10px 10px 20px;margin:0;list-style:none}
+  .cn-list li{margin:2px 0}
+  .cn-item{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:10px;text-decoration:none;color:#DCEAF0;font-size:14.5px;line-height:1.3}
+  a.cn-item:hover{background:#1D3A4D}
+  .cn-item .nm{flex:0 0 28px;height:28px;border-radius:8px;display:grid;place-items:center;font-family:Rubik,Arial,sans-serif;font-weight:700;font-size:13px;background:#24435A;color:#BFD6E0}
+  .cn-item.cur{background:#F2B134;color:#18303E;font-weight:600}
+  .cn-item.cur .nm{background:#18303E;color:#F2B134}
+  .cn-item.lock{opacity:.5;cursor:default}
+  .cn-item .tag{display:block;font-size:11.5px;font-weight:600;color:#9FBFCC;margin-top:2px}
+  .cn-item.cur .tag{color:#5B4206}
+  .cn-item.pr .nm{background:#5136B0;color:#fff}.cn-item.ts .nm{background:#B23E1B;color:#fff}
+  .cn-sub{list-style:none;margin:4px 0 8px 22px;padding:0 0 0 14px;border-left:2px solid #2C4D61}
+  .cn-sub a{display:block;padding:5px 8px;border-radius:6px;font-size:13.5px;color:#A9C6D2;text-decoration:none}
+  .cn-sub a:hover{color:#fff;background:#1D3A4D}
+  .cn-sub a.act{color:#F2B134;font-weight:600}
+  .cn-btn{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:#fff;background:#2C4D61;padding:6px 12px;border-radius:6px;white-space:nowrap;font-family:"IBM Plex Sans",system-ui,sans-serif}
+  .cn-btn:focus-visible{outline:3px solid #F2B134}
+  .cn-close{all:unset;position:absolute;right:10px;top:12px;cursor:pointer;color:#9FBFCC;font-size:22px;line-height:1;padding:4px 8px}
+  .cn-shade{position:fixed;inset:0;background:rgba(8,18,28,.45);z-index:55;opacity:0;pointer-events:none;transition:opacity .3s}
+  .cn-shade.open{opacity:1;pointer-events:auto}
+  @media (min-width:1180px){
+    .cn-aside{transform:none;box-shadow:none}
+    body.cn-has{padding-left:290px}
+    .cn-btn,.cn-close,.cn-shade{display:none!important}
+    body.cn-has .toc{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.cn-aside,.cn-shade{transition:none}}
+  `;
+  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+
+  var done=LESSONS.filter(function(l){return l.ready}).length;
+  var aside=document.createElement('aside');aside.className='cn-aside';aside.setAttribute('aria-label','Уроки курсу');
+  var html='<button class="cn-close" aria-label="Закрити">×</button><div class="cn-head"><span class="k">Курс</span><b>Резервне живлення об\'єктів безпеки</b><div class="cn-bar"><i style="width:'+(done/LESSONS.length*100)+'%"></i></div><small>Готово: '+done+' з '+LESSONS.length+'</small></div><ul class="cn-list">';
+  LESSONS.forEach(function(l){
+    var isCur=String(l.n)===cur;
+    var cls='cn-item'+(l.cls?' '+l.cls:'')+(isCur?' cur':'')+(!l.ready&&!isCur?' lock':'');
+    var label=(typeof l.n==='number'?'Урок '+l.n:'');
+    var inner='<span class="nm">'+l.n+'</span><span>'+l.t+'<span class="tag">'+(isCur?'Ви тут':(l.ready?label:'Скоро'))+'</span></span>';
+    if(l.ready&&!isCur&&typeof l.n==='number') html+='<li><a class="'+cls+'" href="../lesson'+l.n+'/">'+inner+'</a>';
+    else html+='<li><div class="'+cls+'"'+(isCur?' aria-current="page"':'')+'>'+inner+'</div>';
+    if(isCur){
+      var links=document.querySelectorAll('.toc a');
+      if(links.length){html+='<ul class="cn-sub">';links.forEach(function(a){html+='<li><a href="'+a.getAttribute('href')+'">'+a.textContent.replace(/^\d+\.\s*/,'')+'</a></li>'});html+='</ul>'}
+    }
+    html+='</li>';
+  });
+  html+='</ul>';aside.innerHTML=html;
+  var shade=document.createElement('div');shade.className='cn-shade';
+  document.body.appendChild(shade);document.body.appendChild(aside);document.body.classList.add('cn-has');
+
+  var btn=document.createElement('button');btn.className='cn-btn';btn.textContent='☰ Усі уроки';
+  var topIn=document.querySelector('.top .in');if(topIn)topIn.insertBefore(btn,topIn.firstChild);
+  function open(o){aside.classList.toggle('open',o);shade.classList.toggle('open',o)}
+  btn.onclick=function(){open(true)};shade.onclick=function(){open(false)};aside.querySelector('.cn-close').onclick=function(){open(false)};
+  aside.querySelectorAll('.cn-sub a').forEach(function(a){a.addEventListener('click',function(){if(innerWidth<1180)open(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false)});
+
+  /* підсвітка розділу при прокрутці */
+  var subs=[].slice.call(aside.querySelectorAll('.cn-sub a'));
+  if(subs.length&&'IntersectionObserver' in window){
+    var map={};subs.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el)map[el.id]=a});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){subs.forEach(function(x){x.classList.remove('act')});var a=map[e.target.id];if(a)a.classList.add('act')}})},{rootMargin:'-40% 0px -55% 0px'});
+    Object.keys(map).forEach(function(id){io.observe(document.getElementById(id))});
+  }
+})();
