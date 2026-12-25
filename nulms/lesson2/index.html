@@ -6,7 +6,7 @@
 <title>Урок 2 · Як перемикаються різні схеми</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="../common.css">
+<link rel="stylesheet" href="../common.css?v=2">
 <style>
 .steps4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .s4{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(24,48,62,.07);display:flex;flex-direction:column;gap:4px;animation:pin .5s both}
@@ -210,7 +210,7 @@
   <div><b>Далі — хто помічає паузу</b><br><span>Лампа, роутер, комп'ютер, холодильник, насос і верстат з ЧПУ: хто як реагує на перехід і що перевіряти.</span></div></div>
 </div></section>
 
-<script src="../common.js"></script>
+<script src="../common.js?v=2"></script>
 <script>
 const {$,R}=RZ;RZ.count('heroNum',0);
 function wave(o){const {x0,y0,amp,t0,t1,pxms,g0=-1,g1=-1}=o;let d='';for(let t=t0;t<=t1;t+=0.25){let v=Math.sin(2*Math.PI*t/20);if(t>=g0&&t<g1)v=0;d+=(d?'L':'M')+(x0+(t-t0)*pxms).toFixed(1)+' '+(y0-v*amp).toFixed(1)}return d}
@@ -252,6 +252,6 @@ RZ.quiz('opts1','q1Fb','Так. Споживачеві нема на що пер
 RZ.quiz('opts2','q2Fb','Правильно. Функція ДБЖ у гібриді — це швидкий перехід, а не обов’язково онлайн-схема.','Ні. У режимі мережі вихід гібрида часто йде через реле, тому при аварії є перехід.');
 
 </script>
-<script src="../nav.js"></script>
+<script src="../nav.js?v=2"></script>
 </body>
 </html>

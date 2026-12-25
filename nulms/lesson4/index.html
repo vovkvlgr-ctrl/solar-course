@@ -6,7 +6,7 @@
 <title>Урок 4 · Deye та інші: що заявлено</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="../common.css">
+<link rel="stylesheet" href="../common.css?v=2">
 <style>
 .arch3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .arch3>div{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 6px 20px rgba(24,48,62,.08);border-top:6px solid var(--teal)}
@@ -248,7 +248,7 @@
   <div><b>Далі — як перевірити: паспорт і осцилограф</b><br><span>Чотири питання до даташита, як побачити 10 мс на екрані і як безпечно виміряти перехід на об'єкті.</span></div></div>
 </div></section>
 
-<script src="../common.js"></script>
+<script src="../common.js?v=2"></script>
 <script>
 const {$,R}=RZ;RZ.count('heroNum',2.5,1);
 function pick(id,fn,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');fn(+b.dataset.v);cb()})}
@@ -290,6 +290,6 @@ RZ.quiz('opts1','q1Fb','Так. Різниця в силовому шляху, �
 RZ.quiz('opts2','q2Fb','Правильно: письмова специфікація і тест під навантаженням.','Ні. Коли межа важлива, потрібні письмова специфікація на комплект і тест.');
 
 </script>
-<script src="../nav.js"></script>
+<script src="../nav.js?v=2"></script>
 </body>
 </html>

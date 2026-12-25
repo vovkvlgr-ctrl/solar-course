@@ -6,7 +6,7 @@
 <title>Практична робота · Підбір під процес</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="../common.css">
+<link rel="stylesheet" href="../common.css?v=2">
 <style>
 .tzbox{background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(24,48,62,.1);overflow:hidden}
 .tzh{background:var(--navy);color:#fff;padding:14px 20px;font-family:var(--display);font-weight:600;font-size:18px}
@@ -90,7 +90,7 @@
   <div class="next" style="justify-content:space-between;flex-wrap:wrap"><div><b>Далі — фінальний тест</b><br><span>15 питань за всім курсом, прохідний бал — 80 %.</span></div><button type="button" class="rz-btn-test" data-rz-test>Перейти до фінального тесту →</button></div>
 </div></section>
 
-<script src="../common.js"></script>
+<script src="../common.js?v=2"></script>
 <script>
 const {$}=RZ;
 const S=[
@@ -140,6 +140,6 @@ $('restart').onclick=()=>{S.forEach(x=>delete x.ord);cur=0;pts=0;first=0;res.len
 render();
 
 </script>
-<script src="../nav.js"></script>
+<script src="../nav.js?v=2"></script>
 </body>
 </html>
