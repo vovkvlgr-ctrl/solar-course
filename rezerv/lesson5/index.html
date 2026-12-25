@@ -8,17 +8,27 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <link rel="stylesheet" href="../common.css">
 <style>
+@import url("https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;1,500;1,600&display=swap");
 .formula{font-family:var(--mono);font-size:20px;font-weight:600;color:var(--terra);background:#FFF4EF;border:2px dashed #F2B79F;border-radius:12px;padding:12px 16px;margin:0 0 12px;text-align:center}
-.bigf{background:var(--card);border-radius:20px;padding:30px 20px;box-shadow:0 10px 30px rgba(24,48,62,.1);overflow-x:auto}
-.ff{font-family:var(--display);font-weight:700;font-size:clamp(26px,4vw,42px);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap}
-.fr{display:inline-flex;flex-direction:column;align-items:center}
-.fr .nu{padding:0 10px 6px;border-bottom:3px solid var(--ink)}.fr .de{padding:6px 10px 0}
-.ff em,.legend em{font-style:normal;padding:0 6px;border-radius:8px}
+.bigf{background:#FFFDF8;background-image:linear-gradient(#EEF3F6 1px,transparent 1px),linear-gradient(90deg,#EEF3F6 1px,transparent 1px);background-size:22px 22px;border:1px solid #E3EAEE;border-radius:20px;padding:34px 20px 22px;box-shadow:0 10px 30px rgba(24,48,62,.08);overflow-x:auto}
+.ff{font-family:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;font-size:clamp(30px,4.6vw,52px);line-height:1;color:#1F3B4D;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.ff .v{font-style:italic;font-weight:500;padding:0 .04em}
+.ff .v.up{font-style:normal;letter-spacing:.01em}
+.ff .v sub{font-size:.5em;font-style:normal;vertical-align:-.35em;margin-left:.04em}
+.ff .op{font-style:normal;color:#5F7A89;padding:0 .2em;font-weight:400}
+.ff .op.ope{padding:0 .32em;color:#1F3B4D}
+.fr{display:inline-flex;flex-direction:column;align-items:center;margin:0 .08em}
+.fr .nu{padding:0 .25em .14em}.fr .de{padding:.16em .25em 0;border-top:2px solid #1F3B4D}
+.ffu{margin-top:18px;text-align:center;font-family:var(--mono);font-size:14px;color:var(--muted)}
+.c0{color:#1F3B4D}.ff .c1{color:#2B7A90}.ff .c2{color:#B07400}.ff .c3{color:#5A3BC4}.ff .c4{color:#1D8A50}.ff .c5{color:#C23A26}.ff .c6{color:#2B4A5C}.ff .c7{color:#2D62C8}
+.legend em{font-style:normal;padding:0 6px;border-radius:8px}
 .c1{background:#DDF0F5;color:#2B6A7D}.c2{background:#FFF1D6;color:#8A5A00}.c3{background:#EEE8FD;color:#5636B8}.c4{background:#E6F6EC;color:#1D7A49}.c5{background:#FCE5E1;color:#B4291B}.c6{background:#E7EEF2;color:#2B4A5C}.c7{background:#E3ECFB;color:#2D5BB5}
-.ff em{animation:pin .5s both}.ff .c2{animation-delay:.1s}.ff .c3{animation-delay:.2s}.ff .c4{animation-delay:.3s}.ff .c5{animation-delay:.4s}.ff .c6{animation-delay:.5s}.ff .c7{animation-delay:.6s}
+.ff .v{background:none}
+.ff .v,.ff .op,.ff .fr .de{animation:pin .5s both}.ff .fr .nu .v:nth-child(3){animation-delay:.08s}.ff .de{animation-delay:.16s}.ff>.v:nth-last-child(1){animation-delay:.3s}.ff>.v:nth-last-child(3){animation-delay:.24s}
 .legend{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
 .legend div{background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;box-shadow:0 3px 10px rgba(24,48,62,.06)}
-.legend em{align-self:flex-start;font-family:var(--display);font-weight:700;font-size:20px}
+.legend em{align-self:flex-start;font-family:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;font-style:italic;font-weight:600;font-size:22px}
+.legend em sub{font-style:normal;font-size:.6em}
 .legend b{font-size:15px}.legend span{font-size:13.5px;color:var(--muted)}
 .steps{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;background:var(--card);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(24,48,62,.1)}
 .steps>*{min-width:0}
@@ -102,13 +112,18 @@
   <div class="head"><p class="eyebrow">Теорія · частина 1</p><h2>Формула розрахунку ємності</h2>
   <p>Ось вона повністю. Нижче розберемо кожну літеру — і побачите, що нічого складного тут немає.</p></div>
   <div class="bigf">
-    <div class="ff">C = <span class="fr"><span class="nu"><em class="c1">P</em> × <em class="c2">t</em></span><span class="de"><em class="c3">U</em> × <em class="c4">DoD</em> × <em class="c5">η</em></span></span> × <em class="c6">k<sub>ст</sub></em> × <em class="c7">k<sub>t</sub></em></div>
+    <div class="ff" role="math" aria-label="C дорівнює P помножити на t, поділити на U помножити на DoD помножити на ета, помножити на k ст і на k t">
+      <span class="v c0">C</span><span class="op ope">=</span>
+      <span class="fr"><span class="nu"><span class="v c1">P</span><span class="op">·</span><span class="v c2">t</span></span><span class="de"><span class="v c3">U</span><span class="op">·</span><span class="v up c4">DoD</span><span class="op">·</span><span class="v c5">η</span></span></span>
+      <span class="op">·</span><span class="v c6">k<sub>ст</sub></span><span class="op">·</span><span class="v c7">k<sub>t</sub></span>
+    </div>
+    <div class="ffu">[А·год] = [Вт] · [год] ÷ [В]</div>
   </div>
   <div class="legend">
     <div><em class="c1">P</em><b>Потужність системи, Вт</b><span>з таблиці навантаження, нічний режим (урок 3)</span></div>
     <div><em class="c2">t</em><b>Час резерву, год</b><span>з норми або ТЗ (урок 2)</span></div>
     <div><em class="c3">U</em><b>Напруга акумулятора, В</b><span>12, 24 або 48 В</span></div>
-    <div><em class="c4">DoD</em><b>Глибина розряду</b><span>AGM ≈ 0,5, LiFePO₄ ≈ 0,8–0,9 (урок 4)</span></div>
+    <div><em class="c4" style="font-style:normal">DoD</em><b>Глибина розряду</b><span>AGM ≈ 0,5, LiFePO₄ ≈ 0,8–0,9 (урок 4)</span></div>
     <div><em class="c5">η</em><b>ККД перетворення</b><span>втрати в блоці живлення чи інверторі, ≈ 0,85–0,9</span></div>
     <div><em class="c6">k<sub>ст</sub></em><b>Запас на старіння</b><span>≈ 1,25: акумулятор з роками втрачає ємність</span></div>
     <div><em class="c7">k<sub>t</sub></em><b>Запас на температуру</b><span>1,0 у теплі, більше — на холоді</span></div>
