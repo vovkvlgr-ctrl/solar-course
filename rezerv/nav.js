@@ -11,8 +11,8 @@
     {n:6,t:"Обладнання для резерву",ready:true},
     {n:7,t:"Монтаж і безпека",ready:true},
     {n:8,t:"Моніторинг і обслуговування",ready:true},
-    {n:"П",id:"P",dir:"practice",t:"Практична робота «Склад»",ready:false,cls:"pr"},
-    {n:"Т",id:"T",dir:"test",t:"Фінальний тест",ready:false,cls:"ts"}
+    {n:"П",id:"P",dir:"practice",t:"Практична робота «Склад»",ready:true,cls:"pr"},
+    {n:"Т",id:"T",dir:"test",t:"Фінальний тест",ready:true,cls:"ts"}
   ];
   var cur=String(document.body.getAttribute('data-lesson')||'');
 

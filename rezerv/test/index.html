@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Фінальний тест</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+.tq{background:var(--card);border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(24,48,62,.1);max-width:880px;margin:0 auto}
+.tqtop{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:14px;color:var(--muted)}
+.lvl{font-family:var(--sans);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
+.lvl.e{background:#DDF3E7;color:#1D7A49}.lvl.m{background:#FFF1D6;color:#8A5A00}.lvl.h{background:#FCE5E1;color:#B4291B}
+.pbar{height:8px;border-radius:4px;background:#E3ECF1;overflow:hidden;margin:12px 0 20px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--terra));transition:width .4s}
+.tq h2{font-size:clamp(20px,2.6vw,26px);margin-bottom:18px;animation:pin .4s both}
+.tq .opts button{animation:pin .4s both}
+.nxt{margin-top:14px;border:0;cursor:pointer;background:var(--navy);color:#fff;font-weight:700;font-size:16px;padding:12px 22px;border-radius:10px}
+.tres{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:16px;animation:pin .5s both}
+.tbig{border-radius:20px;padding:28px;color:#fff;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.tbig.pass{background:linear-gradient(135deg,#1F8A52,#2FB36D)}.tbig.fail{background:linear-gradient(135deg,#B23E1B,#DA532C)}
+.tbig b{font-family:var(--display);font-weight:800;font-size:64px;line-height:1}
+.tbig p{flex:1;min-width:240px;font-size:17px}
+.tbd{background:var(--card);border-radius:16px;padding:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tbd div{display:flex;flex-direction:column;gap:4px}.tbd span{font-size:13px;color:var(--muted)}.tbd strong{font-family:var(--mono);font-size:22px}
+.tlist{background:var(--card);border-radius:16px;padding:6px 18px}
+.tli{display:grid;grid-template-columns:34px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:center}
+.tli:last-child{border-bottom:0}
+.tli i{font-style:normal;font-family:var(--mono);color:var(--muted)}
+.tli b{font-family:var(--mono)}
+.again{align-self:flex-start;cursor:pointer;border:2px solid var(--line);background:#F6FAFC;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px}
+@media (max-width:700px){.tbd{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body data-lesson="T">
+<div class="top"><div class="in">
+  <div class="crs">Резервне живлення об'єктів безпеки · <b>Фінальний тест</b></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Фінальний тест</p>
+      <h1>20 питань — <span>від простих до складних</span></h1>
+      <p class="lead">Перевірте, як засвоїли курс. На кожне питання — 3 спроби. Правильна відповідь з першої спроби дає 1 бал, з другої або третьої — пів бала. Щоб скласти тест, потрібно набрати 80 %.</p>
+      <div class="chips"><span>🟢 7 легких</span><span>🟡 7 середніх</span><span>🔴 6 складних</span><span>✅ прохідний бал 80 %</span></div>
+    </div>
+    <div class="count">
+      <div class="lbl">Ваш результат</div>
+      <div class="num" id="heroNum">0</div>
+      <div class="unit">з 20 балів</div>
+      <div class="sub" id="heroSub">почніть тест нижче</div>
+    </div>
+  </div>
+</header>
+
+<section class="sec"><div class="in">
+  <div class="tq">
+    <div class="tqtop"><span id="qLvl" class="lvl"></span><span id="qNum"></span></div>
+    <div class="pbar"><i id="pb"></i></div>
+    <h2 id="qText"></h2>
+    <div class="opts" id="qOpts"></div>
+    <div class="tries" id="qTries"><span>Спроби:</span><i></i><i></i><i></i></div>
+    <div class="fb" id="qFb"></div>
+    <button class="nxt" id="qNext" hidden>Далі →</button>
+  </div>
+  <div class="tres" id="tRes" hidden></div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+const {$}=RZ;
+const Q=[
+ ['e','Що відбувається з електромагнітним замком, коли зникає живлення і немає резерву?',['Двері замикаються','Двері відчиняються','Нічого не змінюється','Замок переходить на батарейку'],1,'Електромагнітний замок тримає двері лише під напругою (урок 1).'],
+ ['e','Яка норма резерву для пожежної сигналізації?',['8 годин','12 годин','24 години чергування + 3 години «Пожежа»','1 година'],2,'24 + 3 години (урок 2).'],
+ ['e','Яка формула зв\'язує потужність, напругу і струм?',['P = U ÷ I','P = U × I','P = I ÷ U','P = U + I'],1,'P = U × I (урок 3).'],
+ ['e','Що насправді «зберігає» акумулятор?',['Вольти','Ампери','Енергію у ват-годинах','Оми'],2,'Енергія у Вт·год = напруга × ємність (уроки 3–4).'],
+ ['e','Яка номінальна напруга «12-вольтового» акумулятора LiFePO₄?',['12 В','12,8 В','13,8 В','14,4 В'],1,'Чотири комірки по 3,2 В = 12,8 В (урок 4).'],
+ ['e','Де ставити запобіжник у колі акумулятора?',['На мінусі біля навантаження','На плюсі біля акумулятора','Посередині кабелю','Не потрібен'],1,'На плюсі якомога ближче до клеми акумулятора (урок 7).'],
+ ['e','IP-камери живляться від PoE-комутатора. Що ще обов\'язково резервувати, крім реєстратора?',['Монітор охорони','PoE-комутатор','Нічого','Принтер'],1,'Згасне комутатор — згаснуть усі PoE-камери (уроки 1, 3).'],
+ ['m','Скільки енергії в AGM 12 В 7 А·год (повна, без урахування глибини розряду)?',['7 Вт·год','19 Вт·год','84 Вт·год','120 Вт·год'],2,'12 × 7 = 84 Вт·год (урок 4).'],
+ ['m','До якої глибини розряджають свинцевий AGM для довгої служби?',['≈ 10 %','≈ 50 %','≈ 90 %','≈ 100 %'],1,'Близько 50 % (урок 4).'],
+ ['m','Комутатор має 8 портів PoE і бюджет 60 Вт. Чи потягне він 8 камер по 10 Вт?',['Так','Ні, 80 Вт більше за бюджет','Так, якщо кабелі короткі','Ні, бо камер більше за 4'],1,'8 × 10 = 80 Вт > 60 Вт (урок 3).'],
+ ['m','ДБЖ 850 ВА / 510 Вт. Навантаження — 600 Вт. Що буде?',['Усе гаразд, 600 < 850','Перевантаження: дивимося на вати, а 600 > 510','ДБЖ працюватиме вдвічі довше','Нічого не зміниться'],1,'Підбір за ватами, а не за ВА (урок 6).'],
+ ['m','Чому генератор з АВР завжди ставлять разом з акумуляторним буфером?',['Так дешевше','Запуск генератора займає десятки секунд','Генератор дає постійний струм','Щоб менше шуміло'],1,'Буфер тримає систему, поки генератор запускається (урок 6).'],
+ ['m','Охоронна сигналізація класу 2, звичайне джерело з акумулятором (тип A). Мінімальний резерв за EN 50131?',['4 години','12 годин','60 годин','720 годин'],1,'12 годин для класів 1–2 (урок 2).'],
+ ['m','Що станеться з LiFePO₄ без підігріву на морозі −15 °C після розряду?',['Зарядиться швидше','Не зарядиться: BMS блокує заряд нижче 0 °C','Вибухне','Перетвориться на AGM'],1,'Нижче 0 °C заряд LiFePO₄ блокується (урок 4).'],
+ ['h','Система 50 Вт, резерв 10 год, акумулятор 12 В, DoD 0,5. Без втрат і запасів — скільки А·год?',['41,7 А·год','60 А·год','83,3 А·год','100 А·год'],2,'500 ÷ (12 × 0,5) = 83,3 А·год (урок 5).'],
+ ['h','Та сама система 50 Вт на 10 год, але LiFePO₄ 12,8 В, DoD 0,8, ККД 0,9, старіння 1,25. Скільки А·год?',['≈ 54','≈ 68','≈ 83','≈ 100'],1,'500 ÷ (12,8 × 0,8 × 0,9) × 1,25 ≈ 68 А·год (урок 5).'],
+ ['h','Кабель 20 м в один бік, 0,5 мм², струм 1 А. Падіння напруги (ρ = 0,0175)?',['0,7 В','1,4 В','2,8 В','0,35 В'],1,'2 × 20 × 1 × 0,0175 ÷ 0,5 = 1,4 В (урок 7).'],
+ ['h','Розрахунок для 12 В дав 200 А·год. Скільки А·год треба на 24 В при тій самій енергії?',['400','200','100','50'],2,'E = U × C: удвічі більша напруга — удвічі менше А·год (урок 5).'],
+ ['h','Резерв розраховано на 10 годин, тест ємності показав 7 годин. Що робити?',['Нічого','Додати до старого один новий акумулятор','Планувати заміну батареї: 70 % < 80 %','Повторити тест через 5 років'],2,'Нижче ~80 % — заміна всієї батареї (урок 8).'],
+ ['h','Серверна, де навіть коротке просідання напруги перезавантажує обладнання. Який ДБЖ?',['Резервний (offline)','Лінійно-інтерактивний','Онлайн (подвійне перетворення)','Будь-який'],2,'Онлайн-ДБЖ: перемикання 0 мс (урок 6).']];
+const LV={e:'🟢 Легке',m:'🟡 Середнє',h:'🔴 Складне'};
+let i=0,score=0,tries=0,done=false;const log=[];
+function show(){const q=Q[i];tries=0;done=false;$('qLvl').textContent=LV[q[0]];$('qLvl').className='lvl '+q[0];$('qNum').textContent='Питання '+(i+1)+' з '+Q.length;$('pb').style.width=(i/Q.length*100)+'%';
+  $('qText').textContent=q[1];$('qText').style.animation='none';void $('qText').offsetWidth;$('qText').style.animation='';
+  const ord=q[2].map((o,j)=>j).sort(()=>Math.random()-.5);
+  $('qOpts').innerHTML=ord.map((j,k)=>'<button data-j="'+j+'" style="animation-delay:'+(k*.06)+'s">'+q[2][j]+'</button>').join('');
+  document.querySelectorAll('#qTries i').forEach(d=>d.classList.remove('used'));$('qFb').className='fb';$('qNext').hidden=true;
+  document.querySelectorAll('#qOpts button').forEach(b=>b.onclick=()=>pick(b))}
+function pick(b){if(done)return;const q=Q[i];const j=+b.dataset.j;
+  if(j===q[3]){b.classList.add('ok');const p=tries===0?1:0.5;score+=p;log.push([q,p]);end('ok','✅ Правильно! '+q[4])}
+  else{b.classList.add('no');tries++;document.querySelectorAll('#qTries i').forEach((d,k)=>d.classList.toggle('used',k<tries));
+    if(tries>=3){document.querySelector('#qOpts button[data-j="'+q[3]+'"]').classList.add('ok');log.push([q,0]);end('rev','Правильна відповідь підсвічена. '+q[4])}
+    else{const f=$('qFb');f.className='fb show bad';f.textContent=tries===1?'Не так. Спробуйте ще.':'Остання спроба. Згадайте відповідний урок.'}}}
+function end(c,t){done=true;const f=$('qFb');f.className='fb show '+c;f.textContent=t;$('heroNum').textContent=String(score).replace('.',',');$('qNext').hidden=false;$('qNext').textContent=i===Q.length-1?'Показати результат →':'Далі →'}
+$('qNext').onclick=()=>{i++;if(i<Q.length){show();$('qText').scrollIntoView({behavior:'smooth',block:'center'})}else result()};
+function result(){document.querySelector('.tq').hidden=true;const pc=Math.round(score/Q.length*100),pass=pc>=80;
+  const by=l=>{const a=log.filter(x=>x[0][0]===l);return String(a.reduce((s,x)=>s+x[1],0)).replace('.',',')+' / '+a.length};
+  $('heroSub').textContent=pass?'тест складено':'спробуйте ще раз';
+  const r=$('tRes');r.hidden=false;r.innerHTML='<div class="tbig '+(pass?'pass':'fail')+'"><b>'+pc+' %</b><p>'+(pass?'Тест складено! Ви знаєте, як розрахувати і змонтувати резервне живлення для систем безпеки.':'Поки що менше 80 %. Перегляньте уроки з питань, де були помилки, і пройдіть тест ще раз.')+'</p></div>'+
+   '<div class="tbd"><div><span>🟢 Легкі</span><strong>'+by('e')+'</strong></div><div><span>🟡 Середні</span><strong>'+by('m')+'</strong></div><div><span>🔴 Складні</span><strong>'+by('h')+'</strong></div></div>'+
+   '<div class="tlist">'+log.map((x,k)=>'<div class="tli"><i>'+(k+1)+'</i><span>'+x[0][1]+'</span><b style="color:'+(x[1]===1?'#1D7A49':x[1]?'#9A6406':'#B4291B')+'">'+(x[1]===1?'1':x[1]?'0,5':'0')+'</b></div>').join('')+'</div>'+
+   '<button class="again" id="again">↺ Пройти тест ще раз</button>';
+  $('again').onclick=()=>{i=0;score=0;log.length=0;$('heroNum').textContent='0';$('heroSub').textContent='почніть тест нижче';r.hidden=true;document.querySelector('.tq').hidden=false;show()};r.scrollIntoView({behavior:'smooth'})}
+show();
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

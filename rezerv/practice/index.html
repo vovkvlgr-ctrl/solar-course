@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Практична робота · Склад</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+.tzbox{background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(24,48,62,.1);overflow:hidden}
+.tzh{background:var(--navy);color:#fff;padding:14px 20px;font-family:var(--display);font-weight:600;font-size:18px}
+.tzg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.tzg div{background:var(--card);padding:14px 18px;display:flex;flex-direction:column;gap:4px}
+.tzg b{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--terra)}
+.tzg span{font-size:15.5px}
+.pbar{height:10px;border-radius:5px;background:#D3E0E7;overflow:hidden;margin-bottom:20px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--terra));transition:width .5s}
+.pst{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(24,48,62,.1);margin-bottom:18px;animation:pin .5s both}
+.pst.done{opacity:.75}
+.pst .n{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--violet);background:#EEE8FD;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.pst h3{font-size:22px;margin-bottom:8px}
+.pst .q{font-size:16.5px;margin-bottom:6px}
+.pst .hint{font-size:14.5px;color:var(--muted)}
+.pst .ans{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.pst input{font:inherit;font-size:22px;font-family:var(--mono);width:150px;padding:10px 12px;border:2px solid var(--line);border-radius:10px}
+.pst .opts{margin-top:14px}
+.pst .expl{margin-top:12px;background:#F4F8FA;border-radius:12px;padding:12px 14px;font-size:15.5px;display:none}
+.pst .expl.show{display:block;animation:pin .4s both}
+.pst .nxt{margin-top:12px;border:0;cursor:pointer;background:var(--navy);color:#fff;font-weight:700;font-size:16px;padding:12px 20px;border-radius:10px}
+.spec{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(24,48,62,.1);display:flex;flex-direction:column;gap:16px}
+.spec pre{margin:0;background:#F4F8FA;border:1px dashed var(--line);border-radius:12px;padding:18px;font-family:var(--mono);font-size:14px;line-height:1.6;white-space:pre-wrap}
+.score{display:flex;gap:16px;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:16px 20px}
+.score b{font-family:var(--display);font-size:44px;color:var(--amber)}
+.again{cursor:pointer;border:2px solid var(--line);background:#F6FAFC;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px}
+@media (max-width:800px){.tzg{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body data-lesson="P">
+<div class="top"><div class="in">
+  <div class="crs">Резервне живлення об'єктів безпеки · <b>Практична робота</b></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Практична робота · Склад</p>
+      <h1>Ваш перший <span>проєкт резерву</span></h1>
+      <p class="lead">Замовник — склад із системою безпеки. Ви пройдете весь шлях: таблиця навантаження, час резерву, тип і напруга батареї, розрахунок ємності і вибір обладнання. На кожному кроці — 3 спроби. Наприкінці отримаєте специфікацію.</p>
+      <div class="chips"><span>⏱ 30–40 хвилин</span><span>🧭 9 кроків</span><span>📋 готова специфікація</span></div>
+    </div>
+    <div class="count">
+      <div class="lbl">Пройдено кроків</div>
+      <div class="num" id="heroNum">0</div>
+      <div class="unit">з 9</div>
+      <div class="sub" id="heroSub">почніть з технічного завдання нижче</div>
+    </div>
+  </div>
+</header>
+
+<section class="sec"><div class="in">
+  <div class="tzbox">
+    <div class="tzh">📄 Технічне завдання від замовника</div>
+    <div class="tzg">
+      <div><b>Об'єкт</b><span>Склад, опалюване приміщення, серверна шафа в офісній частині</span></div>
+      <div><b>Відеоспостереження</b><span>12 IP-камер з PoE, уночі 6,5 Вт кожна · реєстратор 16 каналів 15 Вт · 2 диски по 6 Вт</span></div>
+      <div><b>Мережа</b><span>PoE-комутатори (власне споживання 8 Вт) · роутер 8 Вт</span></div>
+      <div><b>Контроль доступу</b><span>2 електромагнітні замки по 6 Вт · контролер 3 Вт</span></div>
+      <div><b>Охоронна сигналізація</b><span>клас 2 · прилад з датчиками 4 Вт</span></div>
+      <div><b>Вимога замовника</b><span>«Відключення в нас бувають щодня і доходили до 20 годин. Хочу, щоб усе працювало добу»</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt"><div class="in">
+  <div class="pbar"><i id="pb"></i></div>
+  <div id="steps"></div>
+</div></section>
+
+<section class="sec" id="final" hidden><div class="in">
+  <div class="head"><p class="eyebrow">Результат</p><h2>Специфікація резерву для складу</h2></div>
+  <div class="spec">
+    <div class="score" id="score"></div>
+    <pre id="specText"></pre>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="chk" id="cpy">📋 Скопіювати специфікацію</button><button class="again" id="restart">↺ Пройти ще раз</button></div>
+  </div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+const {$}=RZ;
+const S=[
+ {t:'num',h:'Таблиця навантаження',q:'Порахуйте загальну потужність системи вночі за технічним завданням.',hint:'Камери, реєстратор, диски, комутатори, роутер, замки, контролер, охоронний прилад.',a:140,u:'Вт',tol:0.5,
+  h1:'Не зовсім. Перевірте камери: 12 × 6,5 Вт. І не забудьте 2 диски та 2 замки.',h2:'Остання спроба: 78 + 15 + 12 + 8 + 8 + 12 + 3 + 4.',
+  ex:'12 × 6,5 = 78 · реєстратор 15 · диски 12 · комутатори 8 · роутер 8 · замки 12 · контролер 3 · охорона 4. Разом <b>140 Вт</b>.',spec:'Навантаження (ніч): 140 Вт'},
+ {t:'opt',h:'Час резерву',q:'Охоронна сигналізація класу 2 вимагає мінімум 12 годин. Замовник хоче добу. На скільки годин рахуємо?',o:['12 годин — за нормою','24 години — за вимогою замовника','61 година — на найгірший блекаут','8 годин — графік'],a:1,
+  ex:'Норма — це мінімум, а замовник у ТЗ просить більше. Рахуємо <b>24 години</b> і записуємо це в ТЗ.',spec:'Час резерву: 24 год (вимога замовника, норма охоронної сигналізації 12 год)'},
+ {t:'opt',h:'Тип акумулятора',q:'Відключення щоденні, шафа в опалюваному приміщенні. Який тип акумулятора доречний?',o:['AGM — найдешевший','LiFePO₄ — тисячі циклів, глибокий розряд','GEL — бо в теплі','Будь-який'],a:1,
+  ex:'Щоденні цикли швидко «вбивають» свинцеві акумулятори. <b>LiFePO₄</b> витримує тисячі циклів, а тепле приміщення знімає проблему заряду на морозі.',spec:'Тип батареї: LiFePO₄'},
+ {t:'opt',h:'Напруга батареї',q:'Енергія: 140 Вт × 24 год = 3360 Вт·год. Систему такого розміру краще будувати на…',o:['12 В — найпростіше','24 В — струм удвічі менший, є підходящі інвертори і батареї','220 В — без батареї','5 В'],a:1,
+  ex:'На 12 В струм від батареї вийде великим, кабелі — товстими. <b>24 В</b> — оптимально для такого розміру: є інвертори MUST на 24 В і батареї Ritar 25,6 В.',spec:'Напруга батареї: 24 В (LiFePO₄ 25,6 В)'},
+ {t:'num',h:'Розрахунок ємності',q:'Порахуйте ємність батареї LiFePO₄ 25,6 В: DoD 0,8, ККД інвертора 0,85, запас на старіння 1,25, приміщення тепле. Округліть до цілого.',hint:'C = P × t ÷ (U × DoD × η) × kст',a:241,u:'А·год',tol:3,
+  h1:'Не зовсім. Енергія 3360 Вт·год, знаменник 25,6 × 0,8 × 0,85.',h2:'Остання спроба: 3360 ÷ 17,408 ≈ 193, потім × 1,25.',
+  ex:'3360 ÷ (25,6 × 0,8 × 0,85) × 1,25 ≈ <b>241 А·год</b> на 25,6 В, тобто близько 6,2 кВт·год.',spec:'Розрахункова ємність: ≈ 241 А·год на 25,6 В'},
+ {t:'num',h:'Скільки батарей',q:'Беремо батареї Ritar LFP25.6V50AH G3 (25,6 В, 50 А·год). Скільки штук потрібно паралельно?',hint:'Округлюйте вгору.',a:5,u:'шт',tol:0,
+  h1:'Не зовсім. Поділіть потрібну ємність на ємність однієї батареї.',h2:'Остання спроба: 241 ÷ 50 і округліть вгору.',
+  ex:'241 ÷ 50 = 4,8 → <b>5 батарей</b> паралельно = 250 А·год. Усі однакові, однієї партії.',spec:'Батарея: 5 × Ritar LFP25.6V50AH G3 паралельно (250 А·год, 25,6 В) — viatec.ua/product/Ritar-LFP256V50AH-G3-bl-pidigriv'},
+ {t:'opt',h:'Інвертор',q:'Який інвертор із каталогу підходить для батареї 24 В і навантаження 140 Вт з великим запасом?',o:['MUST PV18-2012PRO — 2 кВт, 12 В','MUST PV18-3224 VPM II — гібридний 3,2 кВт, 24 В','Victron MultiPlus-II 48/4k5 — 48 В','ДБЖ EnerGenie EG-UPS-002'],a:1,
+  ex:'Потрібна напруга батареї 24 В. <b>MUST PV18-3224 VPM II</b> — гібридний, 24 В, із запасом потужності і можливістю підключити сонячні панелі.',spec:'Інвертор: MUST PV18-3224 VPM II (гібридний, 3,2 кВт, 24 В) — viatec.ua/product/Must-PV18-3224-VPMIIv1'},
+ {t:'opt',h:'PoE-комутатори',q:'12 камер по 6,5 Вт = 78 Вт PoE. Що підійде з каталогу?',o:['Один Dahua 8 портів, бюджет 110 Вт','Два Dahua 8 портів по 60 Вт (по 6 камер)','Один Hikvision 4 порти, 60 Вт','Один Hikvision 4 порти, 45 Вт'],a:1,
+  ex:'В одному 8-портовому не вистачить портів для 12 камер. <b>Два комутатори по 60 Вт</b>: по 6 камер = 39 Вт на кожен, з запасом.',spec:'PoE: 2 × Dahua DH-CS4010-8ET2GT-60 (по 6 камер, 39 Вт із 60 Вт) — viatec.ua/product/DH-CS4010-8ET2GT-60'},
+ {t:'opt',h:'А якщо знову 61 година?',q:'Замовник питає: «А якщо буде блекаут, як у 2022-му?» Що запропонуєте?',o:['Ще 8 батарей','Генератор з АВР — батарея тримає до запуску і вночі, генератор доби поспіль','Нічого, 24 години достатньо','Другий ДБЖ'],a:1,
+  ex:'Нарощувати батарею до 61 години дорого. Розумно додати <b>генератор з АВР</b> (наприклад, Hyundai HHY 7050FE ATS) або сонячні панелі до гібридного інвертора.',spec:'Довгий блекаут: генератор з АВР Hyundai HHY 7050FE ATS (опція) — viatec.ua/product/Hyundai-HHY-7050FE-ATS'}];
+let cur=0,pts=0,first=0;const res=[];
+function render(){const box=$('steps');box.innerHTML='';
+  for(let i=0;i<=cur&&i<S.length;i++){const s=S[i];const el=document.createElement('div');el.className='pst'+(i<cur?' done':'');el.id='st'+i;
+    let inner='<span class="n">Крок '+(i+1)+' з '+S.length+'</span><h3>'+s.h+'</h3><p class="q">'+s.q+'</p>'+(s.hint?'<p class="hint">'+s.hint+'</p>':'');
+    if(s.t==='num')inner+='<div class="ans"><input id="in'+i+'" type="number" step="any" inputmode="decimal" placeholder="?" aria-label="Відповідь"><span class="u">'+s.u+'</span><button class="chk" id="ck'+i+'">Перевірити</button></div>';
+    else{if(!s.ord)s.ord=s.o.map((o,j)=>j).sort(()=>Math.random()-.5);inner+='<div class="opts" id="op'+i+'">'+s.ord.map(j=>'<button data-j="'+j+'">'+s.o[j]+'</button>').join('')+'</div>'}
+    inner+='<div class="tries" id="tr'+i+'"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="fb'+i+'"></div><div class="expl'+(i<cur?' show':'')+'" id="ex'+i+'">'+s.ex+'</div>'+(i===cur?'<button class="nxt" id="nx'+i+'" hidden>'+(i===S.length-1?'Отримати специфікацію →':'Далі →')+'</button>':'');
+    el.innerHTML=inner;box.appendChild(el);if(i<cur){el.querySelectorAll('input,button').forEach(x=>x.disabled=true);if(res[i]&&s.t==='num')el.querySelector('input').value=s.a}}
+  bind(cur);$('pb').style.width=(cur/S.length*100)+'%';$('heroNum').textContent=cur;}
+function bind(i){if(i>=S.length)return;const s=S[i];let tries=0,done=false;const dots=[...document.querySelectorAll('#tr'+i+' i')];
+  const fb=(c,t)=>{const f=$('fb'+i);f.className='fb show '+c;f.innerHTML=t};
+  const finish=ok=>{done=true;res[i]=ok;if(ok){pts+=tries===0?1:0.5;if(tries===0)first++}$('ex'+i).classList.add('show');const n=$('nx'+i);n.hidden=false;n.onclick=()=>{cur++;if(cur>=S.length){render();final()}else{render();$('st'+cur).scrollIntoView({behavior:'smooth',block:'start'})}};
+    document.querySelectorAll('#st'+i+' input, #st'+i+' .chk, #op'+i+' button').forEach(x=>x.disabled=true)};
+  const wrong=()=>{tries++;dots.forEach((d,k)=>d.classList.toggle('used',k<tries));if(tries>=3){fb('rev','Подивіться пояснення нижче.');finish(false)}else fb('bad',s.t==='num'?(tries===1?s.h1:s.h2):(tries===1?'Не так. Подумайте ще раз.':'Остання спроба. Перечитайте технічне завдання.'))};
+  if(s.t==='num'){const go=()=>{if(done)return;const v=parseFloat(String($('in'+i).value).replace(',','.'));if(isNaN(v)){fb('bad','Введіть число.');return}if(Math.abs(v-s.a)<=s.tol){fb('ok','✅ Правильно!');finish(true)}else wrong()};$('ck'+i).onclick=go;$('in'+i).addEventListener('keydown',e=>{if(e.key==='Enter')go()})}
+  else document.querySelectorAll('#op'+i+' button').forEach(b=>b.onclick=()=>{if(done)return;const j=+b.dataset.j;if(j===s.a){b.classList.add('ok');fb('ok','✅ Правильно!');finish(true)}else{b.classList.add('no');wrong()}})}
+function final(){$('final').hidden=false;$('pb').style.width='100%';$('heroNum').textContent=S.length;$('heroSub').textContent='практичну роботу завершено';
+  const pc=Math.round(pts/S.length*100);
+  $('score').innerHTML='<b>'+pc+' %</b><span>З першої спроби: '+first+' з '+S.length+'. '+(pc>=80?'Відмінно — ви готові до реальних проєктів.':'Перегляньте уроки, де були помилки, і спробуйте ще раз.')+'</span>';
+  $('specText').textContent='СПЕЦИФІКАЦІЯ РЕЗЕРВНОГО ЖИВЛЕННЯ · СКЛАД\n\n'+S.map((s,i)=>(i+1)+'. '+s.spec).join('\n')+'\n\nМонтаж: запобіжник DC на плюсі біля батарей, кабелі за інструкцією інвертора,\nсповіщення про зникнення мережі і низький заряд, тест ємності щороку.';
+  $('final').scrollIntoView({behavior:'smooth'})}
+$('cpy').onclick=()=>{const t=$('specText').textContent;const ok=()=>$('cpy').textContent='✅ Скопійовано';if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,sel);else sel()};
+function sel(){const r=document.createRange();r.selectNodeContents($('specText'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('cpy').textContent='Текст виділено — Ctrl+C'}
+$('restart').onclick=()=>{S.forEach(x=>delete x.ord);cur=0;pts=0;first=0;res.length=0;$('final').hidden=true;render();$('steps').scrollIntoView({behavior:'smooth'})};
+render();
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>
