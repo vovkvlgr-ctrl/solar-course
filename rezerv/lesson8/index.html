@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Урок 8 · Моніторинг і обслуговування</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+.mon{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mn{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(24,48,62,.07);animation:pin .5s both}
+.mn:nth-child(2){animation-delay:.1s}.mn:nth-child(3){animation-delay:.2s}.mn:nth-child(4){animation-delay:.3s}
+.mh{color:#fff;font-family:var(--display);font-weight:700;font-size:17px;padding:12px 16px}
+.mn p{padding:14px 16px;font-size:15px;color:var(--muted)}
+.mn b{color:var(--ink)}
+.night{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(24,48,62,.1)}
+.nwrap{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:center;margin-top:16px}
+.phone{width:280px;height:500px;border-radius:38px;background:#111A22;padding:14px;box-shadow:0 20px 40px rgba(0,0,0,.25);margin:0 auto}
+.pscr{width:100%;height:100%;border-radius:28px;background:linear-gradient(180deg,#1A3550,#0E1C2B);padding:22px 14px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.ptime{font-family:var(--display);font-weight:600;font-size:46px;color:#fff;text-align:center}
+.pbat{background:rgba(255,255,255,.08);border-radius:14px;padding:10px 12px;color:#C9DDE6;font-size:13px;display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}
+.pbat div{grid-column:1/-1;height:10px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden}
+.pbat i{display:block;height:100%;width:100%;background:var(--green);transition:width .3s,background .3s}
+.pbat b{font-family:var(--mono);color:#fff}
+.pnot{display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.pn{background:rgba(247,250,251,.95);border-radius:14px;padding:9px 11px;font-size:13px;color:var(--ink);animation:slide .4s both}
+.pn b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.pn.bad{border-left:4px solid var(--red)}.pn.warn{border-left:4px solid var(--amber)}.pn.ok{border-left:4px solid var(--green)}
+@keyframes slide{from{transform:translateY(-14px);opacity:0}}
+.nres{font-size:16px;background:#F4F8FA;border-radius:12px;padding:16px;margin-bottom:14px;min-height:110px}
+.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cal button{cursor:pointer;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;color:var(--ink)}
+.cal b{font-family:var(--display);font-size:18px}.cal span{font-size:13.5px;color:var(--muted)}
+.cal button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}.cal button[aria-pressed="true"] span{color:#C9DDE6}
+.calv{margin-top:14px;background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:0 4px 14px rgba(24,48,62,.07)}
+.calv ul{margin:0;padding-left:20px}.calv li{margin-bottom:8px;font-size:16px}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:14px}
+.mo{background:var(--card);border-radius:10px;padding:8px 4px;text-align:center;font-size:12px;font-weight:600;color:var(--muted);border:2px solid transparent;transition:all .3s}
+.mo i{display:block;font-style:normal;font-size:18px;height:22px}
+.mo.on{border-color:var(--amber);background:#FFF6E0;color:var(--ink)}
+.tsteps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.ts{background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 14px rgba(24,48,62,.07);position:relative}
+.ts span{width:34px;height:34px;border-radius:50%;background:var(--terra);color:#fff;font-family:var(--display);font-weight:800;display:grid;place-items:center}
+.ts b{font-size:15.5px}.ts p{font-size:14px;color:var(--muted)}
+.years{display:flex;gap:6px;flex-wrap:wrap;min-height:60px}
+.years i{font-style:normal;flex:1;min-width:56px;padding:10px 4px;border-radius:10px;text-align:center;font-family:var(--mono);font-weight:700;color:#fff;animation:pin .4s both}
+@media (max-width:1000px){.mon{grid-template-columns:1fr 1fr}.nwrap{grid-template-columns:1fr}.cal{grid-template-columns:1fr 1fr}.months{grid-template-columns:repeat(6,1fr)}.tsteps{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body data-lesson="8">
+<div class="top"><div class="in">
+  <div class="crs">Резервне живлення об'єктів безпеки · <b>Урок 8 з 8</b></div>
+  <div class="prog" aria-label="Урок 8 з 8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Урок 8 · Моніторинг і обслуговування</p>
+      <h1>Дізнатися про блекаут <span>раніше за замовника</span></h1>
+      <p class="lead">Резерв змонтовано — але акумулятор старіє, а мережа зникає вночі. Розберемо, як отримувати сповіщення, як перевіряти резерв і коли міняти акумулятори, щоб система не згасла в найгірший момент.</p>
+      <div class="chips"><span>⏱ 30 хвилин</span><span>📖 теорія</span><span>📱 сповіщення</span><span>📅 календар обслуговування</span><span>🧮 2 задачі</span><span>❓ 2 питання</span></div>
+    </div>
+    <div class="count">
+      <div class="lbl">Акумулятор міняють, коли ємність падає нижче</div>
+      <div class="num" id="heroNum">0</div>
+      <div class="unit">% від нового</div>
+      <div class="sub">орієнтовна межа «зношеного» акумулятора</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Зміст уроку"><div class="in">
+  <a href="#t1">1. Навіщо моніторинг</a>
+  <a href="#t2">2. Що і як відстежувати</a>
+  <a href="#t3">3. Ніч блекауту</a>
+  <a href="#t4">4. Календар обслуговування</a>
+  <a href="#t5">5. Тест ємності</a>
+  <a href="#t6">6. Задачі</a>
+  <a href="#t7">7. Перевір себе</a>
+</div></nav>
+
+<section class="sec" id="t1"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 1</p><h2>Навіщо моніторинг</h2>
+  <p>Резерв працює тихо. Без моніторингу ніхто не знає, що об'єкт уже на батареї, скільки лишилось заряду і чи акумулятор взагалі ще живий.</p></div>
+  <div class="cards">
+    <div class="card"><div class="pic" style="background:#FCE8E4;font-size:40px">🔌</div><div><h3>Зникла мережа</h3><p>Перше, що треба знати: об'єкт перейшов на резерв. Тоді є час підготуватися — привезти пальне для генератора, вимкнути зайве.</p></div></div>
+    <div class="card"><div class="pic" style="background:#FFF3D6;font-size:40px">🪫</div><div><h3>Низький заряд</h3><p>Сповіщення «залишилось 20 %» дає годину-дві, щоб вжити заходів, поки камери і сигналізація ще працюють.</p></div></div>
+    <div class="card"><div class="pic" style="background:#EEE8FD;font-size:40px">🧪</div><div><h3>Акумулятор старіє</h3><p>Ємність падає поступово. Без перевірок про це дізнаються лише тоді, коли резерв замість 8 годин протримає 2.</p></div></div>
+    <div class="card"><div class="pic" style="background:#E6F6EC;font-size:40px">🤝</div><div><h3>Сервіс для клієнта</h3><p>Монтажник, який першим повідомив клієнта про проблему, отримує договір на обслуговування. Це регулярний дохід, а не разовий монтаж.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t2"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 2</p><h2>Що і як відстежувати</h2>
+  <p>Способи залежать від обладнання. Перед монтажем перевірте в паспорті, що вміє саме ваш блок, ДБЖ чи інвертор.</p></div>
+  <div class="mon">
+    <div class="mn"><div class="mh" style="background:#5895A7">ББЖ 12 В</div><p><b>Релейний або сигнальний вихід «аварія мережі» / «розряд АКБ»</b> — є в багатьох блоках. Його підключають до входу тривоги реєстратора або охоронного приладу, і вони надсилають сповіщення.</p></div>
+    <div class="mn"><div class="mh" style="background:#7A5AE0">ДБЖ 220 В</div><p><b>USB, мережева карта або SNMP</b> — ДБЖ передає стан: на мережі чи батареї, заряд, час, що лишився. Сервер чи реєстратор може коректно вимкнутися перед розрядом.</p></div>
+    <div class="mn"><div class="mh" style="background:#2FB36D">Інвертор</div><p><b>Застосунок і хмара виробника</b> — більшість гібридних інверторів показують у телефоні заряд батареї, споживання і події, а також надсилають сповіщення.</p></div>
+    <div class="mn"><div class="mh" style="background:#DA532C">Охоронний прилад</div><p><b>Подія «втрата 220 В» на пульт охорони</b> — для охоронної сигналізації вищих класів стандарт вимагає передавати таку подію. Пульт знає про проблему одразу.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="t3"><div class="in">
+  <div class="head"><p class="eyebrow">Інтерактив</p><h2>Ніч блекауту: з моніторингом і без</h2>
+  <p>Порівняйте, як проходить та сама ніч. Натисніть «Запустити».</p></div>
+  <div class="night">
+    <div class="res" id="nm" role="group" aria-label="Режим"><button data-v="0" aria-pressed="false">Без моніторингу</button><button data-v="1" aria-pressed="true">З моніторингом</button></div>
+    <div class="nwrap">
+      <div class="phone">
+        <div class="pscr">
+          <div class="ptime" id="pTime">21:00</div>
+          <div class="pbat"><span>Заряд резерву</span><div><i id="pBat"></i></div><b id="pBatT">100 %</b></div>
+          <div class="pnot" id="pNot"></div>
+        </div>
+      </div>
+      <div class="nside">
+        <div class="nres" id="nRes">Натисніть «Запустити», щоб прокрутити ніч з 21:00 до 7:00.</div>
+        <button class="big" id="nGo">▶ Запустити</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t4"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 3</p><h2>Календар обслуговування</h2>
+  <p>Мінімальний регламент, який можна запропонувати замовнику в договорі на обслуговування. Натисніть на період.</p></div>
+  <div class="cal" id="cal">
+    <button data-c="m" aria-pressed="true"><b>Щомісяця</b><span>огляд</span></button>
+    <button data-c="q" aria-pressed="false"><b>Щокварталу</b><span>тест відключенням</span></button>
+    <button data-c="y" aria-pressed="false"><b>Щороку</b><span>тест ємності</span></button>
+    <button data-c="r" aria-pressed="false"><b>Заміна</b><span>за станом і віком</span></button>
+  </div>
+  <div class="calv" id="calv"></div>
+  <div class="months" id="months"></div>
+</div></section>
+
+<section class="sec" id="t5"><div class="in">
+  <div class="head"><p class="eyebrow">Практика</p><h2>Як провести тест ємності</h2>
+  <p>Єдиний надійний спосіб дізнатися, скільки реально протримає резерв, — перевірити його під навантаженням.</p></div>
+  <div class="tsteps">
+    <div class="ts"><span>1</span><b>Попередити замовника</b><p>Тест проводять у робочий час, коли поруч є люди, і з можливістю швидко повернути мережу.</p></div>
+    <div class="ts"><span>2</span><b>Повністю зарядити</b><p>Акумулятор має бути заряджений на 100 % — щонайменше добу на мережі.</p></div>
+    <div class="ts"><span>3</span><b>Вимкнути мережу</b><p>Відключити живлення блока чи ДБЖ і засікти час. Навантаження — звичайне робоче, нічний режим камер.</p></div>
+    <div class="ts"><span>4</span><b>Чекати до порогу</b><p>До спрацювання сигналу «розряд» або до заздалегідь обраного рівня, наприклад 20 %. Не розряджати свинцевий «в нуль».</p></div>
+    <div class="ts"><span>5</span><b>Порівняти з розрахунком</b><p>Фактичний час ÷ розрахунковий. Менше ~80 % — планувати заміну. Записати результат у журнал.</p></div>
+  </div>
+  <div class="info" style="margin-top:16px"><b>Ознаки, що акумулятор пора міняти, без тесту:</b> здутий корпус, нагрів у режимі очікування, запах, резерв помітно коротший, ніж раніше, блок постійно показує «заряд».</div>
+</div></section>
+
+<section class="sec alt" id="t6"><div class="in">
+  <div class="task">
+    <div><span class="badge">🧮 Міні-задача 1</span>
+      <h3>Скільки відсотків від розрахунку?</h3>
+      <p class="q">Резерв розраховано на <b>8 годин</b>. Тест ємності показав <b>5,6 години</b>. Скільки відсотків розрахункового часу протримав резерв?</p>
+      <div class="ans"><input id="aIn" type="number" step="1" inputmode="decimal" placeholder="?" aria-label="Відсотки"><span class="u">%</span><button class="chk" id="aChk">Перевірити</button></div>
+      <div class="tries" id="aTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="aFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div>
+      <div class="sb"><div class="ln"><span>Розрахунок</span><div><i id="a1" style="width:0;background:var(--green)">8 год</i></div></div>
+      <div class="ln"><span>Факт</span><div><i id="a2" style="width:0;background:var(--amber)">5,6 год</i></div></div>
+      <div class="ln"><span>Межа 80 %</span><div><i id="a3" style="width:0;background:#C9D6DE;color:var(--ink)">6,4 год</i></div></div></div>
+      <div class="res2" id="aRes"></div></div>
+  </div>
+  <div class="task" style="margin-top:22px">
+    <div><span class="badge">🧮 Міні-задача 2</span>
+      <h3>У якому році заміна?</h3>
+      <p class="q">Свинцевий акумулятор AGM встановили в <b>березні 2026 року</b>. Для цих умов закладаємо термін служби <b>4 роки</b>. У якому році запланувати заміну?</p>
+      <div class="ans"><input id="bIn" type="number" step="1" inputmode="numeric" placeholder="?" aria-label="Рік"><span class="u">рік</span><button class="chk" id="bChk">Перевірити</button></div>
+      <div class="tries" id="bTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="bFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div><div class="years" id="yrs"></div><div class="res2" id="bRes"></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="t7"><div class="in">
+  <div class="quiz"><span class="qbadge">❓ Питання 1</span>
+    <h3>Як найпростіше отримати сповіщення про зникнення мережі на об'єкті з блоком живлення 12 В і реєстратором?</h3>
+    <div class="opts" id="opts1">
+      <button data-ok="0">Попросити охоронця дзвонити</button>
+      <button data-ok="1">Підключити вихід «аварія мережі» блока до входу тривоги реєстратора і налаштувати сповіщення</button>
+      <button data-ok="0">Ніяк, блоки живлення цього не вміють</button>
+      <button data-ok="0">Поставити другий реєстратор</button>
+    </div><div class="fb" id="q1Fb"></div></div>
+  <div class="quiz" style="margin-top:18px"><span class="qbadge">❓ Питання 2</span>
+    <h3>Тест показав, що резерв тримає 60 % від розрахункового часу. Що робити?</h3>
+    <div class="opts" id="opts2">
+      <button data-ok="0">Нічого, резерв же працює</button>
+      <button data-ok="0">Повторити тест через рік</button>
+      <button data-ok="1">Планувати заміну акумулятора: ємність нижча за ~80 %</button>
+      <button data-ok="0">Додати до старого ще один новий акумулятор</button>
+    </div><div class="fb" id="q2Fb"></div></div>
+</div></section>
+
+<section class="sec alt"><div class="in">
+  <div class="rem"><h2>Запам'ятай</h2><ul>
+    <li>Моніторинг дає три головні сповіщення: зникла мережа, низький заряд, несправність.</li>
+    <li>Блок 12 В — через вихід аварії на вхід тривоги, ДБЖ — через USB/мережу, інвертор — через застосунок, охоронний прилад — на пульт.</li>
+    <li>Щомісяця огляд, щокварталу тест відключенням, щороку тест ємності.</li>
+    <li>Ємність нижче ~80 % від розрахунку, здуття, нагрів — час міняти акумулятор.</li>
+    <li>Новий акумулятор не з'єднують зі старим — міняють усю батарею.</li>
+  </ul></div>
+  <div class="next"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#5895A7" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l4 4-4 4"/></svg>
+  <div><b>Далі — практична робота «Склад»</b><br><span>Збираєте все разом: таблиця навантаження, норма, розрахунок ємності і вибір обладнання для реального об'єкта.</span></div></div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+const {$,R}=RZ;RZ.count('heroNum',80);
+/* night */
+let mon=1,run=false;
+document.querySelectorAll('#nm button').forEach(b=>b.onclick=()=>{if(run)return;mon=+b.dataset.v;document.querySelectorAll('#nm button').forEach(x=>x.setAttribute('aria-pressed',x===b));reset()});
+const EV=[[22.25,'bad','Зникла мережа 220 В','Склад перейшов на резерв. Заряд 100 %.'],[2.0,'warn','Заряд 40 %','Резерву вистачить приблизно на 3 години.'],[3.5,'warn','Заряд 20 %','Час діяти: запустити генератор або вимкнути зайве.'],[3.75,'ok','Генератор запущено','Черговий приїхав і запустив генератор. Акумулятор заряджається.']];
+function reset(){$('pTime').textContent='21:00';$('pBat').style.width='100%';$('pBat').style.background='var(--green)';$('pBatT').textContent='100 %';$('pNot').innerHTML='';$('nRes').textContent='Натисніть «Запустити», щоб прокрутити ніч з 21:00 до 7:00.'}
+reset();
+$('nGo').onclick=()=>{if(run)return;run=true;reset();let h=21,shown=0,soc=100,genOn=false;const t0=performance.now();
+  const tick=()=>{const k=(performance.now()-t0)/1000;h=21+k*1.0;const hh=((Math.floor(h)%24)+24)%24,mm=Math.floor((h%1)*60);$('pTime').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+    const hrs=h-22.25;const real=hrs>0;
+    if(mon){if(!genOn&&real)soc=Math.max(15,100-hrs*15.5);if(h>=27.75){genOn=true;soc=Math.min(100,soc+0.6)}}
+    else if(real)soc=Math.max(0,100-hrs*15.5);
+    $('pBat').style.width=soc+'%';$('pBat').style.background=soc>50?'var(--green)':soc>20?'var(--amber)':'var(--red)';$('pBatT').textContent=Math.round(soc)+' %';
+    if(mon){const evs=EV.map(e=>[e[0]<12?e[0]+24:e[0],e[1],e[2],e[3]]);while(shown<evs.length&&h>=evs[shown][0]){const e=evs[shown];const d=document.createElement('div');d.className='pn '+e[1];d.innerHTML='<b>📣 Сповіщення · '+$('pTime').textContent+'</b>'+e[2]+'. '+e[3];$('pNot').prepend(d);shown++}}
+    else if(soc<=0&&!$('pNot').children.length){const d=document.createElement('div');d.className='pn bad';d.innerHTML='<b>'+$('pTime').textContent+'</b>Камери згасли. Ніхто про це не знає.';$('pNot').prepend(d)}
+    if(h<31&&!R)requestAnimationFrame(tick);else{run=false;$('pTime').textContent='07:00';
+      $('nRes').innerHTML=mon?'<b style="color:#1D7A49">Ніч пройшла без втрат.</b> Сповіщення прийшло о 22:15, а о 3:30 — попередження про 20 %. Черговий встиг запустити генератор, і склад весь час був під охороною.':'<b style="color:#B4291B">Близько 4:40 резерв скінчився.</b> Камери і сигналізація згасли, а про це дізналися лише вранці. Якби було сповіщення, вистачило б часу запустити генератор.'}};
+  if(R){h=31}requestAnimationFrame(tick)};
+/* calendar */
+const C={m:{t:['Подивитися індикацію блоків, ДБЖ, інвертора: немає аварій?','Переглянути журнал подій: чи були переходи на батарею і скільки тривали.','Перевірити, що сповіщення приходять (тестова подія).'],mo:[0,1,2,3,4,5,6,7,8,9,10,11],ic:'👀'},
+ q:{t:['Вимкнути мережу на 15–30 хвилин: система має працювати без перебоїв.','Перевірити, що прийшли сповіщення «мережа зникла» і «мережа відновилась».','Записати результат у журнал.'],mo:[2,5,8,11],ic:'🔌'},
+ y:{t:['Тест ємності під навантаженням (розділ 5).','Підтягнути клеми, перевірити нагрів з\'єднань, почистити пил.','Перевірити дати встановлення акумуляторів і план заміни.'],mo:[9],ic:'🧪'},
+ r:{t:['Свинцеві AGM у буферному режимі при +20…25 °C зазвичай служать кілька років; у спеку — менше.','LiFePO₄ служить значно довше, але теж перевіряється тестом ємності.','Міняють, коли ємність нижче ~80 %, корпус здувся або акумулятор гріється. Батарею міняють повністю.'],mo:[],ic:'🔁'}};
+const MN=['Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру'];
+function cset(k){document.querySelectorAll('#cal button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===k));const c=C[k];
+  $('calv').innerHTML='<ul>'+c.t.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  $('months').innerHTML=MN.map((m,i)=>'<div class="mo'+(c.mo.includes(i)?' on':'')+'"><i>'+(c.mo.includes(i)?c.ic:'')+'</i>'+m+'</div>').join('');$('months').style.display=k==='r'?'none':'grid'}
+document.querySelectorAll('#cal button').forEach(b=>b.onclick=()=>cset(b.dataset.c));cset('m');
+/* tasks */
+RZ.task('a',70,{ok:'✅ Правильно! 5,6 ÷ 8 = 70 %.',h1:'Не зовсім. Поділіть фактичний час на розрахунковий і помножте на 100.',h2:'Остання спроба: 5,6 ÷ 8 × 100.'},()=>{RZ.bars([['a1','100%'],['a2','70%'],['a3','80%']]);setTimeout(()=>$('aRes').innerHTML='5,6 ÷ 8 = <b>70 %</b> — нижче межі 80 %. Час планувати заміну акумулятора.',1100)},0.6);
+RZ.task('b',2030,{ok:'✅ Правильно! Заміна в 2030 році.',h1:'Не зовсім. Додайте термін служби до року встановлення.',h2:'Остання спроба: 2026 + 4.'},()=>{const y=$('yrs');y.innerHTML='';[2026,2027,2028,2029,2030].forEach((v,i)=>{const e=document.createElement('i');e.style.background=i===4?'var(--terra)':'var(--teal)';e.style.animationDelay=(i*.15)+'s';e.textContent=v;y.appendChild(e)});
+  setTimeout(()=>$('bRes').innerHTML='2026 + 4 = <b>2030</b>, орієнтовно березень. Але щорічний тест ємності може показати, що заміна потрібна раніше.',900)},0);
+RZ.quiz('opts1','q1Fb','✅ Так. Багато блоків мають вихід аварії. Підключений до входу тривоги реєстратора, він надсилає сповіщення в застосунок.','Не так. Згадайте розділ 2: що вміють блоки 12 В і реєстратори?');
+RZ.quiz('opts2','q2Fb','✅ Так. 60 % — це вже значне старіння. Резерв не тримає розрахункові години, тож акумулятор (усю батарею) треба міняти.','Не так. Згадайте межу «зношеного» акумулятора.');
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

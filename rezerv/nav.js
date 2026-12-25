@@ -9,8 +9,8 @@
     {n:4,t:"Акумулятори",ready:true},
     {n:5,t:"Розрахунок ємності",ready:true},
     {n:6,t:"Обладнання для резерву",ready:true},
-    {n:7,t:"Монтаж і безпека",ready:false},
-    {n:8,t:"Моніторинг і обслуговування",ready:false},
+    {n:7,t:"Монтаж і безпека",ready:true},
+    {n:8,t:"Моніторинг і обслуговування",ready:true},
     {n:"П",id:"P",dir:"practice",t:"Практична робота «Склад»",ready:false,cls:"pr"},
     {n:"Т",id:"T",dir:"test",t:"Фінальний тест",ready:false,cls:"ts"}
   ];

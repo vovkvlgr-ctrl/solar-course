@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Урок 7 · Монтаж і безпека</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+.formula{font-family:var(--mono);font-size:21px;font-weight:600;color:var(--terra);background:#FFF4EF;border:2px dashed #F2B79F;border-radius:12px;padding:12px 16px;margin:0 0 14px;text-align:center}
+.formula.small{font-size:18px;margin:0 0 12px}
+.vd,.ibig{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(24,48,62,.1);display:flex;flex-direction:column;gap:10px}
+.vd svg{width:100%;height:auto}
+.vrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+.vrow>span{font-weight:600;font-size:14.5px}
+.vrow .res button{padding:7px 11px;font-size:14px}
+.vmsg,.imsg{font-size:15px;border-radius:10px;padding:10px 12px;background:#F4F8FA;min-height:46px}
+.iamp{display:flex;align-items:baseline;gap:10px}
+.iamp b{font-family:var(--display);font-weight:800;font-size:54px;color:var(--terra);line-height:1;transition:all .3s}
+.iamp span{color:var(--muted)}
+.iwire{height:60px;display:flex;align-items:center}
+.iwire i{display:block;height:10px;width:100%;border-radius:999px;background:linear-gradient(90deg,#DA532C,#F2875F);transition:height .5s}
+.warn7{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.w7{background:var(--card);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;border-left:5px solid var(--terra);box-shadow:0 4px 14px rgba(24,48,62,.07);animation:pin .5s both}
+.w7:nth-child(2){animation-delay:.1s}.w7:nth-child(3){animation-delay:.2s}.w7:nth-child(4){animation-delay:.3s}
+.w7 span{font-size:34px}.w7 p{font-weight:600;font-size:15.5px}
+.hunt{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+.hunt>*{min-width:0}
+.hsv{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(24,48,62,.1)}
+.hsv svg{width:100%;height:auto;display:block}
+.hot{cursor:pointer}
+.hot circle.ring{fill:rgba(242,177,52,.0);stroke:rgba(242,177,52,0);stroke-width:3;transition:all .3s}
+.hot:hover circle.ring{stroke:rgba(242,177,52,.5)}
+.hot.found circle.ring{fill:rgba(224,74,58,.22);stroke:#E04A3A}
+.hot text{opacity:0;transition:opacity .3s}.hot.found text{opacity:1}
+.hside{display:flex;flex-direction:column;gap:10px}
+.hcount{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px;font-size:16px}
+.hcount b{font-family:var(--display);font-size:28px;color:var(--amber)}
+.hlist{display:flex;flex-direction:column;gap:8px}
+.hi{background:var(--card);border-radius:12px;padding:10px 12px;border-left:4px solid var(--red);animation:pin .4s both}
+.hi b{display:block;font-size:14.5px}.hi span{font-size:13.5px;color:var(--muted)}
+.again{align-self:flex-start;cursor:pointer;border:2px solid var(--line);background:#F6FAFC;border-radius:10px;padding:9px 16px;font-weight:700}
+@media (max-width:900px){.hunt{grid-template-columns:1fr}.warn7{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body data-lesson="7">
+<div class="top"><div class="in">
+  <div class="crs">Резервне живлення об'єктів безпеки · <b>Урок 7 з 8</b></div>
+  <div class="prog" aria-label="Урок 7 з 8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Урок 7 · Монтаж і безпека</p>
+      <h1>Правильний розрахунок можна <span>зіпсувати монтажем</span></h1>
+      <p class="lead">Тонкий кабель, відсутній запобіжник, акумулятор біля обігрівача — і резерв не спрацює або стане небезпечним. Розберемо падіння напруги, перерізи, запобіжники, розміщення і знайдемо помилки в шафі.</p>
+      <div class="chips"><span>⏱ 35 хвилин</span><span>📖 теорія</span><span>🔍 знайди помилки</span><span>🧮 2 задачі</span><span>❓ 2 питання</span></div>
+    </div>
+    <div class="count">
+      <div class="lbl">Камера на 30 м тонкого кабелю отримує лише</div>
+      <div class="num" id="heroNum">0</div>
+      <div class="unit">вольта з 12</div>
+      <div class="sub">кабель 0,75 мм², струм 1 А</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Зміст уроку"><div class="in">
+  <a href="#t1">1. Падіння напруги</a>
+  <a href="#t2">2. Великі струми</a>
+  <a href="#t3">3. Запобіжники</a>
+  <a href="#t4">4. Де ставити акумулятори</a>
+  <a href="#t5">5. Електробезпека</a>
+  <a href="#t6">6. Знайди помилки</a>
+  <a href="#t7">7. Задачі</a>
+  <a href="#t8">8. Перевір себе</a>
+</div></nav>
+
+<section class="sec" id="t1"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 1</p><h2>Падіння напруги на кабелі 12 В</h2>
+  <p>Кабель має опір. Що довший і тонший кабель і що більший струм, то більше вольт «губиться» по дорозі. На 12 В це критично: кілька втрачених вольт — і камера перезавантажується вночі, коли вмикається ІЧ-підсвітка.</p></div>
+  <div class="theory">
+    <div class="tx">
+      <div class="formula">ΔU = 2 × L × I × ρ ÷ S</div>
+      <ul>
+        <li><b>L</b> — довжина кабелю в один бік, м (множимо на 2, бо струм іде туди й назад)</li>
+        <li><b>I</b> — струм, А</li>
+        <li><b>ρ</b> — питомий опір міді: 0,0175 Ом·мм²/м</li>
+        <li><b>S</b> — переріз жили, мм²</li>
+      </ul>
+      <p>Камери зазвичай допускають відхилення живлення ±10–25 % — точне значення в паспорті. Але закладати краще не більше <b>10 %</b> втрат, тобто не більше 1,2 В на 12 В, бо акумулятор при розряді теж «просідає».</p>
+      <div class="info"><b>Що робити, якщо втрати великі:</b> взяти товщий кабель, поставити блок живлення ближче до камер, перейти на 24 В або на PoE — там напруга близько 48 В і втрати значно менші.</div>
+    </div>
+    <div class="vd">
+      <svg viewBox="0 0 480 170" role="img" aria-label="Блок живлення, кабель і камера з напругою на кінці">
+        <rect x="10" y="50" width="90" height="70" rx="10" fill="#5895A7"/><text x="55" y="82" text-anchor="middle" font-family="Rubik" font-size="14" font-weight="700" fill="#fff">Блок</text><text x="55" y="102" text-anchor="middle" font-family="IBM Plex Mono" font-size="13" fill="#fff">12,0 В</text>
+        <path id="vdCable" d="M100 85 H370" stroke="#DA532C" stroke-width="6"/>
+        <path class="flow" d="M100 85 H370" stroke="#FFD2C2" stroke-width="2"/>
+        <text id="vdLen" x="235" y="70" text-anchor="middle" font-family="IBM Plex Sans,Arial" font-size="13" font-weight="600" fill="#557080">30 м</text>
+        <g transform="translate(370,55)"><rect width="60" height="30" rx="6" fill="#F4F7F9" stroke="#8AA0AC"/><circle cx="12" cy="15" r="6" fill="#24394A"/><circle id="vdLed" cx="50" cy="8" r="3" fill="#FF3B3B" class="blink"/></g>
+        <text id="vdV" x="400" y="125" text-anchor="middle" font-family="IBM Plex Mono" font-size="20" font-weight="600" fill="#18303E">10,6 В</text>
+        <text id="vdD" x="235" y="150" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" fill="#B4291B">втрата 1,4 В (12 %)</text>
+      </svg>
+      <div class="vrow"><span>Довжина</span><div class="res" id="vL"><button data-v="10">10 м</button><button data-v="30">30 м</button><button data-v="60">60 м</button><button data-v="100">100 м</button></div></div>
+      <div class="vrow"><span>Струм</span><div class="res" id="vI"><button data-v="0.5">0,5 А</button><button data-v="1">1 А</button><button data-v="2">2 А</button></div></div>
+      <div class="vrow"><span>Переріз</span><div class="res" id="vS"><button data-v="0.5">0,5 мм²</button><button data-v="0.75">0,75 мм²</button><button data-v="1.5">1,5 мм²</button><button data-v="2.5">2,5 мм²</button></div></div>
+      <p class="vmsg" id="vMsg"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t2"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 2</p><h2>Великі струми: акумулятор — інвертор</h2>
+  <p>Між акумулятором і інвертором течуть десятки й сотні ампер. Тут помилка в перерізі — це вже не перезавантаження камери, а нагрів і пожежа.</p></div>
+  <div class="theory">
+    <div class="ibig">
+      <div class="res" id="iU" role="group" aria-label="Напруга батареї"><span class="t">Інвертор 1000 Вт від батареї:</span><button data-v="12">12 В</button><button data-v="24">24 В</button><button data-v="48">48 В</button></div>
+      <div class="iamp"><b id="iA">83 А</b><span>струм від батареї</span></div>
+      <div class="iwire"><i id="iW"></i></div>
+      <p class="imsg" id="iMsg"></p>
+    </div>
+    <div class="tx">
+      <p>Струм від батареї рахуємо так само: <b>I = P ÷ U</b>. Інвертор 1000 Вт від 12 В бере понад 80 А, а з урахуванням ККД — ще більше. Для такого струму потрібен товстий силовий кабель і короткі з'єднання.</p>
+      <p>Тому <b>для потужних систем обирають 24 або 48 В</b>: струм у 2–4 рази менший, кабель тонший, втрати і нагрів менші.</p>
+      <p><b>Практичні правила:</b></p>
+      <ul>
+        <li>Переріз кабелю — за інструкцією інвертора, не «на око».</li>
+        <li>Кабелі від батареї — якомога коротші й однакової довжини, якщо батарей кілька.</li>
+        <li>Наконечники обтискаються інструментом, а не «скручуються».</li>
+        <li>Клеми затягуються з моментом, зазначеним виробником, і закриваються ізоляцією.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="t3"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 3</p><h2>Запобіжники: ставимо біля акумулятора</h2>
+  <p>Акумулятор може віддати дуже великий струм короткого замикання. Без запобіжника пробита ізоляція — це оплавлений кабель і пожежа.</p></div>
+  <div class="cards">
+    <div class="card"><div class="pic" style="background:#FCE8E4;font-size:40px">📍</div><div><h3>Де</h3><p>На плюсовому проводі, якомога ближче до клеми акумулятора. Тоді захищений увесь кабель, а не лише його частина.</p></div></div>
+    <div class="card"><div class="pic" style="background:#FFF3D6;font-size:40px">🔢</div><div><h3>Який номінал</h3><p>Трохи більший за максимальний робочий струм (орієнтовно × 1,25), але не більший за допустимий струм самого кабелю. Запобіжник захищає кабель, тож кабель має витримувати більше, ніж номінал запобіжника.</p></div></div>
+    <div class="card"><div class="pic" style="background:#E6F6EC;font-size:40px">🔌</div><div><h3>Постійний струм</h3><p>Для батарей беріть запобіжники й автомати, розраховані саме на постійний струм (DC). Звичайний автомат для 220 В може не розірвати дугу постійного струму.</p></div></div>
+    <div class="card"><div class="pic" style="background:#E3F0F5;font-size:40px">🧰</div><div><h3>У блоках живлення</h3><p>Хороші блоки мають вбудований захист від короткого замикання і переполюсування акумулятора. Але на довгих лініях до камер варто ставити окремі запобіжники на кожну групу.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t4"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 4</p><h2>Де ставити акумулятори</h2></div>
+  <div class="cards">
+    <div class="card"><div class="pic" style="background:#E3F0F5;font-size:40px">🌡</div><div><h3>Температура</h3><p>Ідеально +15…+25 °C. Не на сонці, не біля батарей опалення і не в одному відсіку з гарячим обладнанням. Спека скорочує життя свинцевих акумуляторів, мороз — ємність і заряд LiFePO₄.</p></div></div>
+    <div class="card"><div class="pic" style="background:#E6F6EC;font-size:40px">💨</div><div><h3>Вентиляція</h3><p>Свинцеві акумулятори при перезаряді можуть виділяти газ, тому шафа чи приміщення мають провітрюватися. LiFePO₄ не газує, але гріється при великих струмах — йому теж потрібен простір.</p></div></div>
+    <div class="card"><div class="pic" style="background:#FFF3D6;font-size:40px">⚖️</div><div><h3>Вага і кріплення</h3><p>Свинцевий 100 А·год — близько 30 кг. Полиця чи стійка мають витримати вагу. Акумулятори ставлять унизу шафи, щоб вона не перекинулась.</p></div></div>
+    <div class="card"><div class="pic" style="background:#FCE8E4;font-size:40px">🔁</div><div><h3>Тільки однакові</h3><p>В одній батареї — акумулятори одного типу, ємності, виробника і віку. Новий разом зі старим «загне» новий, свинцевий з літієвим з'єднувати не можна.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="t5"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 5</p><h2>Електробезпека</h2></div>
+  <div class="theory">
+    <div class="tx">
+      <p><b>ДБЖ і інвертор дають 220 В навіть тоді, коли мережа вимкнена.</b> Це їхня робота. Тому перед роботою з вихідними лініями вимикайте сам ДБЖ, а не лише автомат мережі.</p>
+      <p><b>Роботи з 220 В</b> виконує людина з відповідним допуском з електробезпеки. Монтажник систем безпеки, який не має такого допуску, підключає обладнання до вже змонтованої і перевіреної розетки або щита.</p>
+      <p><b>Заземлення.</b> Корпус шафи, ДБЖ і інвертора має бути заземлений за інструкцією виробника.</p>
+      <p><b>Маркування.</b> Кожен кабель і запобіжник підписаний: що живить і звідки. Через рік це заощадить години пошуку несправності.</p>
+      <p><b>Акумулятор не «безпечні 12 В».</b> Струм короткого замикання — сотні ампер. Металевий ключ, що замкнув клеми, розжарюється за секунди. Знімайте каблучки й годинник, користуйтеся ізольованим інструментом.</p>
+    </div>
+    <div class="warn7">
+      <div class="w7"><span>⚡</span><p>На виході ДБЖ є напруга без мережі</p></div>
+      <div class="w7"><span>🔥</span><p>Коротке замикання акумулятора — сотні ампер</p></div>
+      <div class="w7"><span>🧤</span><p>Ізольований інструмент, без прикрас на руках</p></div>
+      <div class="w7"><span>🏷</span><p>Підписані кабелі й запобіжники</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t6"><div class="in">
+  <div class="head"><p class="eyebrow">Інтерактив</p><h2>Знайди 6 помилок у шафі</h2>
+  <p>Натискайте на місця, де, на вашу думку, щось зроблено неправильно.</p></div>
+  <div class="hunt">
+    <div class="hsv">
+      <svg viewBox="0 0 520 440" id="cab" role="img" aria-label="Шафа з обладнанням і помилками монтажу">
+        <rect x="60" y="20" width="400" height="400" rx="14" fill="#2B3F4B"/>
+        <rect x="76" y="36" width="368" height="368" rx="8" fill="#16283A"/>
+        <!-- NVR -->
+        <rect x="96" y="56" width="328" height="44" rx="6" fill="#3E5A6A"/><text x="110" y="83" font-family="IBM Plex Mono" font-size="13" fill="#DCEAF0">Реєстратор</text>
+        <!-- switch -->
+        <rect x="96" y="112" width="328" height="36" rx="6" fill="#3E5A6A"/><text x="110" y="135" font-family="IBM Plex Mono" font-size="13" fill="#DCEAF0">PoE-комутатор</text>
+        <!-- UPS -->
+        <rect x="96" y="160" width="180" height="70" rx="6" fill="#5136B0"/><text x="110" y="185" font-family="IBM Plex Mono" font-size="13" fill="#fff">ДБЖ 500 ВА</text>
+        <rect x="110" y="196" width="150" height="20" rx="4" fill="#24394A"/><rect x="112" y="198" width="146" height="16" rx="3" fill="#E04A3A"/><text x="185" y="211" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#fff">НАВАНТАЖ. 115%</text>
+        <!-- heater -->
+        <rect x="300" y="160" width="124" height="70" rx="6" fill="#B23E1B"/><g stroke="#FFD2C2" stroke-width="3"><path d="M315 172 v46"/><path d="M335 172 v46"/><path d="M355 172 v46"/><path d="M375 172 v46"/><path d="M395 172 v46"/></g><text x="362" y="246" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#FFD2C2">обігрівач</text>
+        <!-- batteries -->
+        <rect x="96" y="290" width="110" height="90" rx="6" fill="#2B3F4B" stroke="#5E7E92"/><text x="151" y="335" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#F2B134">AGM 2019</text>
+        <rect x="216" y="290" width="110" height="90" rx="6" fill="#2FB36D"/><text x="271" y="335" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#fff">LiFePO₄ 2026</text>
+        <rect x="336" y="290" width="88" height="90" rx="6" fill="#2B3F4B" stroke="#5E7E92"/><text x="380" y="335" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#F2B134">AGM</text>
+        <circle cx="120" cy="296" r="7" fill="#DA532C"/><circle cx="182" cy="296" r="7" fill="#24394A" stroke="#8AA0AC"/>
+        <!-- thin wire and no fuse -->
+        <path d="M120 296 C120 260 70 260 70 230 V196 H96" stroke="#DA532C" stroke-width="1.6" fill="none"/>
+        <!-- tangled cables -->
+        <path d="M300 250 c20 -10 40 20 60 0 s40 20 60 0 M300 262 c20 10 30 -20 55 0 s40 -10 65 0 M300 272 c25 -14 40 14 60 0" stroke="#8AA0AC" stroke-width="2.5" fill="none"/>
+        <!-- hotspots -->
+        <g id="hs"></g>
+      </svg>
+    </div>
+    <div class="hside">
+      <div class="hcount"><b id="hFound">0</b> з 6 помилок знайдено</div>
+      <div class="hlist" id="hList"></div>
+      <button class="again" id="hShow">Показати всі</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="t7"><div class="in">
+  <div class="task">
+    <div><span class="badge">🧮 Міні-задача 1</span>
+      <h3>Скільки вольт загубиться?</h3>
+      <p class="q">Камера живиться від блока 12 В через кабель <b>30 м</b> в один бік, переріз жили <b>0,75 мм²</b>, струм камери <b>1 А</b>. ρ міді = <b>0,0175</b>. Яке падіння напруги на кабелі? Округліть до десятих.</p>
+      <div class="ans"><input id="aIn" type="number" step="0.1" inputmode="decimal" placeholder="?" aria-label="Падіння напруги у вольтах"><span class="u">В</span><button class="chk" id="aChk">Перевірити</button></div>
+      <div class="tries" id="aTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="aFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div><div class="formula small" id="aF">ΔU = 2 × L × I × ρ ÷ S</div><div class="res2" id="aRes"></div></div>
+  </div>
+  <div class="task" style="margin-top:22px">
+    <div><span class="badge">🧮 Міні-задача 2</span>
+      <h3>Запобіжник на скільки ампер?</h3>
+      <p class="q">Максимальний струм від акумулятора до блока — <b>20 А</b>. Номінал запобіжника беремо з коефіцієнтом <b>1,25</b>. Який номінал запобіжника?</p>
+      <div class="ans"><input id="bIn" type="number" step="1" inputmode="decimal" placeholder="?" aria-label="Номінал запобіжника в амперах"><span class="u">А</span><button class="chk" id="bChk">Перевірити</button></div>
+      <div class="tries" id="bTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="bFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div><div class="formula small" id="bF">Iзап = Iмакс × 1,25</div><div class="res2" id="bRes"></div></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t8"><div class="in">
+  <div class="quiz"><span class="qbadge">❓ Питання 1</span>
+    <h3>Ви вимкнули автомат мережі перед ДБЖ. Чи можна тепер працювати з вихідною лінією ДБЖ без вимкнення самого ДБЖ?</h3>
+    <div class="opts" id="opts1">
+      <button data-ok="0">Так, мережі ж немає</button>
+      <button data-ok="1">Ні: ДБЖ перейшов на батарею і на виході 220 В</button>
+      <button data-ok="0">Так, якщо ДБЖ маленький</button>
+      <button data-ok="0">Ні, але тільки якщо батарея нова</button>
+    </div><div class="fb" id="q1Fb"></div></div>
+  <div class="quiz" style="margin-top:18px"><span class="qbadge">❓ Питання 2</span>
+    <h3>Чому інвертор на 1000 Вт краще живити від 24 В, а не від 12 В?</h3>
+    <div class="opts" id="opts2">
+      <button data-ok="1">Струм удвічі менший — тонший кабель, менші втрати і нагрів</button>
+      <button data-ok="0">Від 24 В інвертор дає більше потужності</button>
+      <button data-ok="0">Акумулятори 24 В служать удвічі довше</button>
+      <button data-ok="0">Різниці немає</button>
+    </div><div class="fb" id="q2Fb"></div></div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div class="rem"><h2>Запам'ятай</h2><ul>
+    <li>Падіння напруги: ΔU = 2 × L × I × 0,0175 ÷ S. На 12 В закладаємо не більше 10 %.</li>
+    <li>Довгі лінії — товщий кабель, блок ближче до камер, 24 В або PoE.</li>
+    <li>Потужні інвертори — 24 або 48 В, товсті короткі кабелі, обтиснуті наконечники.</li>
+    <li>Запобіжник постійного струму — на плюсі біля акумулятора, номінал ≈ 1,25 × робочого струму, але менший за допустимий струм кабелю.</li>
+    <li>Акумулятори — у прохолодному провітрюваному місці, внизу шафи, тільки однакові.</li>
+    <li>На виході ДБЖ є 220 В без мережі. Коротке замикання акумулятора — сотні ампер.</li>
+  </ul></div>
+  <div class="next"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#5895A7" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l4 4-4 4"/></svg>
+  <div><b>Далі — урок 8: Моніторинг і обслуговування</b><br><span>Як дізнатися про блекаут раніше за замовника і коли міняти акумулятори.</span></div></div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+const {$,R}=RZ;RZ.count('heroNum',10.6,1);
+/* voltage drop */
+const V={L:30,I:1,S:0.75};
+function vgrp(id,k){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{V[k]=+b.dataset.v;vupd()})}
+vgrp('vL','L');vgrp('vI','I');vgrp('vS','S');
+const f1=v=>v.toFixed(1).replace('.',',');
+function vupd(){['vL','vI','vS'].forEach((id,i)=>{const k='LIS'[i];document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===V[k]))});
+  const dU=2*V.L*V.I*0.0175/V.S,u=12-dU,pc=dU/12*100;
+  $('vdLen').textContent=V.L+' м · '+String(V.S).replace('.',',')+' мм²';$('vdCable').setAttribute('stroke-width',2+V.S*4);
+  $('vdV').textContent=f1(Math.max(0,u))+' В';$('vdD').textContent='втрата '+f1(dU)+' В ('+Math.round(pc)+' %)';
+  const ok=pc<=10,mid=pc<=25;$('vdV').setAttribute('fill',ok?'#1D7A49':mid?'#9A6406':'#B4291B');$('vdD').setAttribute('fill',ok?'#1D7A49':mid?'#9A6406':'#B4291B');
+  $('vdLed').style.visibility=pc>25?'hidden':'visible';
+  $('vMsg').innerHTML=ok?'<b style="color:#1D7A49">Добре.</b> Втрати в межах 10 %.':mid?'<b style="color:#9A6406">Ризиковано.</b> Камера може працювати, але вночі або при розряді акумулятора почне перезавантажуватися. Візьміть товщий кабель.':'<b style="color:#B4291B">Не працюватиме.</b> Напруги на камері замало. Товщий кабель, блок ближче, 24 В або PoE.'}
+vupd();
+/* big currents */
+function iset(u){document.querySelectorAll('#iU button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===u));const I=1000/u;$('iA').textContent=Math.round(I)+' А';
+  $('iW').style.height=(4+I/4)+'px';$('iMsg').innerHTML=u===12?'Понад 80 А, а з урахуванням ККД близько 95 А. Потрібен дуже товстий кабель — це дорого і незручно.':u===24?'Близько 42 А. Кабель удвічі тонший, втрати й нагрів менші.':'Близько 21 А. Найзручніше для потужних систем — так влаштовані більшість гібридних інверторів.'}
+document.querySelectorAll('#iU button').forEach(b=>b.onclick=()=>iset(+b.dataset.v));iset(12);
+/* hunt */
+const H=[[185,205,'ДБЖ перевантажений','Навантаження 115 %: при зникненні мережі ДБЖ вимкнеться. Потрібен потужніший ДБЖ або менше навантаження.'],
+ [362,195,'Обігрівач поруч з обладнанням','Тепло від обігрівача скорочує життя акумуляторів і ДБЖ. Обігрів — окремо і з термостатом.'],
+ [210,335,'Різні акумулятори в одній батареї','AGM 2019 року разом з новим LiFePO₄: різні хімії і вік з\'єднувати не можна.'],
+ [95,250,'Тонкий провід від акумулятора','Тонкий провід на великий струм нагрівається. Переріз — за струмом і інструкцією.'],
+ [128,280,'Немає запобіжника біля акумулятора','На плюсі біля клеми має стояти запобіжник постійного струму.'],
+ [360,262,'Кабелі без маркування і безладно','Нічого не підписано і все переплутано — при несправності пошук займе години.']];
+let found=new Set();
+$('hs').innerHTML=H.map((h,i)=>'<g class="hot" data-i="'+i+'" tabindex="0" role="button" aria-label="Перевірити місце '+(i+1)+'"><circle class="ring" cx="'+h[0]+'" cy="'+h[1]+'" r="26"/><text x="'+h[0]+'" y="'+(h[1]+6)+'" text-anchor="middle" font-family="Rubik" font-size="18" font-weight="800" fill="#fff">'+(i+1)+'</text></g>').join('');
+function hit(i){if(found.has(i))return;found.add(i);document.querySelector('.hot[data-i="'+i+'"]').classList.add('found');$('hFound').textContent=found.size;
+  const d=document.createElement('div');d.className='hi';d.innerHTML='<b>'+(i+1)+'. '+H[i][2]+'</b><span>'+H[i][3]+'</span>';$('hList').prepend(d);
+  if(found.size===6){const w=document.createElement('div');w.className='hi';w.style.borderColor='var(--green)';w.innerHTML='<b>🎉 Усі помилки знайдено!</b><span>Саме так перевіряйте шафу перед здачею об\'єкта.</span>';$('hList').prepend(w)}}
+document.querySelectorAll('.hot').forEach(g=>{g.addEventListener('click',()=>hit(+g.dataset.i));g.addEventListener('keydown',e=>{if(e.key==='Enter')hit(+g.dataset.i)})});
+$('hShow').onclick=()=>H.forEach((h,i)=>hit(i));
+/* tasks */
+RZ.task('a',1.4,{ok:'✅ Правильно! ΔU = 1,4 В.',h1:'Не зовсім. Не забудьте множник 2: струм іде туди й назад.',h2:'Остання спроба: 2 × 30 × 1 × 0,0175 ÷ 0,75.'},()=>{$('aF').textContent='ΔU = 2 × 30 × 1 × 0,0175 ÷ 0,75 = 1,4 В';$('aRes').innerHTML='Камера отримає 12 − 1,4 = <b>10,6 В</b>, це 12 % втрат. Кабель 1,5 мм² дав би лише 0,7 В.'},0.06);
+RZ.task('b',25,{ok:'✅ Правильно! 20 × 1,25 = 25 А.',h1:'Не зовсім. Помножте максимальний струм на коефіцієнт.',h2:'Остання спроба: 20 × 1,25.'},()=>{$('bF').textContent='Iзап = 20 × 1,25 = 25 А';$('bRes').innerHTML='Запобіжник <b>25 А</b> постійного струму. І перевірте, що кабель розрахований на струм більше 25 А.'},0.5);
+RZ.quiz('opts1','q1Fb','✅ Так. ДБЖ одразу перейшов на батарею, і на його виході 220 В. Перед роботою вимикайте сам ДБЖ.','Не так. Згадайте, навіщо взагалі потрібен ДБЖ.');
+RZ.quiz('opts2','q2Fb','✅ Так. При тій самій потужності струм обернено пропорційний напрузі: 24 В — удвічі менший струм, тонший кабель, менший нагрів.','Не так. Згадайте: I = P ÷ U.');
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>
