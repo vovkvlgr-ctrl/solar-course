@@ -1,0 +1,750 @@
+<iframe srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;uk&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,viewport-fit=cover&quot;&gt;
+&lt;title&gt;Урок 3 · Скільки споживає система&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap&quot;&gt;
+&lt;style&gt;
+/* Спільні стилі курсу «Резервне живлення об&#x27;єктів безпеки» */
+
+/* Урок курсу «Резервне живлення об&#x27;єктів безпеки». Одна світла тема з насиченими акцентами Viatec. */
+:root{
+  --navy:#1F3B4D; --navy2:#152B39; --teal:#5895A7; --teal-l:#8CC3D3; --terra:#DA532C; --terra-l:#F2875F;
+  --amber:#F2B134; --green:#2FB36D; --red:#E04A3A; --violet:#7A5AE0;
+  --bg:#EEF4F7; --card:#FFFFFF; --ink:#18303E; --muted:#557080; --line:#D3E0E7;
+  --display:&quot;Rubik&quot;,Arial,sans-serif; --sans:&quot;IBM Plex Sans&quot;,system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif; --mono:&quot;IBM Plex Mono&quot;,ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0}
+.in{max-width:1040px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+button{font-family:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:var(--navy2);color:#DCEAF0}
+.top .in{display:flex;align-items:center;gap:14px;height:52px}
+.top .crs{font-size:14px;color:#9FBFCC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.top .crs b{color:#fff;font-weight:600}
+.prog{display:flex;gap:4px}
+.prog i{width:22px;height:6px;border-radius:3px;background:#36566A}
+.prog i.on{background:var(--amber)}
+.fs{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:#fff;background:#2C4D61;padding:6px 12px;border-radius:6px;white-space:nowrap}
+.fs:focus-visible{outline:3px solid var(--amber)}
+
+/* HERO */
+.hero{position:relative;color:#fff;background:linear-gradient(180deg,#0E1C2B 0%,#1A3550 55%,#2B4E68 100%);overflow:hidden}
+.hero .in{position:relative;z-index:2;padding-block:54px 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.hero .eyebrow{color:var(--amber)}
+.hero h1{font-size:clamp(32px,5vw,54px);font-weight:800;margin-top:10px}
+.hero h1 span{color:var(--amber)}
+.hero .lead{margin-top:16px;font-size:18.5px;color:#C9DDE6;max-width:52ch}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero .chips span{font-size:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:5px 12px;border-radius:999px}
+.count{background:rgba(9,20,32,.55);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:26px 24px;text-align:center;backdrop-filter:blur(4px)}
+.count .lbl{font-size:14px;color:#A9C6D2;letter-spacing:.04em}
+.count .num{font-family:var(--display);font-weight:800;font-size:clamp(70px,11vw,112px);line-height:1;color:var(--amber);font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(242,177,52,.45)}
+.count .unit{font-family:var(--display);font-size:22px;color:#fff;margin-top:4px}
+.count .sub{font-size:14.5px;color:#C9DDE6;margin-top:12px}
+.city{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;z-index:1;opacity:.95}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.7;animation:tw 3s infinite ease-in-out}
+@keyframes tw{50%{opacity:.15}}
+.win{transition:fill .25s}
+
+/* sections */
+.sec{padding-block:56px}
+.sec.alt{background:#E2ECF1}
+.sec .head{display:flex;flex-direction:column;gap:10px;margin-bottom:26px;max-width:760px}
+.sec .head .eyebrow{color:var(--terra)}
+.sec h2{font-size:clamp(26px,3.4vw,36px);font-weight:700}
+.sec .head p{color:var(--muted);font-size:17.5px}
+
+/* SCENE */
+.scene{background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(24,48,62,.12);overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.ctrl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px 18px;border-top:1px solid var(--line)}
+.big{border:0;cursor:pointer;font-size:17px;font-weight:700;padding:14px 22px;border-radius:12px;background:var(--terra);color:#fff;display:flex;align-items:center;gap:10px;box-shadow:0 6px 16px rgba(218,83,44,.35);transition:transform .15s}
+.big:hover{transform:translateY(-2px)}
+.big.on{background:var(--green);box-shadow:0 6px 16px rgba(47,179,109,.35)}
+.res{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.res .t{font-size:14px;color:var(--muted);margin-right:4px}
+.res button{cursor:pointer;font-size:14.5px;font-weight:600;padding:9px 14px;border-radius:999px;border:2px solid var(--line);background:#F6FAFC;color:var(--ink)}
+.res button[aria-pressed=&quot;true&quot;]{border-color:var(--teal);background:#DDF0F5;color:var(--navy)}
+.time{flex:1;min-width:240px}
+.time .row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.time .row b{font-family:var(--mono);color:var(--ink);font-size:16px}
+.track{position:relative;height:14px;border-radius:7px;background:#E3ECF1;margin-top:6px;overflow:hidden}
+.track .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--amber),var(--terra));border-radius:7px}
+.track .mark{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--navy)}
+.track .mark::after{content:attr(data-l);position:absolute;top:-1px;left:6px;font-size:10px;font-weight:700;color:var(--navy);white-space:nowrap}
+
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.st{background:var(--card);border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;border:2px solid transparent;transition:border-color .3s,background .3s}
+.st .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:#E7F1F5}
+.st h3{font-size:16px;font-weight:600}
+.pill{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:#DDF3E7;color:#1D7A49;transition:all .3s}
+.pill.bat{background:#FDEFD2;color:#9A6406}
+.pill.gen{background:#E8E1FC;color:#5636B8}
+.pill.off{background:#FBE0DC;color:#B4291B}
+.st.off{border-color:#F3B4AB;background:#FFF6F4}
+.verdict{margin-top:16px;border-radius:14px;padding:16px 18px;background:var(--navy);color:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap;min-height:64px}
+.verdict b{font-family:var(--display);font-size:22px;color:var(--amber)}
+.verdict span{color:#C9DDE6;flex:1;min-width:240px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--card);border-radius:16px;padding:22px;display:flex;gap:16px;box-shadow:0 4px 14px rgba(24,48,62,.07)}
+.card .pic{flex:0 0 86px;height:86px;border-radius:14px;display:grid;place-items:center}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15.5px}
+.card .note{margin-top:8px;font-size:14px;font-weight:600}
+
+/* scenarios */
+.scen{display:flex;flex-direction:column;gap:14px}
+.sc{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center}
+.sc .nm b{display:block;font-family:var(--display);font-size:18px}
+.sc .nm span{font-size:14px;color:var(--muted)}
+.bar{height:40px;border-radius:10px;background:#E3ECF1;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:10px;display:flex;align-items:center;padding-left:12px;color:#fff;font-weight:700;font-size:14px;white-space:nowrap;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.scale{display:grid;grid-template-columns:200px 1fr;gap:16px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.scale div:last-child{display:flex;justify-content:space-between}
+
+/* task */
+.task{background:var(--card);border-radius:18px;padding:26px;box-shadow:0 10px 30px rgba(24,48,62,.1);display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.task .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--violet);background:#EEE8FD;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.task h3{font-size:22px;margin-bottom:10px}
+.task p.q{font-size:17px}
+.ans{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.ans input{font:inherit;font-size:22px;font-family:var(--mono);width:130px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;color:var(--ink)}
+.ans .u{font-size:17px;color:var(--muted)}
+.chk{border:0;cursor:pointer;background:var(--violet);color:#fff;font-weight:700;font-size:16px;padding:12px 20px;border-radius:10px}
+.tries{display:flex;gap:6px;margin-top:12px;font-size:14px;color:var(--muted);align-items:center}
+.tries i{width:12px;height:12px;border-radius:50%;background:var(--violet)}
+.tries i.used{background:#D9D2F2}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:15.5px;display:none}
+.fb.show{display:block;animation:pop .3s}
+.fb.ok{background:#DDF3E7;color:#1D6A41}
+.fb.bad{background:#FFF1D6;color:#7A4E00}
+.fb.rev{background:#EEE8FD;color:#3E2A8F}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.solve{background:#F4F8FA;border-radius:14px;padding:18px}
+.solve .lab{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.sb{display:flex;flex-direction:column;gap:8px}
+.sb .ln{display:flex;align-items:center;gap:10px;font-size:14px}
+.sb .ln span{width:92px;color:var(--muted)}
+.sb .ln div{flex:1;height:28px;border-radius:8px;background:#E3ECF1;position:relative;overflow:hidden}
+.sb .ln div i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-weight:700;font-size:13px;transition:width 1s}
+.solve .res2{margin-top:12px;font-size:15px;color:var(--ink);min-height:24px}
+
+/* quiz */
+.quiz{background:var(--card);border-radius:18px;padding:26px;box-shadow:0 4px 14px rgba(24,48,62,.07)}
+.quiz h3{font-size:21px;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{cursor:pointer;text-align:left;font-size:16px;padding:14px 16px;border-radius:12px;border:2px solid var(--line);background:#F8FBFC;color:var(--ink);transition:all .2s}
+.opts button:hover{border-color:var(--teal)}
+.opts button.ok{border-color:var(--green);background:#DDF3E7}
+.opts button.no{border-color:var(--red);background:#FCE5E1}
+.quiz .fb{margin-top:14px}
+
+/* remember */
+.rem{background:linear-gradient(135deg,var(--navy) 0%,#2A5470 100%);color:#fff;border-radius:20px;padding:30px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
+.rem h2{color:#fff;font-size:28px}
+.rem ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.rem li{display:flex;gap:12px;font-size:16.5px;color:#E1EEF3}
+.rem li::before{content:&quot;&quot;;flex:0 0 22px;height:22px;border-radius:50%;background:var(--amber) url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 24 24&#x27;%3E%3Cpath d=&#x27;M6 12.5l4 4 8-9&#x27; fill=&#x27;none&#x27; stroke=&#x27;%2318303E&#x27; stroke-width=&#x27;3&#x27; stroke-linecap=&#x27;round&#x27; stroke-linejoin=&#x27;round&#x27;/%3E%3C/svg%3E&quot;) center/14px no-repeat;margin-top:2px}
+.next{margin-top:22px;display:flex;align-items:center;gap:16px;background:var(--card);border-radius:16px;padding:18px 20px;border:2px dashed var(--teal)}
+.next b{font-family:var(--display);font-size:18px}
+.next span{color:var(--muted);font-size:15px}
+
+/* animations in svg */
+.blink{animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.15}}
+.ir{animation:irp 2.4s infinite ease-in-out}
+@keyframes irp{50%{opacity:.55}}
+.puff{animation:pf 1.6s infinite ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pf{0%{transform:translate(0,0) scale(.4);opacity:.8}100%{transform:translate(-14px,-34px) scale(1.6);opacity:0}}
+.hdd{animation:hd .35s infinite steps(2)}
+@keyframes hd{50%{opacity:.2}}
+.walk{transition:transform 4s linear, opacity .6s}
+.fade{transition:opacity .6s}
+
+@media (max-width:860px){
+  .hero .in,.task,.rem{grid-template-columns:1fr}
+  .status{grid-template-columns:1fr 1fr}
+  .cards,.opts{grid-template-columns:1fr}
+  .sc,.scale{grid-template-columns:1fr;gap:6px}
+  .scale div:first-child{display:none}
+}
+@media (max-width:480px){.status{grid-template-columns:1fr}.top .prog{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* toc */
+.toc{background:var(--card);border-bottom:1px solid var(--line)}
+.toc .in{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.toc a{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:600;color:var(--navy);background:#EAF2F6;padding:7px 12px;border-radius:999px}
+.toc a:hover{background:#D4E8F0}
+/* theory */
+.theory{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.theory&gt;*{min-width:0}
+.tx p{margin-bottom:12px;font-size:16.5px}
+.tx b{color:var(--navy)}
+.tx ul{margin:0 0 12px;padding-left:20px}
+.tx li{margin-bottom:6px;font-size:16px}
+.chain{background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(24,48,62,.1);overflow:hidden}
+.chain svg{display:block;width:100%;height:auto}
+.chain .bar2{display:flex;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.chain .bar2 button{border:0;cursor:pointer;font-weight:700;font-size:15px;padding:10px 16px;border-radius:10px;background:var(--terra);color:#fff}
+.chain .bar2 button.on{background:var(--green)}
+.chain .bar2 span{font-size:14px;color:var(--muted);flex:1;min-width:200px}
+.flow{stroke-dasharray:6 10;animation:fl 1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-16}}
+.dead{stroke:#B9C9D2!important;animation:none!important}
+.info{margin-top:16px;border-radius:14px;padding:16px 18px;background:#FFF6E0;border-left:5px solid var(--amber);font-size:15.5px}
+.info b{color:#7A4E00}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.lockc{background:var(--card);border-radius:16px;padding:18px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 4px 14px rgba(24,48,62,.07)}
+.lockc h3{font-size:17px;margin-bottom:4px}
+.lockc p{font-size:15px;color:var(--muted)}
+/* variants */
+.vars{display:flex;flex-direction:column;gap:18px}
+.var{background:var(--card);border-radius:18px;box-shadow:0 6px 20px rgba(24,48,62,.08);overflow:hidden;display:grid;grid-template-columns:230px 1fr}
+.var .vp{display:grid;place-items:center;padding:18px;position:relative}
+.var .vp .n{position:absolute;left:14px;top:12px;font-family:var(--display);font-weight:800;font-size:15px;color:#fff;background:rgba(0,0,0,.18);padding:2px 10px;border-radius:999px}
+.var .vb{padding:20px 22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.var h3{font-size:21px}
+.var .meta{display:flex;flex-wrap:wrap;gap:6px}
+.var .meta span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#EAF2F6;color:var(--navy)}
+.var .meta span.t{background:#FDEFD2;color:#7A4E00}
+.var p{font-size:15.5px;color:var(--muted)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc div{font-size:14.5px;border-radius:10px;padding:10px 12px}
+.pc .p{background:#E6F6EC}.pc .c{background:#FDECE8}
+.pc b{display:block;font-size:13px;margin-bottom:2px}
+.eq{border-top:1px dashed var(--line);padding-top:10px}
+.eq .h{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.eq ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.eq li a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:#F4F8FA;border:1px solid var(--line);border-radius:10px;padding:9px 12px;transition:border-color .2s,transform .2s;height:100%}
+.eq li a:hover{border-color:var(--teal);transform:translateY(-2px)}
+.eq li a b{font-size:14.5px}
+.eq li a span{font-size:13px;color:var(--muted)}
+.cmp{margin-top:22px;overflow-x:auto;background:var(--card);border-radius:16px;box-shadow:0 4px 14px rgba(24,48,62,.07)}
+.cmp table{border-collapse:collapse;width:100%;min-width:680px;font-size:15px}
+.cmp th,.cmp td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{background:var(--navy);color:#fff;font-weight:600;font-size:14px}
+.cmp td:first-child{font-weight:600}
+.dots{display:inline-flex;gap:3px}.dots i{width:10px;height:10px;border-radius:50%;background:#D5E1E7}.dots i.f{background:var(--terra)}
+.src{margin-top:12px;font-size:13.5px;color:var(--muted)}
+.src a{color:var(--teal)}
+@media (max-width:860px){.theory,.two{grid-template-columns:1fr}.var{grid-template-columns:1fr}.var .vp{min-height:150px}.eq ul,.pc{grid-template-columns:1fr}}
+
+/* з уроку 2 */
+.hero .in{grid-template-columns:1.2fr .8fr}
+.pyr svg{display:block;width:100%;height:auto}
+.pl{animation:pin .6s both;animation-delay:var(--d)}
+@keyframes pin{from{opacity:0;transform:translateY(14px)}}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gr{cursor:pointer;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;font-family:inherit;color:var(--ink);transition:all .2s}
+.gr b{font-family:var(--display);font-size:20px}
+.gr span{font-size:14px;font-weight:600;color:var(--terra)}
+.gr small{font-size:13px;color:var(--muted)}
+.gr[aria-pressed=&quot;true&quot;]{border-color:var(--navy);background:var(--navy);color:#fff}
+.gr[aria-pressed=&quot;true&quot;] small{color:#C9DDE6}.gr[aria-pressed=&quot;true&quot;] span{color:var(--amber)}
+.gres{margin-top:14px;background:var(--card);border-radius:14px;padding:16px 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:0 4px 14px rgba(24,48,62,.07)}
+.gres .big2{font-family:var(--display);font-weight:800;font-size:44px;color:var(--terra);line-height:1}
+.gres p{flex:1;min-width:240px;color:var(--muted);font-size:15.5px}
+.qs{margin:0 0 12px;padding-left:22px}.qs li{margin-bottom:8px;font-size:16px}
+.qcard{display:flex;flex-direction:column;gap:10px}
+.qc{display:flex;gap:10px;align-items:flex-start;max-width:90%}
+.qc span{font-size:26px;line-height:1}
+.qc p{background:var(--card);border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:15.5px;box-shadow:0 3px 10px rgba(24,48,62,.07)}
+.qc.me{align-self:flex-end;flex-direction:row-reverse}
+.qc.me p{background:#DDF0F5;border-radius:14px 14px 4px 14px}
+.qc{animation:pin .5s both}.qc:nth-child(2){animation-delay:.2s}.qc:nth-child(3){animation-delay:.4s}.qc:nth-child(4){animation-delay:.6s}
+.nr{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(24,48,62,.1)}
+.nrc{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.nrow{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:center}
+.nrow span{font-size:14px;font-weight:600;color:var(--muted)}
+.nrow div{height:34px;border-radius:9px;background:#E3ECF1;position:relative;overflow:hidden}
+.nrow i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;display:flex;align-items:center;padding-left:10px;color:#fff;font-weight:700;font-size:13.5px;white-space:nowrap;font-style:normal;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.nscale{display:flex;justify-content:space-between;margin-left:102px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.tz{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 6px 20px rgba(24,48,62,.08);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.tz pre{margin:0;width:100%;overflow-x:auto;background:#F4F8FA;border:1px dashed var(--line);border-radius:12px;padding:16px;font-family:var(--mono);font-size:14px;line-height:1.55;color:var(--ink);white-space:pre}
+.blocks{display:flex;flex-wrap:wrap;gap:6px;min-height:60px}
+.blocks i{width:56px;height:40px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;font-style:normal;animation:pin .4s both}
+.qbadge{display:inline-flex;font-size:13px;font-weight:700;color:var(--terra);background:#FCE8E1;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+@media (max-width:860px){.grades{grid-template-columns:1fr 1fr}.nscale{margin-left:0}.nrow{grid-template-columns:70px 1fr}}
+
+.solve a{color:var(--teal-dk,#3E7487);font-weight:600}
+.qbadge{display:inline-flex;font-size:13px;font-weight:700;color:var(--terra);background:#FCE8E1;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+
+&lt;/style&gt;
+&lt;style&gt;
+.formula{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--terra);background:#FFF4EF;border:2px dashed #F2B79F;border-radius:12px;padding:12px 16px;margin:6px 0 14px;text-align:center}
+.formula.small{font-size:20px;margin:0 0 12px}
+#wheel{transform-box:fill-box;transform-origin:center;animation:spin 2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sheet{background:var(--card);border-radius:16px;box-shadow:0 6px 20px rgba(24,48,62,.08);overflow:hidden;font-family:var(--mono)}
+.sh-h{background:var(--navy);color:#fff;padding:12px 16px;font-size:14px;font-weight:600}
+.sh-r{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:12px 16px 12px 46px;border-bottom:1px solid var(--line);font-size:14px;position:relative}
+.sh-r::before{content:attr(data-n);position:absolute;left:14px;top:11px;width:22px;height:22px;border-radius:50%;background:var(--amber);color:var(--ink);font-family:var(--display);font-weight:700;font-size:12px;display:grid;place-items:center}
+.sh-r span{color:var(--muted)}
+.sh-r[data-n=&quot;2&quot;],.sh-r[data-n=&quot;3&quot;]{background:#FFF6E0}
+.sh-note{padding:10px 16px;font-family:var(--sans);font-size:13px;color:var(--muted)}
+.cons{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cn{background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;box-shadow:0 4px 14px rgba(24,48,62,.07)}
+.cn .ci{font-size:28px}
+.cn b{font-size:14.5px;line-height:1.25}
+.cn span{font-family:var(--display);font-weight:700;font-size:20px;color:var(--terra)}
+.cn small{font-size:12.5px;color:var(--muted)}
+.budget{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(24,48,62,.1)}
+.bh{display:flex;justify-content:space-between;align-items:baseline}
+.bh span{font-family:var(--mono);font-weight:600;font-size:18px}
+.bgbar{height:20px;border-radius:10px;background:#E3ECF1;position:relative;overflow:hidden;margin-top:8px}
+.bgbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--green);transition:width .4s,background .3s}
+.bgbar em{position:absolute;right:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(45deg,#E04A3A 0 6px,#F08070 6px 12px);transition:width .4s}
+.ports{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:14px}
+.port{height:54px;border-radius:8px;background:#E7EEF2;border:2px solid #D3E0E7;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted)}
+.port.on{background:#DDF3E7;border-color:var(--green);color:#1D7A49}
+.port.off{background:#FCE5E1;border-color:var(--red);color:#B4291B}
+.port.na{opacity:.25}
+.pbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pbtn button{cursor:pointer;border:2px solid var(--line);background:#F6FAFC;border-radius:10px;padding:9px 14px;font-weight:600;font-size:14.5px;color:var(--ink)}
+.bmsg{margin-top:10px;font-size:15px;color:var(--muted);min-height:44px}
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+.calc&gt;*{min-width:0}
+.clist{background:var(--card);border-radius:18px;box-shadow:0 6px 20px rgba(24,48,62,.08);overflow:hidden}
+.crow{display:grid;grid-template-columns:34px 1fr auto auto;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.crow .ic{font-size:22px;text-align:center}
+.crow b{font-size:15px;display:block}
+.crow small{font-size:12.5px;color:var(--muted)}
+.crow .w{font-family:var(--mono);font-size:14px;color:var(--muted);min-width:64px;text-align:right}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:32px;height:32px;border-radius:8px;border:2px solid var(--line);background:#F6FAFC;cursor:pointer;font-size:18px;font-weight:700;color:var(--navy);line-height:1}
+.step output{font-family:var(--mono);font-weight:600;min-width:22px;text-align:center}
+.cside{position:sticky;top:70px;display:flex;flex-direction:column;gap:12px}
+.ctot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border-radius:14px;overflow:hidden}
+.ctot div{background:var(--navy);color:#fff;padding:14px;display:flex;flex-direction:column}
+.ctot span{font-size:12.5px;color:#A9C6D2}
+.ctot b{font-family:var(--mono);font-size:22px;color:var(--amber)}
+.stack{display:flex;height:42px;border-radius:10px;overflow:hidden;background:#E3ECF1}
+.stack i{height:100%;transition:width .4s;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;font-style:normal;white-space:nowrap;overflow:hidden}
+.cnote{font-size:15px;color:var(--muted);background:var(--card);border-radius:12px;padding:12px 14px}
+@media (max-width:1000px){.cons{grid-template-columns:repeat(2,1fr)}.calc{grid-template-columns:1fr}.cside{position:static}.ports{grid-template-columns:repeat(4,1fr)}.sh-r{grid-template-columns:1fr}}
+.chain .bar2 .res button{background:#F6FAFC;color:var(--ink);font-weight:600;padding:9px 16px;border-radius:999px;border:2px solid var(--line)}
+.chain .bar2 .res button[aria-pressed=&quot;true&quot;]{border-color:var(--teal);background:#DDF0F5;color:var(--navy)}
+.ctot b{font-size:20px}
+
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body data-lesson=&quot;3&quot;&gt;
+&lt;div class=&quot;top&quot;&gt;&lt;div class=&quot;in&quot;&gt;
+  &lt;div class=&quot;crs&quot;&gt;Резервне живлення об&#x27;єктів безпеки · &lt;b&gt;Урок 3 з 8&lt;/b&gt;&lt;/div&gt;
+  &lt;div class=&quot;prog&quot; aria-label=&quot;Урок 3 з 8&quot;&gt;&lt;i class=&quot;on&quot;&gt;&lt;/i&gt;&lt;i class=&quot;on&quot;&gt;&lt;/i&gt;&lt;i class=&quot;on&quot;&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+  &lt;button class=&quot;fs&quot; id=&quot;fsBtn&quot;&gt;⤢ На весь екран&lt;/button&gt;
+&lt;/div&gt;&lt;/div&gt;
+
+&lt;header class=&quot;hero&quot;&gt;
+  &lt;div class=&quot;stars&quot; id=&quot;stars&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;in&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;eyebrow&quot;&gt;Урок 3 · Скільки споживає система&lt;/p&gt;
+      &lt;h1&gt;Вночі камера їсть &lt;span&gt;більше&lt;/span&gt;, ніж удень&lt;/h1&gt;
+      &lt;p class=&quot;lead&quot;&gt;Перш ніж рахувати акумулятор, треба знати, скільки споживає вся система. Розберемося з ватами й амперами, навчимося читати паспорт обладнання і зберемо таблицю навантаження для складу.&lt;/p&gt;
+      &lt;div class=&quot;chips&quot;&gt;&lt;span&gt;⏱ 35 хвилин&lt;/span&gt;&lt;span&gt;📖 теорія&lt;/span&gt;&lt;span&gt;🧩 конструктор навантаження&lt;/span&gt;&lt;span&gt;🧮 2 задачі&lt;/span&gt;&lt;span&gt;❓ 2 питання&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;count&quot;&gt;
+      &lt;div class=&quot;lbl&quot;&gt;ІЧ-підсвітка вночі додає&lt;/div&gt;
+      &lt;div class=&quot;num&quot; id=&quot;heroNum&quot;&gt;0&lt;/div&gt;
+      &lt;div class=&quot;unit&quot;&gt;% споживання камери&lt;/div&gt;
+      &lt;div class=&quot;sub&quot;&gt;орієнтовно, точно — у паспорті&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;nav class=&quot;toc&quot; aria-label=&quot;Зміст уроку&quot;&gt;&lt;div class=&quot;in&quot;&gt;
+  &lt;a href=&quot;#t1&quot;&gt;1. Вати, ампери, вольти&lt;/a&gt;
+  &lt;a href=&quot;#t2&quot;&gt;2. Як читати паспорт&lt;/a&gt;
+  &lt;a href=&quot;#t3&quot;&gt;3. Хто скільки споживає&lt;/a&gt;
+  &lt;a href=&quot;#t4&quot;&gt;4. PoE і бюджет комутатора&lt;/a&gt;
+  &lt;a href=&quot;#t5&quot;&gt;5. Конструктор навантаження&lt;/a&gt;
+  &lt;a href=&quot;#t6&quot;&gt;6. Задачі&lt;/a&gt;
+  &lt;a href=&quot;#t7&quot;&gt;7. Перевір себе&lt;/a&gt;
+&lt;/div&gt;&lt;/nav&gt;
+
+&lt;section class=&quot;sec&quot; id=&quot;t1&quot;&gt;&lt;div class=&quot;in&quot;&gt;
+  &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Теорія · частина 1&lt;/p&gt;&lt;h2&gt;Вати, ампери, вольти — без страху&lt;/h2&gt;
+  &lt;p&gt;Три величини, з якими працюватимемо весь курс. Зручно уявити воду в трубі.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;theory&quot;&gt;
+    &lt;div class=&quot;tx&quot;&gt;
+      &lt;p&gt;&lt;b&gt;Напруга U, вольти (В)&lt;/b&gt; — це «тиск» у трубі. Для систем безпеки найчастіше 12 В або 24 В постійного струму, а для реєстратора і комутатора — 220 В змінного.&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;Струм I, ампери (А)&lt;/b&gt; — скільки «води» тече за секунду. Чим більше пристроїв, тим більший струм.&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;Потужність P, вати (Вт)&lt;/b&gt; — скільки енергії пристрій споживає щосекунди. Головна формула:&lt;/p&gt;
+      &lt;div class=&quot;formula&quot;&gt;P = U × I &amp;nbsp;&amp;nbsp;→&amp;nbsp;&amp;nbsp; I = P ÷ U&lt;/div&gt;
+      &lt;p&gt;Камера на 6 Вт від 12 В бере 6 ÷ 12 = &lt;b&gt;0,5 А&lt;/b&gt;. Та сама камера від PoE (близько 48 В) бере лише 0,125 А — напруга вища, струм менший, а потужність та сама.&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;Енергія, ват-години (Вт·год)&lt;/b&gt; — потужність × час. Камера 6 Вт за 10 годин витрачає 60 Вт·год. Саме ват-години «зберігає» акумулятор, і саме їх ми рахуватимемо в уроці 5.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;chain&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 520 330&quot; role=&quot;img&quot; aria-label=&quot;Аналогія з водою: напруга — тиск, струм — потік, потужність — робота&quot;&gt;
+        &lt;rect width=&quot;520&quot; height=&quot;330&quot; fill=&quot;#F6FAFC&quot;/&gt;
+        &lt;rect x=&quot;30&quot; y=&quot;40&quot; width=&quot;90&quot; height=&quot;170&quot; rx=&quot;10&quot; fill=&quot;#DDEEF4&quot; stroke=&quot;#5895A7&quot; stroke-width=&quot;3&quot;/&gt;
+        &lt;rect id=&quot;tankW&quot; x=&quot;33&quot; y=&quot;80&quot; width=&quot;84&quot; height=&quot;127&quot; rx=&quot;7&quot; fill=&quot;#5895A7&quot;/&gt;
+        &lt;text x=&quot;75&quot; y=&quot;232&quot; text-anchor=&quot;middle&quot; font-family=&quot;Rubik,Arial&quot; font-size=&quot;13&quot; font-weight=&quot;700&quot; fill=&quot;#18303E&quot;&gt;Напруга U&lt;/text&gt;
+        &lt;text x=&quot;75&quot; y=&quot;248&quot; text-anchor=&quot;middle&quot; font-family=&quot;IBM Plex Sans,Arial&quot; font-size=&quot;12&quot; fill=&quot;#557080&quot;&gt;«тиск», В&lt;/text&gt;
+        &lt;path d=&quot;M120 180 H300&quot; stroke=&quot;#9FB3BE&quot; stroke-width=&quot;22&quot; stroke-linecap=&quot;round&quot;/&gt;
+        &lt;path id=&quot;flowP&quot; d=&quot;M120 180 H300&quot; stroke=&quot;#5895A7&quot; stroke-width=&quot;12&quot; stroke-linecap=&quot;round&quot; class=&quot;flow&quot; style=&quot;stroke-dasharray:14 12&quot;/&gt;
+        &lt;text x=&quot;210&quot; y=&quot;222&quot; text-anchor=&quot;middle&quot; font-family=&quot;Rubik,Arial&quot; font-size=&quot;13&quot; font-weight=&quot;700&quot; fill=&quot;#18303E&quot;&gt;Струм I&lt;/text&gt;
+        &lt;text x=&quot;210&quot; y=&quot;238&quot; text-anchor=&quot;middle&quot; font-family=&quot;IBM Plex Sans,Arial&quot; font-size=&quot;12&quot; fill=&quot;#557080&quot;&gt;«потік», А&lt;/text&gt;
+        &lt;g transform=&quot;translate(360,180)&quot;&gt;&lt;g id=&quot;wheel&quot;&gt;&lt;circle r=&quot;52&quot; fill=&quot;#FFF3D6&quot; stroke=&quot;#F2B134&quot; stroke-width=&quot;4&quot;/&gt;&lt;path d=&quot;M0 -50 V50 M-50 0 H50 M-35 -35 L35 35 M35 -35 L-35 35&quot; stroke=&quot;#F2B134&quot; stroke-width=&quot;5&quot;/&gt;&lt;/g&gt;&lt;circle r=&quot;8&quot; fill=&quot;#9A6406&quot;/&gt;&lt;/g&gt;
+        &lt;text x=&quot;360&quot; y=&quot;262&quot; text-anchor=&quot;middle&quot; font-family=&quot;Rubik,Arial&quot; font-size=&quot;13&quot; font-weight=&quot;700&quot; fill=&quot;#18303E&quot;&gt;Потужність P&lt;/text&gt;
+        &lt;text x=&quot;360&quot; y=&quot;278&quot; text-anchor=&quot;middle&quot; font-family=&quot;IBM Plex Sans,Arial&quot; font-size=&quot;12&quot; fill=&quot;#557080&quot;&gt;«робота колеса», Вт&lt;/text&gt;
+        &lt;text id=&quot;pTxt&quot; x=&quot;260&quot; y=&quot;40&quot; text-anchor=&quot;middle&quot; font-family=&quot;IBM Plex Mono&quot; font-size=&quot;16&quot; font-weight=&quot;600&quot; fill=&quot;#DA532C&quot;&gt;12 В × 0,5 А = 6 Вт&lt;/text&gt;
+      &lt;/svg&gt;
+      &lt;div class=&quot;bar2&quot;&gt;&lt;div class=&quot;res&quot; role=&quot;group&quot; aria-label=&quot;Скільки камер&quot;&gt;
+        &lt;span class=&quot;t&quot;&gt;Камер на блоці 12 В:&lt;/span&gt;
+        &lt;button data-c=&quot;1&quot; aria-pressed=&quot;true&quot;&gt;1&lt;/button&gt;&lt;button data-c=&quot;2&quot; aria-pressed=&quot;false&quot;&gt;2&lt;/button&gt;&lt;button data-c=&quot;4&quot; aria-pressed=&quot;false&quot;&gt;4&lt;/button&gt;&lt;button data-c=&quot;8&quot; aria-pressed=&quot;false&quot;&gt;8&lt;/button&gt;
+      &lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;&lt;/section&gt;
+
+&lt;section class=&quot;sec alt&quot; id=&quot;t2&quot;&gt;&lt;div class=&quot;in&quot;&gt;
+  &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Теорія · частина 2&lt;/p&gt;&lt;h2&gt;Як читати паспорт пристрою&lt;/h2&gt;
+  &lt;p&gt;Споживання завжди беремо з паспорта (datasheet) конкретної моделі. Але в паспорті кілька цифр, і важливо взяти правильну.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;theory&quot;&gt;
+    &lt;div class=&quot;sheet&quot;&gt;
+      &lt;div class=&quot;sh-h&quot;&gt;Паспорт IP-камери · Живлення&lt;/div&gt;
+      &lt;div class=&quot;sh-r&quot; data-n=&quot;1&quot;&gt;&lt;span&gt;Живлення&lt;/span&gt;&lt;b&gt;12 В DC ± 25 %, PoE (802.3af, клас 3)&lt;/b&gt;&lt;/div&gt;
+      &lt;div class=&quot;sh-r&quot; data-n=&quot;2&quot;&gt;&lt;span&gt;Споживання&lt;/span&gt;&lt;b&gt;12 В: 0,4 А, макс. 5 Вт&lt;/b&gt;&lt;/div&gt;
+      &lt;div class=&quot;sh-r&quot; data-n=&quot;3&quot;&gt;&lt;span&gt;PoE&lt;/span&gt;&lt;b&gt;макс. 6,5 Вт&lt;/b&gt;&lt;/div&gt;
+      &lt;div class=&quot;sh-r&quot; data-n=&quot;4&quot;&gt;&lt;span&gt;ІЧ-підсвітка&lt;/span&gt;&lt;b&gt;до 40 м&lt;/b&gt;&lt;/div&gt;
+      &lt;div class=&quot;sh-r&quot; data-n=&quot;5&quot;&gt;&lt;span&gt;Робоча температура&lt;/span&gt;&lt;b&gt;−30 °C … +60 °C&lt;/b&gt;&lt;/div&gt;
+      &lt;p class=&quot;sh-note&quot;&gt;Приклад типової 4 Мп камери. Цифри орієнтовні.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tx&quot;&gt;
+      &lt;p&gt;&lt;b&gt;① Живлення&lt;/b&gt; — якою напругою можна живити: 12 В від блока або PoE від комутатора.&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;② і ③ Максимальне споживання&lt;/b&gt; — беремо саме «макс.». Це режим уночі, коли увімкнена ІЧ-підсвітка і працює аналітика. Зверніть увагу: від PoE камера споживає трохи більше — частина енергії втрачається на перетворення всередині.&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;④ ІЧ-підсвітка&lt;/b&gt; — чим далі світить, тим більше споживає вночі.&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;⑤ Температура&lt;/b&gt; — якщо у камери є обігрівач для морозу, у паспорті буде окрема цифра «з підігрівом». Взимку вона може бути більшою за все інше.&lt;/p&gt;
+      &lt;div class=&quot;info&quot;&gt;&lt;b&gt;Правило:&lt;/b&gt; рахуємо систему по максимальному споживанню, тобто нічному і зимовому. Якщо резерв витримає ніч, він витримає і день.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;&lt;/section&gt;
+
+&lt;section class=&quot;sec&quot; id=&quot;t3&quot;&gt;&lt;div class=&quot;in&quot;&gt;
+  &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Теорія · частина 3&lt;/p&gt;&lt;h2&gt;Хто скільки споживає&lt;/h2&gt;
+  &lt;p&gt;Типові цифри, щоб розуміти масштаб. Для реального проєкту завжди дивіться паспорт конкретної моделі.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;cons&quot;&gt;
+    &lt;div class=&quot;cn&quot;&gt;&lt;div class=&quot;ci&quot;&gt;📷&lt;/div&gt;&lt;b&gt;IP-камера 2–4 Мп&lt;/b&gt;&lt;span&gt;4–7 Вт&lt;/span&gt;&lt;small&gt;вночі з ІЧ більше, ніж удень&lt;/small&gt;&lt;/div&gt;
+    &lt;div class=&quot;cn&quot;&gt;&lt;div class=&quot;ci&quot;&gt;🎯&lt;/div&gt;&lt;b&gt;Поворотна PTZ-камера&lt;/b&gt;&lt;span&gt;15–40 Вт&lt;/span&gt;&lt;small&gt;з обігрівачем узимку — ще більше&lt;/small&gt;&lt;/div&gt;
+    &lt;div class=&quot;cn&quot;&gt;&lt;div class=&quot;ci&quot;&gt;💾&lt;/div&gt;&lt;b&gt;Реєстратор 8–16 каналів&lt;/b&gt;&lt;span&gt;8–15 Вт&lt;/span&gt;&lt;small&gt;без дисків&lt;/small&gt;&lt;/div&gt;
+    &lt;div class=&quot;cn&quot;&gt;&lt;div class=&quot;ci&quot;&gt;🗄&lt;/div&gt;&lt;b&gt;Жорсткий диск&lt;/b&gt;&lt;span&gt;5–8 Вт&lt;/span&gt;&lt;small&gt;на кожен диск у реєстраторі&lt;/small&gt;&lt;/div&gt;
+    &lt;div class=&quot;cn&quot;&gt;&lt;div class=&quot;ci&quot;&gt;🔀&lt;/div&gt;&lt;b&gt;PoE-комутатор&lt;/b&gt;&lt;span&gt;5–10 Вт&lt;/span&gt;&lt;small&gt;власне споживання, без камер&lt;/small&gt;&lt;/div&gt;
+    &lt;div class=&quot;cn&quot;&gt;&lt;div class=&quot;ci&quot;&gt;📡&lt;/div&gt;&lt;b&gt;Роутер&lt;/b&gt;&lt;span&gt;5–12 Вт&lt;/span&gt;&lt;small&gt;без нього немає віддаленого доступу&lt;/small&gt;&lt;/div&gt;
+    &lt;div class=&quot;cn&quot;&gt;&lt;div class=&quot;ci&quot;&gt;🔒&lt;/div&gt;&lt;b&gt;Електромагнітний замок&lt;/b&gt;&lt;span&gt;5–6 Вт&lt;/span&gt;&lt;small&gt;споживає весь час, поки двері замкнені&lt;/small&gt;&lt;/div&gt;
+    &lt;div class=&quot;cn&quot;&gt;&lt;div class=&quot;ci&quot;&gt;🎛&lt;/div&gt;&lt;b&gt;Контролер доступу + зчитувач&lt;/b&gt;&lt;span&gt;2–4 Вт&lt;/span&gt;&lt;small&gt;&lt;/small&gt;&lt;/div&gt;
+    &lt;div class=&quot;cn&quot;&gt;&lt;div class=&quot;ci&quot;&gt;🚨&lt;/div&gt;&lt;b&gt;Охоронний прилад + датчики&lt;/b&gt;&lt;span&gt;2–5 Вт&lt;/span&gt;&lt;small&gt;у черговому режимі&lt;/small&gt;&lt;/div&gt;
+    &lt;div class=&quot;cn&quot;&gt;&lt;div class=&quot;ci&quot;&gt;📢&lt;/div&gt;&lt;b&gt;Сирена&lt;/b&gt;&lt;span&gt;5–15 Вт&lt;/span&gt;&lt;small&gt;лише під час тривоги&lt;/small&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;&lt;/section&gt;
+
+&lt;section class=&quot;sec alt&quot; id=&quot;t4&quot;&gt;&lt;div class=&quot;in&quot;&gt;
+  &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Теорія · частина 4&lt;/p&gt;&lt;h2&gt;PoE і бюджет комутатора&lt;/h2&gt;
+  &lt;p&gt;PoE-комутатор живить камери по мережевому кабелю. У нього є &lt;b&gt;PoE-бюджет&lt;/b&gt; — скільки ват він може віддати на всі порти разом. Це не те саме, що «ват на порт».&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;theory&quot;&gt;
+    &lt;div class=&quot;tx&quot;&gt;
+      &lt;p&gt;&lt;b&gt;Стандарти PoE&lt;/b&gt; визначають, скільки може отримати один пристрій:&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;b&gt;802.3af (PoE)&lt;/b&gt; — до 15,4 Вт на порт. Вистачає для більшості камер.&lt;/li&gt;
+        &lt;li&gt;&lt;b&gt;802.3at (PoE+)&lt;/b&gt; — до 30 Вт. Для PTZ-камер і камер з потужною підсвіткою.&lt;/li&gt;
+        &lt;li&gt;&lt;b&gt;802.3bt (PoE++)&lt;/b&gt; — 60–90 Вт. Для потужних PTZ з обігрівом.&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p&gt;&lt;b&gt;Бюджет&lt;/b&gt; — загальна межа. Комутатор на 8 портів із бюджетом 60 Вт не живитиме 8 камер по 10 Вт: 80 Вт більше за 60 Вт, і частина портів просто вимкнеться.&lt;/p&gt;
+      &lt;p&gt;І головне для резерву: &lt;b&gt;комутатор теж треба резервувати&lt;/b&gt;. Його споживання = власне + все, що він віддає камерам.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;budget&quot;&gt;
+      &lt;div class=&quot;bh&quot;&gt;&lt;b&gt;Бюджет комутатора&lt;/b&gt;&lt;span id=&quot;bgTxt&quot;&gt;0 / 60 Вт&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;bgbar&quot;&gt;&lt;i id=&quot;bgFill&quot;&gt;&lt;/i&gt;&lt;em id=&quot;bgOver&quot;&gt;&lt;/em&gt;&lt;/div&gt;
+      &lt;div class=&quot;ports&quot; id=&quot;ports&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;res&quot; role=&quot;group&quot; aria-label=&quot;Комутатор&quot; style=&quot;margin-top:12px&quot;&gt;
+        &lt;span class=&quot;t&quot;&gt;Комутатор:&lt;/span&gt;
+        &lt;button data-b=&quot;45&quot; aria-pressed=&quot;false&quot;&gt;4 порти · 45 Вт&lt;/button&gt;
+        &lt;button data-b=&quot;60&quot; aria-pressed=&quot;true&quot;&gt;8 портів · 60 Вт&lt;/button&gt;
+        &lt;button data-b=&quot;110&quot; aria-pressed=&quot;false&quot;&gt;8 портів · 110 Вт&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;pbtn&quot;&gt;&lt;button id=&quot;addCam&quot;&gt;＋ камера 6,5 Вт&lt;/button&gt;&lt;button id=&quot;addPtz&quot;&gt;＋ PTZ 25 Вт&lt;/button&gt;&lt;button id=&quot;clrP&quot;&gt;Очистити&lt;/button&gt;&lt;/div&gt;
+      &lt;p class=&quot;bmsg&quot; id=&quot;bMsg&quot;&gt;Додайте камери і подивіться, коли бюджет закінчиться.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;eq&quot; style=&quot;margin-top:20px&quot;&gt;&lt;div class=&quot;h&quot;&gt;PoE-комутатори на viatec.ua&lt;/div&gt;&lt;ul&gt;
+    &lt;li&gt;&lt;a href=&quot;https://viatec.ua/product/DS-3E0105P-E-M-c&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;b&gt;Hikvision DS-3E0105P-E/M(C)&lt;/b&gt;&lt;span&gt;4 порти PoE, бюджет 45 Вт&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;https://viatec.ua/product/DS-3E0106HP-E&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;b&gt;Hikvision DS-3E0106HP-E&lt;/b&gt;&lt;span&gt;4 порти PoE, бюджет 60 Вт&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;https://viatec.ua/product/DH-CS4010-8ET2GT-60&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;b&gt;Dahua DH-CS4010-8ET2GT-60&lt;/b&gt;&lt;span&gt;8 портів PoE, бюджет 60 Вт&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;https://viatec.ua/product/DH-CS4010-8ET2GT-110&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;b&gt;Dahua DH-CS4010-8ET2GT-110&lt;/b&gt;&lt;span&gt;8 портів PoE, бюджет 110 Вт&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/section&gt;
+
+&lt;section class=&quot;sec&quot; id=&quot;t5&quot;&gt;&lt;div class=&quot;in&quot;&gt;
+  &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Інтерактив&lt;/p&gt;&lt;h2&gt;Конструктор навантаження&lt;/h2&gt;
+  &lt;p&gt;Зберіть систему складу кнопками «+» і «−». Перемикайте день, ніч і тривогу — і дивіться, як змінюється споживання. Цю таблицю ми використаємо в уроці 5 для розрахунку акумулятора.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;calc&quot;&gt;
+    &lt;div class=&quot;clist&quot; id=&quot;clist&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;cside&quot;&gt;
+      &lt;div class=&quot;res mode&quot; role=&quot;group&quot; aria-label=&quot;Режим&quot;&gt;
+        &lt;button data-m=&quot;day&quot; aria-pressed=&quot;false&quot;&gt;☀ День&lt;/button&gt;
+        &lt;button data-m=&quot;night&quot; aria-pressed=&quot;true&quot;&gt;🌙 Ніч&lt;/button&gt;
+        &lt;button data-m=&quot;alarm&quot; aria-pressed=&quot;false&quot;&gt;🚨 Тривога&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;ctot&quot;&gt;
+        &lt;div&gt;&lt;span&gt;Разом&lt;/span&gt;&lt;b id=&quot;cW&quot;&gt;0 Вт&lt;/b&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;span&gt;Струм на 12 В&lt;/span&gt;&lt;b id=&quot;cA&quot;&gt;0 А&lt;/b&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;span&gt;За 8 годин&lt;/span&gt;&lt;b id=&quot;cWh&quot;&gt;0 Вт·год&lt;/b&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;stack&quot; id=&quot;stack&quot;&gt;&lt;/div&gt;
+      &lt;p class=&quot;cnote&quot; id=&quot;cNote&quot;&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;&lt;/section&gt;
+
+&lt;section class=&quot;sec alt&quot; id=&quot;t6&quot;&gt;&lt;div class=&quot;in&quot;&gt;
+  &lt;div class=&quot;task&quot;&gt;
+    &lt;div&gt;
+      &lt;span class=&quot;badge&quot;&gt;🧮 Міні-задача 1&lt;/span&gt;
+      &lt;h3&gt;Скільки споживає система вночі?&lt;/h3&gt;
+      &lt;p class=&quot;q&quot;&gt;На складі &lt;b&gt;6 камер&lt;/b&gt; по &lt;b&gt;6 Вт&lt;/b&gt; уночі, &lt;b&gt;реєстратор 12 Вт&lt;/b&gt; і в ньому &lt;b&gt;2 жорсткі диски&lt;/b&gt; по &lt;b&gt;6 Вт&lt;/b&gt;. Яка загальна потужність уночі?&lt;/p&gt;
+      &lt;div class=&quot;ans&quot;&gt;&lt;input id=&quot;aIn&quot; type=&quot;number&quot; step=&quot;1&quot; inputmode=&quot;decimal&quot; placeholder=&quot;?&quot; aria-label=&quot;Потужність у ватах&quot;&gt;&lt;span class=&quot;u&quot;&gt;Вт&lt;/span&gt;&lt;button class=&quot;chk&quot; id=&quot;aChk&quot;&gt;Перевірити&lt;/button&gt;&lt;/div&gt;
+      &lt;div class=&quot;tries&quot; id=&quot;aTries&quot;&gt;&lt;span&gt;Спроби:&lt;/span&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+      &lt;div class=&quot;fb&quot; id=&quot;aFb&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;solve&quot;&gt;&lt;div class=&quot;lab&quot;&gt;Розв&#x27;язок з&#x27;явиться тут&lt;/div&gt;
+      &lt;div class=&quot;sb&quot;&gt;
+        &lt;div class=&quot;ln&quot;&gt;&lt;span&gt;Камери&lt;/span&gt;&lt;div&gt;&lt;i id=&quot;a1&quot; style=&quot;width:0;background:var(--teal)&quot;&gt;6 × 6 = 36 Вт&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;ln&quot;&gt;&lt;span&gt;Реєстратор&lt;/span&gt;&lt;div&gt;&lt;i id=&quot;a2&quot; style=&quot;width:0;background:var(--violet)&quot;&gt;12 Вт&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;ln&quot;&gt;&lt;span&gt;Диски&lt;/span&gt;&lt;div&gt;&lt;i id=&quot;a3&quot; style=&quot;width:0;background:var(--amber)&quot;&gt;2 × 6 = 12 Вт&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;ln&quot;&gt;&lt;span&gt;Разом&lt;/span&gt;&lt;div&gt;&lt;i id=&quot;a4&quot; style=&quot;width:0;background:var(--terra)&quot;&gt;60 Вт&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;&lt;div class=&quot;res2&quot; id=&quot;aRes&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;task&quot; style=&quot;margin-top:22px&quot;&gt;
+    &lt;div&gt;
+      &lt;span class=&quot;badge&quot;&gt;🧮 Міні-задача 2&lt;/span&gt;
+      &lt;h3&gt;Який струм на 12 В?&lt;/h3&gt;
+      &lt;p class=&quot;q&quot;&gt;Система з першої задачі — &lt;b&gt;60 Вт&lt;/b&gt; — живиться від акумулятора &lt;b&gt;12 В&lt;/b&gt; через інвертор. Який струм бере навантаження з акумулятора (без урахування втрат)?&lt;/p&gt;
+      &lt;div class=&quot;ans&quot;&gt;&lt;input id=&quot;bIn&quot; type=&quot;number&quot; step=&quot;0.1&quot; inputmode=&quot;decimal&quot; placeholder=&quot;?&quot; aria-label=&quot;Струм в амперах&quot;&gt;&lt;span class=&quot;u&quot;&gt;А&lt;/span&gt;&lt;button class=&quot;chk&quot; id=&quot;bChk&quot;&gt;Перевірити&lt;/button&gt;&lt;/div&gt;
+      &lt;div class=&quot;tries&quot; id=&quot;bTries&quot;&gt;&lt;span&gt;Спроби:&lt;/span&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+      &lt;div class=&quot;fb&quot; id=&quot;bFb&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;solve&quot;&gt;&lt;div class=&quot;lab&quot;&gt;Розв&#x27;язок з&#x27;явиться тут&lt;/div&gt;
+      &lt;div class=&quot;formula small&quot; id=&quot;bF&quot;&gt;I = P ÷ U&lt;/div&gt;
+      &lt;div class=&quot;res2&quot; id=&quot;bRes&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;&lt;/section&gt;
+
+&lt;section class=&quot;sec&quot; id=&quot;t7&quot;&gt;&lt;div class=&quot;in&quot;&gt;
+  &lt;div class=&quot;quiz&quot;&gt;&lt;span class=&quot;qbadge&quot;&gt;❓ Питання 1&lt;/span&gt;
+    &lt;h3&gt;Чому споживання системи рахують за нічним режимом?&lt;/h3&gt;
+    &lt;div class=&quot;opts&quot; id=&quot;opts1&quot;&gt;
+      &lt;button data-ok=&quot;0&quot;&gt;Бо вночі частіше вимикають світло&lt;/button&gt;
+      &lt;button data-ok=&quot;1&quot;&gt;Бо вночі вмикається ІЧ-підсвітка камер і споживання максимальне&lt;/button&gt;
+      &lt;button data-ok=&quot;0&quot;&gt;Бо вночі реєстратор записує більше&lt;/button&gt;
+      &lt;button data-ok=&quot;0&quot;&gt;Бо вночі холодніше&lt;/button&gt;
+    &lt;/div&gt;&lt;div class=&quot;fb&quot; id=&quot;q1Fb&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;quiz&quot; style=&quot;margin-top:18px&quot;&gt;&lt;span class=&quot;qbadge&quot;&gt;❓ Питання 2&lt;/span&gt;
+    &lt;h3&gt;Комутатор має 8 портів PoE і бюджет 60 Вт. Чи можна підключити 8 камер по 10 Вт?&lt;/h3&gt;
+    &lt;div class=&quot;opts&quot; id=&quot;opts2&quot;&gt;
+      &lt;button data-ok=&quot;0&quot;&gt;Так, портів якраз 8&lt;/button&gt;
+      &lt;button data-ok=&quot;1&quot;&gt;Ні: 8 × 10 = 80 Вт, це більше за бюджет 60 Вт&lt;/button&gt;
+      &lt;button data-ok=&quot;0&quot;&gt;Так, якщо камери 802.3af&lt;/button&gt;
+      &lt;button data-ok=&quot;0&quot;&gt;Ні, бо PoE не працює з 8 камерами&lt;/button&gt;
+    &lt;/div&gt;&lt;div class=&quot;fb&quot; id=&quot;q2Fb&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/section&gt;
+
+&lt;section class=&quot;sec alt&quot;&gt;&lt;div class=&quot;in&quot;&gt;
+  &lt;div class=&quot;rem&quot;&gt;&lt;h2&gt;Запам&#x27;ятай&lt;/h2&gt;&lt;ul&gt;
+    &lt;li&gt;P = U × I. Струм рахуємо як I = P ÷ U.&lt;/li&gt;
+    &lt;li&gt;Енергія — це потужність × час, у ват-годинах. Її і зберігає акумулятор.&lt;/li&gt;
+    &lt;li&gt;Споживання беремо з паспорта: максимальне, нічне з ІЧ-підсвіткою і зимове з обігрівом.&lt;/li&gt;
+    &lt;li&gt;У PoE-комутатора є загальний бюджет. Сума споживання камер не має його перевищувати, бажано із запасом.&lt;/li&gt;
+    &lt;li&gt;Резервувати треба все, без чого система не працює: камери, реєстратор з дисками, комутатор, роутер.&lt;/li&gt;
+  &lt;/ul&gt;&lt;/div&gt;
+  &lt;div class=&quot;next&quot;&gt;&lt;svg width=&quot;42&quot; height=&quot;42&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#5895A7&quot; stroke-width=&quot;2&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/&gt;&lt;path d=&quot;M10 8l4 4-4 4&quot;/&gt;&lt;/svg&gt;
+  &lt;div&gt;&lt;b&gt;Далі — урок 4: Акумулятори&lt;/b&gt;&lt;br&gt;&lt;span&gt;AGM, GEL і LiFePO₄: скільки енергії вони реально віддають і як поводяться на морозі.&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/section&gt;
+
+&lt;script&gt;
+/* Спільні функції уроків: повний екран, зорі, задачі з 3 спробами, питання. */
+window.RZ=(function(){
+  var R=matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches;
+  function $(id){return document.getElementById(id)}
+  function init(){
+    var fs=$(&#x27;fsBtn&#x27;);if(fs)fs.onclick=function(){var d=document;if(!d.fullscreenElement){(d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen||function(){}).call(d.documentElement)}else{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}};
+    var st=$(&#x27;stars&#x27;);if(st)for(var i=0;i&lt;70;i++){var s=document.createElement(&#x27;i&#x27;);s.style.left=Math.random()*100+&#x27;%&#x27;;s.style.top=Math.random()*100+&#x27;%&#x27;;s.style.animationDelay=(Math.random()*3)+&#x27;s&#x27;;st.appendChild(s)}
+  }
+  function count(id,to,dec){var el=$(id);if(!el)return;var f=function(v){return dec?v.toFixed(dec).replace(&#x27;.&#x27;,&#x27;,&#x27;):String(Math.round(v))};if(R){el.textContent=f(to);return}var t0=null;function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1800);el.textContent=f(to*k);if(k&lt;1)requestAnimationFrame(step)}setTimeout(function(){requestAnimationFrame(step)},400)}
+  /* p — префікс id: pIn, pChk, pTries, pFb */
+  function task(p,ans,h,reveal,tol){tol=tol==null?0.051:tol;var tr=0,dn=false;var dots=[].slice.call(document.querySelectorAll(&#x27;#&#x27;+p+&#x27;Tries i&#x27;));
+    function fb(c,t){var f=$(p+&#x27;Fb&#x27;);f.className=&#x27;fb show &#x27;+c;f.innerHTML=t}
+    function fin(){dn=true;reveal();$(p+&#x27;Chk&#x27;).disabled=true;$(p+&#x27;In&#x27;).disabled=true}
+    $(p+&#x27;Chk&#x27;).onclick=function(){if(dn)return;var v=parseFloat(String($(p+&#x27;In&#x27;).value).replace(&#x27;,&#x27;,&#x27;.&#x27;));if(isNaN(v)){fb(&#x27;bad&#x27;,&#x27;Введіть число.&#x27;);return}
+      if(Math.abs(v-ans)&lt;=tol){fb(&#x27;ok&#x27;,h.ok);fin();return}
+      tr++;dots.forEach(function(d,i){d.classList.toggle(&#x27;used&#x27;,i&lt;tr)});
+      if(tr===1)fb(&#x27;bad&#x27;,h.h1);else if(tr===2)fb(&#x27;bad&#x27;,h.h2);else{fb(&#x27;rev&#x27;,&#x27;Подивіться розв\&#x27;язок праворуч.&#x27;);fin()}};
+    $(p+&#x27;In&#x27;).addEventListener(&#x27;keydown&#x27;,function(e){if(e.key===&#x27;Enter&#x27;)$(p+&#x27;Chk&#x27;).click()})}
+  function quiz(id,fid,okT,noT){var d=false;document.querySelectorAll(&#x27;#&#x27;+id+&#x27; button&#x27;).forEach(function(b){b.onclick=function(){if(d)return;var ok=b.dataset.ok===&#x27;1&#x27;;b.classList.add(ok?&#x27;ok&#x27;:&#x27;no&#x27;);var f=$(fid);f.className=&#x27;fb show &#x27;+(ok?&#x27;ok&#x27;:&#x27;bad&#x27;);f.innerHTML=ok?okT:noT;if(ok)d=true}})}
+  function bars(list,delay){list.forEach(function(x,i){setTimeout(function(){var e=$(x[0]);e.style.width=x[1];if(x[2])e.textContent=x[2]},i*(delay||350))})}
+  function onView(el,fn){if(!(&#x27;IntersectionObserver&#x27; in window)){fn();return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){fn();io.disconnect()}},{threshold:.3});io.observe(el)}
+  init();
+  return {R:R,$:$,count:count,task:task,quiz:quiz,bars:bars,onView:onView};
+})();
+
+&lt;/script&gt;
+&lt;script&gt;
+const {$,R}=RZ;RZ.count(&#x27;heroNum&#x27;,40);
+/* water */
+document.querySelectorAll(&#x27;#t1 .res button&#x27;).forEach(b=&gt;b.onclick=()=&gt;{const c=+b.dataset.c;document.querySelectorAll(&#x27;#t1 .res button&#x27;).forEach(x=&gt;x.setAttribute(&#x27;aria-pressed&#x27;,x===b));
+  const I=(0.5*c);$(&#x27;pTxt&#x27;).textContent=&#x27;12 В × &#x27;+String(I).replace(&#x27;.&#x27;,&#x27;,&#x27;)+&#x27; А = &#x27;+(6*c)+&#x27; Вт&#x27;;
+  $(&#x27;flowP&#x27;).setAttribute(&#x27;stroke-width&#x27;,Math.min(20,6+c*1.8));$(&#x27;flowP&#x27;).style.animationDuration=(1.2/Math.sqrt(c))+&#x27;s&#x27;;$(&#x27;wheel&#x27;).style.animationDuration=(2/Math.sqrt(c))+&#x27;s&#x27;});
+/* budget */
+let budget=60,ports=[];const nP=()=&gt;budget===45?4:8;
+function bdraw(){const n=nP();let used=0,html=&#x27;&#x27;;for(let i=0;i&lt;8;i++){const d=ports[i];let cls=&#x27;port&#x27;,t=&#x27;вільний&#x27;;
+  if(i&gt;=n){cls+=&#x27; na&#x27;;t=&#x27;—&#x27;}else if(d){if(used+d&lt;=budget){used+=d;cls+=&#x27; on&#x27;;t=d+&#x27; Вт&#x27;}else{cls+=&#x27; off&#x27;;t=&#x27;вимк.&#x27;}}
+  html+=&#x27;&lt;div class=&quot;&#x27;+cls+&#x27;&quot;&gt;&lt;span&gt;порт &#x27;+(i+1)+&#x27;&lt;/span&gt;&lt;span&gt;&#x27;+t+&#x27;&lt;/span&gt;&lt;/div&gt;&#x27;}
+  $(&#x27;ports&#x27;).innerHTML=html;const want=ports.slice(0,n).reduce((a,b)=&gt;a+(b||0),0);
+  $(&#x27;bgTxt&#x27;).textContent=want+&#x27; / &#x27;+budget+&#x27; Вт&#x27;;$(&#x27;bgFill&#x27;).style.width=Math.min(100,want/budget*100)+&#x27;%&#x27;;$(&#x27;bgFill&#x27;).style.background=want&gt;budget?&#x27;var(--red)&#x27;:want&gt;budget*.8?&#x27;var(--amber)&#x27;:&#x27;var(--green)&#x27;;
+  $(&#x27;bgOver&#x27;).style.width=want&gt;budget?Math.min(40,(want-budget)/budget*100)+&#x27;%&#x27;:&#x27;0&#x27;;
+  $(&#x27;bMsg&#x27;).innerHTML=want===0?&#x27;Додайте камери і подивіться, коли бюджет закінчиться.&#x27;:want&gt;budget?&#x27;&lt;b style=&quot;color:#B4291B&quot;&gt;Бюджет перевищено на &#x27;+(want-budget)+&#x27; Вт.&lt;/b&gt; Частина портів вимкнеться. Потрібен комутатор з більшим бюджетом.&#x27;:want&gt;budget*.8?&#x27;&lt;b style=&quot;color:#9A6406&quot;&gt;Працює, але запасу майже немає.&lt;/b&gt; Бажано лишати 20 % бюджету вільним.&#x27;:&#x27;&lt;b style=&quot;color:#1D7A49&quot;&gt;Усе працює.&lt;/b&gt; Запас бюджету: &#x27;+(budget-want)+&#x27; Вт.&#x27;}
+function addP(w){const n=nP();const i=ports.slice(0,n).findIndex(x=&gt;!x);if(i&lt;0&amp;&amp;ports.filter(Boolean).length&gt;=n){$(&#x27;bMsg&#x27;).textContent=&#x27;Вільних портів немає.&#x27;;return}ports[i&lt;0?ports.length:i]=w;bdraw()}
+$(&#x27;addCam&#x27;).onclick=()=&gt;addP(6.5);$(&#x27;addPtz&#x27;).onclick=()=&gt;addP(25);$(&#x27;clrP&#x27;).onclick=()=&gt;{ports=[];bdraw()};
+document.querySelectorAll(&#x27;#t4 .res button&#x27;).forEach(b=&gt;b.onclick=()=&gt;{budget=+b.dataset.b;document.querySelectorAll(&#x27;#t4 .res button&#x27;).forEach(x=&gt;x.setAttribute(&#x27;aria-pressed&#x27;,x===b));bdraw()});
+bdraw();
+/* calculator */
+const D=[
+ {k:&#x27;cam&#x27;,ic:&#x27;📷&#x27;,t:&#x27;IP-камера 4 Мп&#x27;,s:&#x27;удень 4 Вт, уночі 6 Вт&#x27;,d:4,n:6,a:6,c:&#x27;#5895A7&#x27;,q:6},
+ {k:&#x27;ptz&#x27;,ic:&#x27;🎯&#x27;,t:&#x27;PTZ-камера&#x27;,s:&#x27;удень 18 Вт, уночі 25 Вт&#x27;,d:18,n:25,a:25,c:&#x27;#3E7487&#x27;,q:0},
+ {k:&#x27;nvr&#x27;,ic:&#x27;💾&#x27;,t:&#x27;Реєстратор 8 каналів&#x27;,s:&#x27;12 Вт&#x27;,d:12,n:12,a:12,c:&#x27;#7A5AE0&#x27;,q:1},
+ {k:&#x27;hdd&#x27;,ic:&#x27;🗄&#x27;,t:&#x27;Жорсткий диск&#x27;,s:&#x27;6 Вт&#x27;,d:6,n:6,a:6,c:&#x27;#9C84EC&#x27;,q:2},
+ {k:&#x27;sw&#x27;,ic:&#x27;🔀&#x27;,t:&#x27;PoE-комутатор (власне)&#x27;,s:&#x27;6 Вт&#x27;,d:6,n:6,a:6,c:&#x27;#2B4A5C&#x27;,q:1},
+ {k:&#x27;rt&#x27;,ic:&#x27;📡&#x27;,t:&#x27;Роутер&#x27;,s:&#x27;8 Вт&#x27;,d:8,n:8,a:8,c:&#x27;#55707F&#x27;,q:1},
+ {k:&#x27;lock&#x27;,ic:&#x27;🔒&#x27;,t:&#x27;Електромагнітний замок&#x27;,s:&#x27;6 Вт&#x27;,d:6,n:6,a:6,c:&#x27;#2FB36D&#x27;,q:2},
+ {k:&#x27;acc&#x27;,ic:&#x27;🎛&#x27;,t:&#x27;Контролер + зчитувач&#x27;,s:&#x27;3 Вт&#x27;,d:3,n:3,a:3,c:&#x27;#64C98F&#x27;,q:1},
+ {k:&#x27;al&#x27;,ic:&#x27;🚨&#x27;,t:&#x27;Охоронний прилад + датчики&#x27;,s:&#x27;4 Вт&#x27;,d:4,n:4,a:4,c:&#x27;#F2B134&#x27;,q:1},
+ {k:&#x27;sir&#x27;,ic:&#x27;📢&#x27;,t:&#x27;Сирена&#x27;,s:&#x27;0 Вт, у тривозі 12 Вт&#x27;,d:0,n:0,a:12,c:&#x27;#DA532C&#x27;,q:1}];
+let mode=&#x27;night&#x27;;
+$(&#x27;clist&#x27;).innerHTML=D.map((x,i)=&gt;&#x27;&lt;div class=&quot;crow&quot;&gt;&lt;span class=&quot;ic&quot;&gt;&#x27;+x.ic+&#x27;&lt;/span&gt;&lt;span&gt;&lt;b&gt;&#x27;+x.t+&#x27;&lt;/b&gt;&lt;small&gt;&#x27;+x.s+&#x27;&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;w&quot; id=&quot;w&#x27;+i+&#x27;&quot;&gt;&lt;/span&gt;&lt;span class=&quot;step&quot;&gt;&lt;button data-i=&quot;&#x27;+i+&#x27;&quot; data-d=&quot;-1&quot; aria-label=&quot;Менше&quot;&gt;−&lt;/button&gt;&lt;output id=&quot;q&#x27;+i+&#x27;&quot;&gt;&#x27;+x.q+&#x27;&lt;/output&gt;&lt;button data-i=&quot;&#x27;+i+&#x27;&quot; data-d=&quot;1&quot; aria-label=&quot;Більше&quot;&gt;+&lt;/button&gt;&lt;/span&gt;&lt;/div&gt;&#x27;).join(&#x27;&#x27;);
+$(&#x27;clist&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{const b=e.target.closest(&#x27;button&#x27;);if(!b)return;const x=D[+b.dataset.i];x.q=Math.max(0,Math.min(32,x.q+ +b.dataset.d));calc()});
+document.querySelectorAll(&#x27;.mode button&#x27;).forEach(b=&gt;b.onclick=()=&gt;{mode=b.dataset.m;document.querySelectorAll(&#x27;.mode button&#x27;).forEach(x=&gt;x.setAttribute(&#x27;aria-pressed&#x27;,x===b));calc()});
+function calc(){let tot=0;const parts=[];D.forEach((x,i)=&gt;{const p=x[mode===&#x27;day&#x27;?&#x27;d&#x27;:mode===&#x27;night&#x27;?&#x27;n&#x27;:&#x27;a&#x27;]*x.q;tot+=p;$(&#x27;q&#x27;+i).textContent=x.q;$(&#x27;w&#x27;+i).textContent=p?p+&#x27; Вт&#x27;:&#x27;—&#x27;;if(p)parts.push([x,p])});
+  $(&#x27;cW&#x27;).textContent=tot+&#x27; Вт&#x27;;$(&#x27;cA&#x27;).textContent=(tot/12).toFixed(1).replace(&#x27;.&#x27;,&#x27;,&#x27;)+&#x27; А&#x27;;$(&#x27;cWh&#x27;).textContent=tot*8+&#x27; Вт·год&#x27;;
+  $(&#x27;stack&#x27;).innerHTML=parts.map(([x,p])=&gt;&#x27;&lt;i style=&quot;width:&#x27;+(p/tot*100)+&#x27;%;background:&#x27;+x.c+&#x27;&quot; title=&quot;&#x27;+x.t+&#x27;: &#x27;+p+&#x27; Вт&quot;&gt;&#x27;+(p/tot&gt;.09?x.ic+&#x27; &#x27;+p:&#x27;&#x27;)+&#x27;&lt;/i&gt;&#x27;).join(&#x27;&#x27;);
+  const cam=D[0].q*D[0][mode===&#x27;day&#x27;?&#x27;d&#x27;:mode===&#x27;night&#x27;?&#x27;n&#x27;:&#x27;a&#x27;]+D[1].q*D[1][mode===&#x27;day&#x27;?&#x27;d&#x27;:mode===&#x27;night&#x27;?&#x27;n&#x27;:&#x27;a&#x27;];
+  $(&#x27;cNote&#x27;).innerHTML=mode===&#x27;day&#x27;?&#x27;Удень ІЧ-підсвітка вимкнена. Але резерв рахуємо за ніччю — перемкніть на «Ніч».&#x27;:mode===&#x27;night&#x27;?&#x27;Уночі камери споживають &#x27;+cam+&#x27; Вт — це &#x27;+(tot?Math.round(cam/tot*100):0)+&#x27; % усієї системи. Саме це значення беремо для розрахунку.&#x27;:&#x27;Під час тривоги вмикається сирена. Для охоронної і пожежної сигналізації цей режим рахують окремо, як у нормі «24 + 3» з уроку 2.&#x27;}
+calc();
+/* tasks */
+RZ.task(&#x27;a&#x27;,60,{ok:&#x27;✅ Правильно! 36 + 12 + 12 = 60 Вт.&#x27;,h1:&#x27;Не зовсім. Не забудьте диски: їх два, і кожен споживає окремо.&#x27;,h2:&#x27;Остання спроба: камери 6 × 6, плюс реєстратор, плюс 2 диски по 6 Вт.&#x27;},
+ ()=&gt;{RZ.bars([[&#x27;a1&#x27;,&#x27;60%&#x27;],[&#x27;a2&#x27;,&#x27;20%&#x27;],[&#x27;a3&#x27;,&#x27;20%&#x27;],[&#x27;a4&#x27;,&#x27;100%&#x27;]]);setTimeout(()=&gt;$(&#x27;aRes&#x27;).innerHTML=&#x27;6 × 6 + 12 + 2 × 6 = &lt;b&gt;60 Вт&lt;/b&gt;. Зверніть увагу: камери — це більше половини споживання.&#x27;,1500)});
+RZ.task(&#x27;b&#x27;,5,{ok:&#x27;✅ Правильно! 60 ÷ 12 = 5 А.&#x27;,h1:&#x27;Не зовсім. Згадайте формулу: струм = потужність ÷ напруга.&#x27;,h2:&#x27;Остання спроба: 60 Вт поділити на 12 В.&#x27;},
+ ()=&gt;{$(&#x27;bF&#x27;).textContent=&#x27;I = 60 Вт ÷ 12 В = 5 А&#x27;;$(&#x27;bRes&#x27;).innerHTML=&#x27;З акумулятора 12 В береться &lt;b&gt;5 А&lt;/b&gt;. Насправді трохи більше, бо інвертор має втрати — їх врахуємо коефіцієнтом ККД в уроці 5.&#x27;});
+RZ.quiz(&#x27;opts1&#x27;,&#x27;q1Fb&#x27;,&#x27;✅ Так. Уночі вмикається ІЧ-підсвітка, і камера споживає максимум. Якщо резерв витримає ніч, він витримає і день.&#x27;,&#x27;Не так. Згадайте конструктор: у якому режимі камери споживають найбільше?&#x27;);
+RZ.quiz(&#x27;opts2&#x27;,&#x27;q2Fb&#x27;,&#x27;✅ Так. Портів вистачає, але бюджет 60 Вт менший за 80 Вт. Частина камер не отримає живлення.&#x27;,&#x27;Не так. Порахуйте: 8 камер по 10 Вт — скільки це разом і чи вміститься в 60 Вт?&#x27;);
+
+&lt;/script&gt;
+&lt;script&gt;window.RZ_STANDALONE=true;
+/* Бокова панель курсу */
+(function(){
+  var LESSONS=[
+    {n:1,t:&quot;Навіщо резерв системам безпеки&quot;,ready:true},
+    {n:2,t:&quot;Вимоги і норми&quot;,ready:true},
+    {n:3,t:&quot;Скільки споживає система&quot;,ready:true},
+    {n:4,t:&quot;Акумулятори&quot;,ready:true},
+    {n:5,t:&quot;Розрахунок ємності&quot;,ready:true},
+    {n:6,t:&quot;Обладнання для резерву&quot;,ready:true},
+    {n:7,t:&quot;Монтаж і безпека&quot;,ready:true},
+    {n:8,t:&quot;Моніторинг і обслуговування&quot;,ready:true},
+    {n:&quot;П&quot;,id:&quot;P&quot;,dir:&quot;practice&quot;,t:&quot;Практична робота «Склад»&quot;,ready:true,cls:&quot;pr&quot;},
+    {n:&quot;Т&quot;,id:&quot;T&quot;,dir:&quot;test&quot;,t:&quot;Фінальний тест&quot;,ready:true,cls:&quot;ts&quot;}
+  ];
+  var cur=String(document.body.getAttribute(&#x27;data-lesson&#x27;)||&#x27;&#x27;);
+
+  var css=`
+  .cn-aside{position:fixed;left:0;top:0;bottom:0;width:290px;z-index:60;background:#132836;color:#DCEAF0;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .3s ease;box-shadow:4px 0 24px rgba(0,0,0,.25);font-family:&quot;IBM Plex Sans&quot;,system-ui,sans-serif}
+  .cn-aside.open{transform:none}
+  .cn-head{padding:18px 18px 14px;border-bottom:1px solid #24435A;display:flex;flex-direction:column;gap:6px}
+  .cn-head .k{font-family:&quot;IBM Plex Mono&quot;,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#F2B134}
+  .cn-head b{font-family:Rubik,Arial,sans-serif;font-size:18px;line-height:1.2;color:#fff}
+  .cn-bar{height:6px;border-radius:3px;background:#24435A;overflow:hidden;margin-top:6px}
+  .cn-bar i{display:block;height:100%;background:#F2B134}
+  .cn-head small{font-size:12.5px;color:#9FBFCC}
+  .cn-list{flex:1;overflow-y:auto;padding:10px 10px 20px;margin:0;list-style:none}
+  .cn-list li{margin:2px 0}
+  .cn-item{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:10px;text-decoration:none;color:#DCEAF0;font-size:14.5px;line-height:1.3}
+  a.cn-item:hover{background:#1D3A4D}
+  .cn-item .nm{flex:0 0 28px;height:28px;border-radius:8px;display:grid;place-items:center;font-family:Rubik,Arial,sans-serif;font-weight:700;font-size:13px;background:#24435A;color:#BFD6E0}
+  .cn-item.cur{background:#F2B134;color:#18303E;font-weight:600}
+  .cn-item.cur .nm{background:#18303E;color:#F2B134}
+  .cn-item.lock{opacity:.5;cursor:default}
+  .cn-item .tag{display:block;font-size:11.5px;font-weight:600;color:#9FBFCC;margin-top:2px}
+  .cn-item.cur .tag{color:#5B4206}
+  .cn-item.pr .nm{background:#5136B0;color:#fff}.cn-item.ts .nm{background:#B23E1B;color:#fff}
+  .cn-sub{list-style:none;margin:4px 0 8px 22px;padding:0 0 0 14px;border-left:2px solid #2C4D61}
+  .cn-sub a{display:block;padding:5px 8px;border-radius:6px;font-size:13.5px;color:#A9C6D2;text-decoration:none}
+  .cn-sub a:hover{color:#fff;background:#1D3A4D}
+  .cn-sub a.act{color:#F2B134;font-weight:600}
+  .cn-btn{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:#fff;background:#2C4D61;padding:6px 12px;border-radius:6px;white-space:nowrap;font-family:&quot;IBM Plex Sans&quot;,system-ui,sans-serif}
+  .cn-btn:focus-visible{outline:3px solid #F2B134}
+  .cn-close{all:unset;position:absolute;right:10px;top:12px;cursor:pointer;color:#9FBFCC;font-size:22px;line-height:1;padding:4px 8px}
+  .cn-shade{position:fixed;inset:0;background:rgba(8,18,28,.45);z-index:55;opacity:0;pointer-events:none;transition:opacity .3s}
+  .cn-shade.open{opacity:1;pointer-events:auto}
+  @media (min-width:1180px){
+    .cn-aside{transform:none;box-shadow:none}
+    body.cn-has{padding-left:290px}
+    .cn-btn,.cn-close,.cn-shade{display:none!important}
+    body.cn-has .toc{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.cn-aside,.cn-shade{transition:none}}
+  `;
+  var st=document.createElement(&#x27;style&#x27;);st.textContent=css;document.head.appendChild(st);
+
+  var done=LESSONS.filter(function(l){return l.ready}).length;
+  var aside=document.createElement(&#x27;aside&#x27;);aside.className=&#x27;cn-aside&#x27;;aside.setAttribute(&#x27;aria-label&#x27;,&#x27;Уроки курсу&#x27;);
+  var html=&#x27;&lt;button class=&quot;cn-close&quot; aria-label=&quot;Закрити&quot;&gt;×&lt;/button&gt;&lt;div class=&quot;cn-head&quot;&gt;&lt;span class=&quot;k&quot;&gt;Курс&lt;/span&gt;&lt;b&gt;Резервне живлення об\&#x27;єктів безпеки&lt;/b&gt;&lt;div class=&quot;cn-bar&quot;&gt;&lt;i style=&quot;width:&#x27;+(done/LESSONS.length*100)+&#x27;%&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;small&gt;Готово: &#x27;+done+&#x27; з &#x27;+LESSONS.length+&#x27;&lt;/small&gt;&lt;/div&gt;&lt;ul class=&quot;cn-list&quot;&gt;&#x27;;
+  LESSONS.forEach(function(l){
+    var isCur=String(l.id||l.n)===cur;
+    var cls=&#x27;cn-item&#x27;+(l.cls?&#x27; &#x27;+l.cls:&#x27;&#x27;)+(isCur?&#x27; cur&#x27;:&#x27;&#x27;)+(!l.ready&amp;&amp;!isCur?&#x27; lock&#x27;:&#x27;&#x27;);
+    var label=(typeof l.n===&#x27;number&#x27;?&#x27;Урок &#x27;+l.n:&#x27;&#x27;);
+    var inner=&#x27;&lt;span class=&quot;nm&quot;&gt;&#x27;+l.n+&#x27;&lt;/span&gt;&lt;span&gt;&#x27;+l.t+&#x27;&lt;span class=&quot;tag&quot;&gt;&#x27;+(isCur?&#x27;Ви тут&#x27;:(l.ready?(label||&#x27;Відкрити&#x27;):&#x27;Скоро&#x27;))+&#x27;&lt;/span&gt;&lt;/span&gt;&#x27;;
+    if(l.ready&amp;&amp;!isCur&amp;&amp;!window.RZ_STANDALONE) html+=&#x27;&lt;li&gt;&lt;a class=&quot;&#x27;+cls+&#x27;&quot; href=&quot;../&#x27;+(l.dir||&#x27;lesson&#x27;+l.n)+&#x27;/&quot;&gt;&#x27;+inner+&#x27;&lt;/a&gt;&#x27;;
+    else html+=&#x27;&lt;li&gt;&lt;div class=&quot;&#x27;+cls+&#x27;&quot;&#x27;+(isCur?&#x27; aria-current=&quot;page&quot;&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+inner+&#x27;&lt;/div&gt;&#x27;;
+    if(isCur){
+      var links=document.querySelectorAll(&#x27;.toc a&#x27;);
+      if(links.length){html+=&#x27;&lt;ul class=&quot;cn-sub&quot;&gt;&#x27;;links.forEach(function(a){html+=&#x27;&lt;li&gt;&lt;a href=&quot;&#x27;+a.getAttribute(&#x27;href&#x27;)+&#x27;&quot;&gt;&#x27;+a.textContent.replace(/^\d+\.\s*/,&#x27;&#x27;)+&#x27;&lt;/a&gt;&lt;/li&gt;&#x27;});html+=&#x27;&lt;/ul&gt;&#x27;}
+    }
+    html+=&#x27;&lt;/li&gt;&#x27;;
+  });
+  html+=&#x27;&lt;/ul&gt;&#x27;;aside.innerHTML=html;
+  var shade=document.createElement(&#x27;div&#x27;);shade.className=&#x27;cn-shade&#x27;;
+  document.body.appendChild(shade);document.body.appendChild(aside);document.body.classList.add(&#x27;cn-has&#x27;);
+
+  var btn=document.createElement(&#x27;button&#x27;);btn.className=&#x27;cn-btn&#x27;;btn.textContent=&#x27;☰ Усі уроки&#x27;;
+  var topIn=document.querySelector(&#x27;.top .in&#x27;);if(topIn)topIn.insertBefore(btn,topIn.firstChild);
+  function open(o){aside.classList.toggle(&#x27;open&#x27;,o);shade.classList.toggle(&#x27;open&#x27;,o)}
+  btn.onclick=function(){open(true)};shade.onclick=function(){open(false)};aside.querySelector(&#x27;.cn-close&#x27;).onclick=function(){open(false)};
+  aside.querySelectorAll(&#x27;.cn-sub a&#x27;).forEach(function(a){a.addEventListener(&#x27;click&#x27;,function(){if(innerWidth&lt;1180)open(false)})});
+  document.addEventListener(&#x27;keydown&#x27;,function(e){if(e.key===&#x27;Escape&#x27;)open(false)});
+
+  /* підсвітка розділу при прокрутці */
+  var subs=[].slice.call(aside.querySelectorAll(&#x27;.cn-sub a&#x27;));
+  if(subs.length&amp;&amp;&#x27;IntersectionObserver&#x27; in window){
+    var map={};subs.forEach(function(a){var el=document.querySelector(a.getAttribute(&#x27;href&#x27;));if(el)map[el.id]=a});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){subs.forEach(function(x){x.classList.remove(&#x27;act&#x27;)});var a=map[e.target.id];if(a)a.classList.add(&#x27;act&#x27;)}})},{rootMargin:&#x27;-40% 0px -55% 0px&#x27;});
+    Object.keys(map).forEach(function(id){io.observe(document.getElementById(id))});
+  }
+})();
+
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" style="width:100%;height:1400px;border:0" allow="fullscreen" allowfullscreen></iframe>
