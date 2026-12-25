@@ -8,7 +8,7 @@ html,body{margin:0;height:100%;background:#13212c}
 #fs:hover{background:#5895A7}
 &lt;/style&gt;
 &lt;/head&gt;&lt;body&gt;
-&lt;iframe id=&quot;c&quot; src=&quot;https://vovkvlgr-ctrl.github.io/solar-course/rezerv/lesson1/?v=10&quot; allow=&quot;fullscreen&quot; allowfullscreen title=&quot;Курс&quot;&gt;&lt;/iframe&gt;
+&lt;iframe id=&quot;c&quot; src=&quot;https://vovkvlgr-ctrl.github.io/solar-course/rezerv/start/?v=11&quot; allow=&quot;fullscreen&quot; allowfullscreen title=&quot;Курс&quot;&gt;&lt;/iframe&gt;
 &lt;button id=&quot;fs&quot; type=&quot;button&quot;&gt;⤢ На весь екран&lt;/button&gt;
 &lt;script&gt;
 var f=document.getElementById(&#x27;c&#x27;),b=document.getElementById(&#x27;fs&#x27;),d=document,el=d.documentElement;

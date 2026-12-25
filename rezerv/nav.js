@@ -15,6 +15,7 @@
     {n:"Т",id:"T",dir:"test",t:"Фінальний тест",ready:true,cls:"ts",kw:true}
   ];
   var cur=String(document.body.getAttribute('data-lesson')||'');
+  if(cur==='0')return;
 
   var css=`
   .cn-aside{position:fixed;left:0;top:0;bottom:0;width:290px;z-index:60;background:#132836;color:#DCEAF0;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .3s ease;box-shadow:4px 0 24px rgba(0,0,0,.25);font-family:"IBM Plex Sans",system-ui,sans-serif}
@@ -29,6 +30,7 @@
   .cn-list li{margin:2px 0}
   .cn-item{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:10px;text-decoration:none;color:#DCEAF0;font-size:14.5px;line-height:1.3}
   a.cn-item:hover,button.cn-item:hover{background:#1D3A4D}
+  .cn-about{display:inline-block;margin-top:8px;font-size:13px;color:#8CC3D3;text-decoration:none}.cn-about:hover{color:#fff;text-decoration:underline}
   button.cn-item{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer}
   .cn-item.ts.go{border:1.5px dashed #DA532C;margin-top:4px}
   .rz-modal{position:fixed;inset:0;z-index:10000;background:rgba(10,22,30,.72);display:grid;place-items:center;padding:20px}
@@ -68,7 +70,7 @@
 
   var done=LESSONS.filter(function(l){return l.ready}).length;
   var aside=document.createElement('aside');aside.className='cn-aside';aside.setAttribute('aria-label','Уроки курсу');
-  var html='<button class="cn-close" aria-label="Закрити">×</button><div class="cn-head"><span class="k">Курс</span><b>Резервне живлення об\'єктів безпеки</b><div class="cn-bar"><i style="width:'+(done/LESSONS.length*100)+'%"></i></div><small>Готово: '+done+' з '+LESSONS.length+'</small></div><ul class="cn-list">';
+  var html='<button class="cn-close" aria-label="Закрити">×</button><div class="cn-head"><span class="k">Курс</span><b>Резервне живлення об\'єктів безпеки</b><div class="cn-bar"><i style="width:'+(done/LESSONS.length*100)+'%"></i></div><small>Готово: '+done+' з '+LESSONS.length+'</small><a class="cn-about" href="../start/">ℹ Про курс</a></div><ul class="cn-list">';
   LESSONS.forEach(function(l){
     var isCur=String(l.id||l.n)===cur;
     var cls='cn-item'+(l.cls?' '+l.cls:'')+(isCur?' cur':'')+(!l.ready&&!isCur?' lock':'');
