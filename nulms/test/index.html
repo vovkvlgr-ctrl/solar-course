@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Фінальний тест · Перемикання 0 мс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+.tq{background:var(--card);border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(24,48,62,.1);max-width:880px;margin:0 auto}
+.tqtop{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:14px;color:var(--muted)}
+.lvl{font-family:var(--sans);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
+.lvl.e{background:#DDF3E7;color:#1D7A49}.lvl.m{background:#FFF1D6;color:#8A5A00}.lvl.h{background:#FCE5E1;color:#B4291B}
+.pbar{height:8px;border-radius:4px;background:#E3ECF1;overflow:hidden;margin:12px 0 20px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--terra));transition:width .4s}
+.tq h2{font-size:clamp(20px,2.6vw,26px);margin-bottom:18px;animation:pin .4s both}
+.tq .opts button{animation:pin .4s both}
+.nxt{margin-top:14px;border:0;cursor:pointer;background:var(--navy);color:#fff;font-weight:700;font-size:16px;padding:12px 22px;border-radius:10px}
+.tres{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:16px;animation:pin .5s both}
+.tbig{border-radius:20px;padding:28px;color:#fff;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.tbig.pass{background:linear-gradient(135deg,#1F8A52,#2FB36D)}.tbig.fail{background:linear-gradient(135deg,#B23E1B,#DA532C)}
+.tbig b{font-family:var(--display);font-weight:800;font-size:64px;line-height:1}
+.tbig p{flex:1;min-width:240px;font-size:17px}
+.tbd{background:var(--card);border-radius:16px;padding:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tbd div{display:flex;flex-direction:column;gap:4px}.tbd span{font-size:13px;color:var(--muted)}.tbd strong{font-family:var(--mono);font-size:22px}
+.tlist{background:var(--card);border-radius:16px;padding:6px 18px}
+.tli{display:grid;grid-template-columns:34px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:center}
+.tli:last-child{border-bottom:0}
+.tli i{font-style:normal;font-family:var(--mono);color:var(--muted)}
+.tli b{font-family:var(--mono)}
+.again{align-self:flex-start;cursor:pointer;border:2px solid var(--line);background:#F6FAFC;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px}
+@media (max-width:700px){.tbd{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body data-lesson="T">
+<div class="top"><div class="in">
+  <div class="crs">Перемикання 0 мс · <b>Фінальний тест</b></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Фінальний тест</p>
+      <h1>15 питань — <span>від простих до складних</span></h1>
+      <p class="lead">Перевірте, як засвоїли курс. На кожне питання — 3 спроби. Правильна відповідь з першої спроби дає 1 бал, з другої або третьої — пів бала. Щоб скласти тест, потрібно набрати 80 %.</p>
+      <div class="chips"><span>🟢 5 легких</span><span>🟡 5 середніх</span><span>🔴 5 складних</span><span>✅ прохідний бал 80 %</span></div>
+    </div>
+    <div class="count">
+      <div class="lbl">Ваш результат</div>
+      <div class="num" id="heroNum">0</div>
+      <div class="unit">з 15 балів</div>
+      <div class="sub" id="heroSub">почніть тест нижче</div>
+    </div>
+  </div>
+</header>
+
+<section class="sec"><div class="in">
+  <div class="tq">
+    <div class="tqtop"><span id="qLvl" class="lvl"></span><span id="qNum"></span></div>
+    <div class="pbar"><i id="pb"></i></div>
+    <h2 id="qText"></h2>
+    <div class="opts" id="qOpts"></div>
+    <div class="tries" id="qTries"><span>Спроби:</span><i></i><i></i><i></i></div>
+    <div class="fb" id="qFb"></div>
+    <button class="nxt" id="qNext" hidden>Далі →</button>
+  </div>
+  <div class="tres" id="tRes" hidden></div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+const {$}=RZ;
+const Q=[
+ ["e", "Що говорить характеристика «0 мс» про систему резервного живлення?", ["Лише як швидко вихід переходить на резерв", "Скільки годин протримається батарея", "Яку потужність можна підключити", "Що система захищає від будь-яких відмов"], 0, "Мілісекунди, кіловати й кіловат-години — три різні характеристики (урок 1)."],
+ ["e", "Скільки триває одна повна хвиля напруги в мережі 50 Гц?", ["10 мс", "50 мс", "20 мс", "1 мс"], 2, "1 с ÷ 50 = 20 мс; половина хвилі — 10 мс (урок 1)."],
+ ["e", "Що таке hold-up time блока живлення?", ["Час заряду батареї", "Час, протягом якого блок живлення тримає вихід після зникнення мережі", "Час перемикання реле інвертора", "Гарантійний термін"], 1, "Запас енергії в конденсаторах блока живлення (урок 1)."],
+ ["e", "Чому онлайн-ДБЖ з подвійним перетворенням дає 0 мс при втраті мережі?", ["У нього дуже швидке реле", "Він передбачає відключення заздалегідь", "Він має більшу батарею", "Вихідний інвертор і до аварії формував напругу, змінюється лише джерело DC"], 3, "Споживачеві нема на що перемикатися (урок 2)."],
+ ["e", "За яким каналом осцилографа визначають тривалість паузи?", ["За напругою на резервному виході", "За напругою мережі на вході", "За струмом батареї", "За будь-яким"], 0, "CH1 фіксує подію в мережі, паузу видно на виході — CH2 (урок 5)."],
+ ["m", "Блок живлення каси тримає 12 мс, гібрид переходить за 4 мс. Скільки мілісекунд запасу?", ["16 мс", "4 мс", "8 мс", "0 мс"], 2, "12 − 4 = 8 мс (урок 1)."],
+ ["m", "Чи означає «функція ДБЖ» у гібридному інверторі, що він працює як онлайн-ДБЖ?", ["Так, завжди", "Ні: у режимі мережі вихід часто живиться через реле, і при аварії є перехід", "Так, якщо підключена батарея", "Так, якщо інвертор трифазний"], 1, "Гібрид з функцією ДБЖ ≠ онлайн-ДБЖ (урок 2)."],
+ ["m", "Генератор з АВР без батареї приймає навантаження через 15 с. Скільки це мілісекунд?", ["150 мс", "1500 мс", "15 мс", "15 000 мс"], 3, "Тому генератор доповнюють батарейним буфером (урок 2)."],
+ ["m", "Інвертор не витримує пуску компресора. Чи допоможе система з перемиканням 0 мс тієї самої потужності?", ["Ні: 0 мс не збільшує доступний струм", "Так, 0 мс знімає проблему пуску", "Так, якщо компресор однофазний", "Так, якщо батарея заряджена"], 0, "Пуск перевіряють за перевантажувальною кривою (урок 3)."],
+ ["m", "Чи можна відтворити схему Deye True0ms, додавши звичайний STS до будь-якого гібрида?", ["Так, STS і дає 0 мс", "Так, якщо STS від Deye", "Ні: True0ms — окремі AC/DC і PCS зі спільною DC-шиною", "Так, якщо інвертор потужніший"], 2, "Різниця в силовому шляху (урок 4)."],
+ ["h", "Трифазний двигун: 400 В, пусковий струм 100 А. Яку повну потужність має витримати інвертор при пуску?", ["≈ 40 кВА", "≈ 69,3 кВА", "≈ 120 кВА", "≈ 23 кВА"], 1, "√3 × 400 × 100 ÷ 1000 ≈ 69,3 кВА (урок 3)."],
+ ["h", "Після переходу напруга повернулася зі стрибком фази +90°. На скільки мілісекунд хвиля випереджає очікувану при 50 Гц?", ["10 мс", "2,5 мс", "20 мс", "5 мс"], 3, "90° = ¼ періоду 20 мс = 5 мс (урок 3)."],
+ ["h", "True0ms: навантаження 125 кВт, один модуль AC/DC подає 80 кВт. Скільки щонайменше має покривати батарея при наявній мережі?", ["45 кВт", "80 кВт", "125 кВт", "0 кВт"], 0, "125 − 80 = 45 кВт; рішення — ще один модуль AC/DC (урок 4)."],
+ ["h", "FoxESS заявляє «до 0 мс» за умови, що інвертор і батарея перевищують навантаження. Навантаження 40 кВт, інвертор 50 кВт, батарея до 35 кВт. Умова виконана?", ["Так, інвертора достатньо", "Так, бо 35 близько до 40", "Ні: батареї бракує щонайменше 5 кВт", "Так, якщо батарея повністю заряджена"], 2, "Перевіряють доступну потужність розряду, а не лише ємність (урок 4)."],
+ ["h", "Розгортка осцилографа 10 мс на поділку, на виході напруги немає півтори поділки. Чи переживе це блок живлення з hold-up 12 мс гарантовано?", ["Так, запас 3 мс", "Ні: пауза 15 мс перевищує гарантовані 12 мс на 3 мс", "Так, бо пауза коротша за 20 мс", "Неможливо визначити"], 1, "1,5 × 10 = 15 мс > 12 мс (уроки 1 і 5)."]];
+const LV={e:'🟢 Легке',m:'🟡 Середнє',h:'🔴 Складне'};
+let i=0,score=0,tries=0,done=false;const log=[];
+function show(){const q=Q[i];tries=0;done=false;$('qLvl').textContent=LV[q[0]];$('qLvl').className='lvl '+q[0];$('qNum').textContent='Питання '+(i+1)+' з '+Q.length;$('pb').style.width=(i/Q.length*100)+'%';
+  $('qText').textContent=q[1];$('qText').style.animation='none';void $('qText').offsetWidth;$('qText').style.animation='';
+  const ord=q[2].map((o,j)=>j).sort(()=>Math.random()-.5);
+  $('qOpts').innerHTML=ord.map((j,k)=>'<button data-j="'+j+'" style="animation-delay:'+(k*.06)+'s">'+q[2][j]+'</button>').join('');
+  document.querySelectorAll('#qTries i').forEach(d=>d.classList.remove('used'));$('qFb').className='fb';$('qNext').hidden=true;
+  document.querySelectorAll('#qOpts button').forEach(b=>b.onclick=()=>pick(b))}
+function pick(b){if(done)return;const q=Q[i];const j=+b.dataset.j;
+  if(j===q[3]){b.classList.add('ok');const p=tries===0?1:0.5;score+=p;log.push([q,p]);end('ok','✅ Правильно! '+q[4])}
+  else{b.classList.add('no');tries++;document.querySelectorAll('#qTries i').forEach((d,k)=>d.classList.toggle('used',k<tries));
+    if(tries>=3){document.querySelector('#qOpts button[data-j="'+q[3]+'"]').classList.add('ok');log.push([q,0]);end('rev','Правильна відповідь підсвічена. '+q[4])}
+    else{const f=$('qFb');f.className='fb show bad';f.textContent=tries===1?'Не так. Спробуйте ще.':'Остання спроба. Згадайте відповідний урок.'}}}
+function end(c,t){done=true;const f=$('qFb');f.className='fb show '+c;f.textContent=t;$('heroNum').textContent=String(score).replace('.',',');$('qNext').hidden=false;$('qNext').textContent=i===Q.length-1?'Показати результат →':'Далі →'}
+$('qNext').onclick=()=>{i++;if(i<Q.length){show();$('qText').scrollIntoView({behavior:'smooth',block:'center'})}else result()};
+function result(){document.querySelector('.tq').hidden=true;const pc=Math.round(score/Q.length*100),pass=pc>=80;
+  const by=l=>{const a=log.filter(x=>x[0][0]===l);return String(a.reduce((s,x)=>s+x[1],0)).replace('.',',')+' / '+a.length};
+  $('heroSub').textContent=pass?'тест складено':'спробуйте ще раз';
+  const r=$('tRes');r.hidden=false;r.innerHTML='<div class="tbig '+(pass?'pass':'fail')+'"><b>'+pc+' %</b><p>'+(pass?'Тест складено! Ви знаєте, коли 0 мс — фізика, а коли умова з зірочкою, і вмієте підібрати систему під процес.':'Поки що менше 80 %. Перегляньте уроки з питань, де були помилки, і пройдіть тест ще раз.')+'</p></div>'+
+   '<div class="tbd"><div><span>🟢 Легкі</span><strong>'+by('e')+'</strong></div><div><span>🟡 Середні</span><strong>'+by('m')+'</strong></div><div><span>🔴 Складні</span><strong>'+by('h')+'</strong></div></div>'+
+   '<div class="tlist">'+log.map((x,k)=>'<div class="tli"><i>'+(k+1)+'</i><span>'+x[0][1]+'</span><b style="color:'+(x[1]===1?'#1D7A49':x[1]?'#9A6406':'#B4291B')+'">'+(x[1]===1?'1':x[1]?'0,5':'0')+'</b></div>').join('')+'</div>'+
+   '<button class="again" id="again">↺ Пройти тест ще раз</button>';
+  $('again').onclick=()=>{i=0;score=0;log.length=0;$('heroNum').textContent='0';$('heroSub').textContent='почніть тест нижче';r.hidden=true;document.querySelector('.tq').hidden=false;show()};r.scrollIntoView({behavior:'smooth'})}
+show();
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

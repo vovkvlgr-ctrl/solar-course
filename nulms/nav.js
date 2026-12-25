@@ -64,6 +64,7 @@
     var cls='cn-item'+(l.cls?' '+l.cls:'')+(isCur?' cur':'')+(!l.ready&&!isCur?' lock':'');
     var label=(typeof l.n==='number'?'Урок '+l.n:'');
     var inner='<span class="nm">'+l.n+'</span><span>'+l.t+'<span class="tag">'+(isCur?'Ви тут':(l.ready?(label||'Відкрити'):'Скоро'))+'</span></span>';
+    if(l.kw&&!window.RZ_INLINE){l=Object.assign({},l,{kw:false});}
     if(l.kw){inner='<span class="nm">'+l.n+'</span><span>'+l.t+'<span class="tag">Окремий квіз у Kwiga →</span></span>';html+='<li><button type="button" class="'+cls.replace(' cur','')+' go" data-rz-test>'+inner+'</button>'}
     else if(l.ready&&!isCur) html+='<li><a class="'+cls+'" href="../'+(l.dir||'lesson'+l.n)+'/">'+inner+'</a>';
     else html+='<li><div class="'+cls+'"'+(isCur?' aria-current="page"':'')+'>'+inner+'</div>';
@@ -120,6 +121,6 @@
   function close(){m.hidden=true}
   m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('ok'))close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
-  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-rz-test]');if(t){e.preventDefault();open()}});
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-rz-test]');if(t){e.preventDefault();if(!window.RZ_INLINE){location.href='../test/';return}open()}});
   window.RZ_OPEN_TEST=open;
 })();
