@@ -90,3 +90,16 @@
     Object.keys(map).forEach(function(id){io.observe(document.getElementById(id))});
   }
 })();
+
+/* Оболонка для Kwiga: повний екран тримає зовнішня сторінка, щоб не злітав при переході між уроками */
+(function(){
+  if(window.parent===window)return;
+  window.addEventListener('message',function(e){if(e.data&&e.data.rzShell)window.RZ_SHELL=true});
+  try{window.parent.postMessage('rz-hello','*')}catch(e){}
+  document.addEventListener('click',function(e){
+    if(!window.RZ_SHELL)return;
+    var b=e.target.closest&&e.target.closest('#fsBtn');if(!b)return;
+    e.stopPropagation();e.preventDefault();
+    try{window.parent.postMessage('rz-fs','*')}catch(err){}
+  },true);
+})();

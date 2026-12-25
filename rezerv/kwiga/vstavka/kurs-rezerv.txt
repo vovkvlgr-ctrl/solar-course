@@ -1,0 +1,20 @@
+<iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;uk&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Резервне живлення об&#x27;єктів безпеки&lt;/title&gt;
+&lt;style&gt;html,body{margin:0;height:100%;background:#13212c}#c{border:0;width:100%;height:100%;display:block}&lt;/style&gt;
+&lt;/head&gt;&lt;body&gt;
+&lt;iframe id=&quot;c&quot; src=&quot;https://vovkvlgr-ctrl.github.io/solar-course/rezerv/lesson1/?v=9&quot; allow=&quot;fullscreen&quot; allowfullscreen title=&quot;Курс&quot;&gt;&lt;/iframe&gt;
+&lt;script&gt;
+var f=document.getElementById(&#x27;c&#x27;);
+function hi(){try{f.contentWindow.postMessage({rzShell:1},&#x27;*&#x27;)}catch(e){}}
+f.addEventListener(&#x27;load&#x27;,hi);
+addEventListener(&#x27;message&#x27;,function(e){
+  if(e.source!==f.contentWindow)return;
+  if(e.data===&#x27;rz-hello&#x27;)hi();
+  if(e.data===&#x27;rz-fs&#x27;){var d=document,el=d.documentElement;
+    if(!(d.fullscreenElement||d.webkitFullscreenElement)){(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el)}
+    else{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}}
+});
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;
+" style="width:100%;height:1400px;border:0" allow="fullscreen" allowfullscreen></iframe>

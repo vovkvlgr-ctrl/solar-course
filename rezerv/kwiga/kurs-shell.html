@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Резервне живлення об'єктів безпеки</title>
+<style>html,body{margin:0;height:100%;background:#13212c}#c{border:0;width:100%;height:100%;display:block}</style>
+</head><body>
+<iframe id="c" src="https://vovkvlgr-ctrl.github.io/solar-course/rezerv/lesson1/?v=9" allow="fullscreen" allowfullscreen title="Курс"></iframe>
+<script>
+var f=document.getElementById('c');
+function hi(){try{f.contentWindow.postMessage({rzShell:1},'*')}catch(e){}}
+f.addEventListener('load',hi);
+addEventListener('message',function(e){
+  if(e.source!==f.contentWindow)return;
+  if(e.data==='rz-hello')hi();
+  if(e.data==='rz-fs'){var d=document,el=d.documentElement;
+    if(!(d.fullscreenElement||d.webkitFullscreenElement)){(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el)}
+    else{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}}
+});
+</script>
+</body></html>
