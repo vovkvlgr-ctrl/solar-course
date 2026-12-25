@@ -19,6 +19,6 @@ function lbl(){b.textContent=isFs()?'✕ Звичайний екран':'⤢ Н�
 b.onclick=toggle;
 d.addEventListener('fullscreenchange',lbl);d.addEventListener('webkitfullscreenchange',lbl);
 f.addEventListener('load',hi);
-addEventListener('message',function(e){if(e.source!==f.contentWindow)return;if(e.data==='rz-hello')hi();if(e.data==='rz-fs')toggle()});
+addEventListener('message',function(e){if(e.source!==f.contentWindow)return;if(e.data==='rz-hello')hi();if(e.data==='rz-fs')toggle();if(e.data==='rz-exitfs'&&isFs())(d.exitFullscreen||d.webkitExitFullscreen).call(d)});
 </script>
 </body></html>

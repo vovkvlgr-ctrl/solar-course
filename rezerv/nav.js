@@ -12,7 +12,7 @@
     {n:7,t:"Монтаж і безпека",ready:true},
     {n:8,t:"Моніторинг і обслуговування",ready:true},
     {n:"П",id:"P",dir:"practice",t:"Практична робота «Склад»",ready:true,cls:"pr"},
-    {n:"Т",id:"T",dir:"test",t:"Фінальний тест",ready:true,cls:"ts"}
+    {n:"Т",id:"T",dir:"test",t:"Фінальний тест",ready:true,cls:"ts",kw:true}
   ];
   var cur=String(document.body.getAttribute('data-lesson')||'');
 
@@ -28,7 +28,18 @@
   .cn-list{flex:1;overflow-y:auto;padding:10px 10px 20px;margin:0;list-style:none}
   .cn-list li{margin:2px 0}
   .cn-item{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:10px;text-decoration:none;color:#DCEAF0;font-size:14.5px;line-height:1.3}
-  a.cn-item:hover{background:#1D3A4D}
+  a.cn-item:hover,button.cn-item:hover{background:#1D3A4D}
+  button.cn-item{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer}
+  .cn-item.ts.go{border:1.5px dashed #DA532C;margin-top:4px}
+  .rz-modal{position:fixed;inset:0;z-index:10000;background:rgba(10,22,30,.72);display:grid;place-items:center;padding:20px}
+  .rz-modal[hidden]{display:none}
+  .rz-modal .box{max-width:520px;background:#fff;color:#1F3B4D;border-radius:18px;padding:26px 26px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:'IBM Plex Sans',Arial,sans-serif}
+  .rz-modal h3{margin:0 0 10px;font-family:Rubik,Arial,sans-serif;font-size:24px}
+  .rz-modal p{margin:0 0 10px;font-size:16px;line-height:1.5}
+  .rz-modal ol{margin:0 0 16px;padding-left:22px;font-size:16px;line-height:1.55}
+  .rz-modal .ok{border:0;border-radius:10px;background:#DA532C;color:#fff;font:700 16px Rubik,Arial,sans-serif;padding:12px 20px;cursor:pointer}
+  .rz-btn-test{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;background:#DA532C;color:#fff;font:700 17px Rubik,Arial,sans-serif;padding:14px 22px;cursor:pointer;box-shadow:0 6px 18px rgba(218,83,44,.35)}
+  .rz-btn-test:hover{background:#c2461f}
   .cn-item .nm{flex:0 0 28px;height:28px;border-radius:8px;display:grid;place-items:center;font-family:Rubik,Arial,sans-serif;font-weight:700;font-size:13px;background:#24435A;color:#BFD6E0}
   .cn-item.cur{background:#F2B134;color:#18303E;font-weight:600}
   .cn-item.cur .nm{background:#18303E;color:#F2B134}
@@ -63,7 +74,8 @@
     var cls='cn-item'+(l.cls?' '+l.cls:'')+(isCur?' cur':'')+(!l.ready&&!isCur?' lock':'');
     var label=(typeof l.n==='number'?'Урок '+l.n:'');
     var inner='<span class="nm">'+l.n+'</span><span>'+l.t+'<span class="tag">'+(isCur?'Ви тут':(l.ready?(label||'Відкрити'):'Скоро'))+'</span></span>';
-    if(l.ready&&!isCur) html+='<li><a class="'+cls+'" href="../'+(l.dir||'lesson'+l.n)+'/">'+inner+'</a>';
+    if(l.kw){inner='<span class="nm">'+l.n+'</span><span>'+l.t+'<span class="tag">Окремий квіз у Kwiga →</span></span>';html+='<li><button type="button" class="'+cls.replace(' cur','')+' go" data-rz-test>'+inner+'</button>'}
+    else if(l.ready&&!isCur) html+='<li><a class="'+cls+'" href="../'+(l.dir||'lesson'+l.n)+'/">'+inner+'</a>';
     else html+='<li><div class="'+cls+'"'+(isCur?' aria-current="page"':'')+'>'+inner+'</div>';
     if(isCur){
       var links=document.querySelectorAll('.toc a');
@@ -102,4 +114,21 @@
     e.stopPropagation();e.preventDefault();
     try{window.parent.postMessage('rz-fs','*')}catch(err){}
   },true);
+})();
+
+/* Фінальний тест — окремий квіз у Kwiga */
+(function(){
+  var m=document.createElement('div');m.className='rz-modal';m.hidden=true;
+  m.innerHTML='<div class="box" role="dialog" aria-modal="true" aria-labelledby="rzmT"><h3 id="rzmT">Фінальний тест</h3><p>Тест проходить окремим уроком у Kwiga: 30 питань — 10 легких, 10 середніх і 10 складних.</p><ol><li>Закрийте це вікно.</li><li>У меню курсу Kwiga відкрийте урок <b>«Фінальний тест»</b>.</li><li>Після тесту ви побачите свій результат.</li></ol><button type="button" class="ok">Зрозуміло</button></div>';
+  document.body.appendChild(m);
+  function open(){
+    try{if(window.parent!==window)window.parent.postMessage('rz-exitfs','*')}catch(e){}
+    var d=document;if(d.fullscreenElement||d.webkitFullscreenElement){try{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(e){}}
+    m.hidden=false;m.querySelector('.ok').focus();
+  }
+  function close(){m.hidden=true}
+  m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('ok'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-rz-test]');if(t){e.preventDefault();open()}});
+  window.RZ_OPEN_TEST=open;
 })();
