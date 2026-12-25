@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Урок 5 · Розрахунок ємності</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+.formula{font-family:var(--mono);font-size:20px;font-weight:600;color:var(--terra);background:#FFF4EF;border:2px dashed #F2B79F;border-radius:12px;padding:12px 16px;margin:0 0 12px;text-align:center}
+.bigf{background:var(--card);border-radius:20px;padding:30px 20px;box-shadow:0 10px 30px rgba(24,48,62,.1);overflow-x:auto}
+.ff{font-family:var(--display);font-weight:700;font-size:clamp(26px,4vw,42px);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center}
+.fr .nu{padding:0 10px 6px;border-bottom:3px solid var(--ink)}.fr .de{padding:6px 10px 0}
+.ff em,.legend em{font-style:normal;padding:0 6px;border-radius:8px}
+.c1{background:#DDF0F5;color:#2B6A7D}.c2{background:#FFF1D6;color:#8A5A00}.c3{background:#EEE8FD;color:#5636B8}.c4{background:#E6F6EC;color:#1D7A49}.c5{background:#FCE5E1;color:#B4291B}.c6{background:#E7EEF2;color:#2B4A5C}.c7{background:#E3ECFB;color:#2D5BB5}
+.ff em{animation:pin .5s both}.ff .c2{animation-delay:.1s}.ff .c3{animation-delay:.2s}.ff .c4{animation-delay:.3s}.ff .c5{animation-delay:.4s}.ff .c6{animation-delay:.5s}.ff .c7{animation-delay:.6s}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.legend div{background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;box-shadow:0 3px 10px rgba(24,48,62,.06)}
+.legend em{align-self:flex-start;font-family:var(--display);font-weight:700;font-size:20px}
+.legend b{font-size:15px}.legend span{font-size:13.5px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;background:var(--card);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(24,48,62,.1)}
+.steps>*{min-width:0}
+.stl{display:flex;flex-direction:column;gap:8px}
+.st0{border-radius:12px;padding:10px 14px;border:2px solid transparent;opacity:.45;transition:all .3s}
+.st0 b{display:block;font-family:var(--display);font-size:16px}
+.st0 span{font-size:15px;color:var(--muted)}
+.st0 strong{color:var(--terra);font-family:var(--mono)}
+.st0.on{opacity:1;border-color:var(--amber);background:#FFF8E8}
+.st0.done{opacity:.85}
+.stbtn{display:flex;gap:10px;margin-top:6px}
+.stbtn button{cursor:pointer;border:2px solid var(--line);background:#F6FAFC;border-radius:10px;padding:10px 18px;font-weight:700;font-size:15px;color:var(--ink)}
+.stbtn button.pri{background:var(--terra);border-color:var(--terra);color:#fff}
+.stv svg{width:100%;height:auto;display:block}
+.stnum{text-align:center;font-family:var(--mono);font-size:26px;font-weight:600;color:var(--terra);margin-top:6px}
+#layers rect{transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.calc5{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+.calc5>*{min-width:0}
+.cin{background:var(--card);border-radius:18px;box-shadow:0 6px 20px rgba(24,48,62,.08);overflow:hidden}
+.crow5{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.crow5>span{font-weight:600;font-size:15px}
+.crow5 .res button{padding:8px 12px;font-size:14px}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:36px;height:36px;border-radius:9px;border:2px solid var(--line);background:#F6FAFC;cursor:pointer;font-size:20px;font-weight:700;color:var(--navy);line-height:1}
+.step output{font-family:var(--mono);font-weight:600;font-size:18px;min-width:70px;text-align:center}
+.cout{position:sticky;top:70px;display:flex;flex-direction:column;gap:12px}
+.big5{background:var(--navy);color:#fff;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column}
+.big5 span{font-size:14px;color:#A9C6D2}
+.big5 b{font-family:var(--display);font-weight:800;font-size:46px;color:var(--amber);line-height:1.1}
+.big5 small{font-size:14px;color:#C9DDE6}
+.flow5{background:var(--card);border-radius:14px;padding:12px 14px;font-family:var(--mono);font-size:13.5px;color:var(--muted);line-height:1.7}
+.flow5 b{color:var(--ink)}
+.pick{display:flex;flex-direction:column;gap:8px}
+.pick a,.pick div.pk{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);border:2px solid var(--line)}
+.pick a:hover{border-color:var(--teal)}
+.pick .q{font-family:var(--display);font-weight:800;font-size:22px;color:var(--teal-dk,#3E7487);min-width:44px}
+.pick b{font-size:14.5px;display:block}.pick span{font-size:13px;color:var(--muted)}
+.cnote{font-size:15px;color:var(--muted);background:var(--card);border-radius:12px;padding:12px 14px}
+.cnote.warn{background:#FFF1D6;color:#7A4E00}
+.blocks i{width:auto;min-width:60px;padding:0 8px}
+@media (max-width:1000px){.legend{grid-template-columns:1fr 1fr}.steps,.calc5{grid-template-columns:1fr}.cout{position:static}}
+
+</style>
+</head>
+<body data-lesson="5">
+<div class="top"><div class="in">
+  <div class="crs">Резервне живлення об'єктів безпеки · <b>Урок 5 з 8</b></div>
+  <div class="prog" aria-label="Урок 5 з 8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Урок 5 · Розрахунок ємності</p>
+      <h1>Одна формула, <span>п'ять кроків</span></h1>
+      <p class="lead">Знаємо, скільки споживає система (урок 3), скільки годин треба тримати (урок 2) і як поводяться акумулятори (урок 4). Тепер збираємо все в одну формулу і рахуємо потрібні ампер-години.</p>
+      <div class="chips"><span>⏱ 40 хвилин</span><span>📖 теорія</span><span>🧮 калькулятор</span><span>🧮 2 задачі</span><span>❓ 2 питання</span></div>
+    </div>
+    <div class="count">
+      <div class="lbl">Система 60 Вт на 8 годин</div>
+      <div class="num" id="heroNum">0</div>
+      <div class="unit">А·год на 12 В</div>
+      <div class="sub">з усіма запасами, LiFePO₄</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Зміст уроку"><div class="in">
+  <a href="#t1">1. Формула</a>
+  <a href="#t2">2. Крок за кроком</a>
+  <a href="#t3">3. Звідки коефіцієнти</a>
+  <a href="#t4">4. Калькулятор</a>
+  <a href="#t5">5. Від ампер-годин до акумуляторів</a>
+  <a href="#t6">6. Задачі</a>
+  <a href="#t7">7. Перевір себе</a>
+</div></nav>
+
+<section class="sec" id="t1"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 1</p><h2>Формула розрахунку ємності</h2>
+  <p>Ось вона повністю. Нижче розберемо кожну літеру — і побачите, що нічого складного тут немає.</p></div>
+  <div class="bigf">
+    <div class="ff">C = <span class="fr"><span class="nu"><em class="c1">P</em> × <em class="c2">t</em></span><span class="de"><em class="c3">U</em> × <em class="c4">DoD</em> × <em class="c5">η</em></span></span> × <em class="c6">k<sub>ст</sub></em> × <em class="c7">k<sub>t</sub></em></div>
+  </div>
+  <div class="legend">
+    <div><em class="c1">P</em><b>Потужність системи, Вт</b><span>з таблиці навантаження, нічний режим (урок 3)</span></div>
+    <div><em class="c2">t</em><b>Час резерву, год</b><span>з норми або ТЗ (урок 2)</span></div>
+    <div><em class="c3">U</em><b>Напруга акумулятора, В</b><span>12, 24 або 48 В</span></div>
+    <div><em class="c4">DoD</em><b>Глибина розряду</b><span>AGM ≈ 0,5, LiFePO₄ ≈ 0,8–0,9 (урок 4)</span></div>
+    <div><em class="c5">η</em><b>ККД перетворення</b><span>втрати в блоці живлення чи інверторі, ≈ 0,85–0,9</span></div>
+    <div><em class="c6">k<sub>ст</sub></em><b>Запас на старіння</b><span>≈ 1,25: акумулятор з роками втрачає ємність</span></div>
+    <div><em class="c7">k<sub>t</sub></em><b>Запас на температуру</b><span>1,0 у теплі, більше — на холоді</span></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t2"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 2</p><h2>Крок за кроком: склад, 60 Вт, 8 годин</h2>
+  <p>Натискайте «Далі» і дивіться, як із 480 ват-годин «чистої» енергії виростають потрібні ампер-години.</p></div>
+  <div class="steps">
+    <div class="stl" id="stl">
+      <div class="st0 on" data-s="0"><b>Крок 1. Енергія</b><span>P × t = 60 Вт × 8 год = <strong>480 Вт·год</strong>. Стільки енергії система реально «з'їсть».</span></div>
+      <div class="st0" data-s="1"><b>Крок 2. Ділимо на напругу</b><span>480 ÷ 12 В = <strong>40 А·год</strong>. Це якби акумулятор віддавав усе до краплі і без втрат.</span></div>
+      <div class="st0" data-s="2"><b>Крок 3. Глибина розряду</b><span>LiFePO₄ розряджаємо до 80 %: 40 ÷ 0,8 = <strong>50 А·год</strong>.</span></div>
+      <div class="st0" data-s="3"><b>Крок 4. Втрати</b><span>ККД перетворення 0,9: 50 ÷ 0,9 = <strong>55,6 А·год</strong>.</span></div>
+      <div class="st0" data-s="4"><b>Крок 5. Старіння</b><span>Через кілька років ємність впаде: 55,6 × 1,25 = <strong>69,4 А·год</strong>.</span></div>
+      <div class="st0" data-s="5"><b>Крок 6. Температура</b><span>Шафа в теплому приміщенні, k<sub>t</sub> = 1,0. Підсумок — <strong>≈ 70 А·год</strong> на 12 В.</span></div>
+      <div class="stbtn"><button id="sPrev">← Назад</button><button id="sNext" class="pri">Далі →</button></div>
+    </div>
+    <div class="stv">
+      <svg viewBox="0 0 300 330" role="img" aria-label="Акумулятор, що росте з кожним кроком розрахунку">
+        <rect x="70" y="20" width="160" height="290" rx="16" fill="none" stroke="#3E5A6A" stroke-width="5"/>
+        <rect x="125" y="6" width="50" height="16" rx="4" fill="#3E5A6A"/>
+        <g id="layers"></g>
+      </svg>
+      <div class="stnum" id="stNum">480 Вт·год</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="t3"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 3</p><h2>Звідки беруться коефіцієнти</h2></div>
+  <div class="cards">
+    <div class="card"><div class="pic" style="background:#E3F0F5;font-size:40px">⚡</div><div><h3>ККД η ≈ 0,85–0,9</h3><p>Блок живлення, перетворювач чи інвертор перетворюють енергію акумулятора з втратами — частина йде в тепло. Якщо навантаження живиться через інвертор 220 В, беріть 0,85. Якщо від блока 12 В напряму — 0,9 і вище.</p></div></div>
+    <div class="card"><div class="pic" style="background:#FFF3D6;font-size:40px">⏳</div><div><h3>Старіння k<sub>ст</sub> ≈ 1,25</h3><p>Акумулятор вважають «зношеним», коли його ємність падає приблизно до 80 % від нової. Щоб і в кінці служби він тримав потрібні години, закладаємо запас 1 ÷ 0,8 = 1,25.</p></div></div>
+    <div class="card"><div class="pic" style="background:#E8F0FB;font-size:40px">❄️</div><div><h3>Температура k<sub>t</sub></h3><p>У теплому приміщенні — 1,0. У неопалюваному складі чи на вулиці беріть запас: орієнтовно 1,2 біля 0 °C і до 1,5–2 для свинцевих акумуляторів на сильному морозі. Точні дані — в паспорті акумулятора.</p></div></div>
+    <div class="card"><div class="pic" style="background:#E6F6EC;font-size:40px">🔋</div><div><h3>Глибина розряду DoD</h3><p>Береться за типом акумулятора: свинцевий ≈ 0,5 для довгої служби, LiFePO₄ — 0,8–0,9. Це той самий коефіцієнт, який ми бачили в уроці 4.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t4"><div class="in">
+  <div class="head"><p class="eyebrow">Інтерактив</p><h2>Калькулятор ємності</h2>
+  <p>Підставте свої дані кнопками. Калькулятор покаже ампер-години і скільки акумуляторів знадобиться.</p></div>
+  <div class="calc5">
+    <div class="cin">
+      <div class="crow5"><span>Потужність системи</span><div class="step"><button data-k="P" data-d="-5">−</button><output id="oP"></output><button data-k="P" data-d="5">+</button></div></div>
+      <div class="crow5"><span>Час резерву</span><div class="res" id="cT"><button data-v="4">4 год</button><button data-v="8">8 год</button><button data-v="12">12 год</button><button data-v="24">24 год</button><button data-v="61">61 год</button></div></div>
+      <div class="crow5"><span>Напруга</span><div class="res" id="cU"><button data-v="12">12 В</button><button data-v="24">24 В</button><button data-v="48">48 В</button></div></div>
+      <div class="crow5"><span>Тип акумулятора</span><div class="res" id="cB"><button data-v="agm">AGM (DoD 0,5)</button><button data-v="lfp">LiFePO₄ (DoD 0,8)</button></div></div>
+      <div class="crow5"><span>Де стоїть</span><div class="res" id="cK"><button data-v="1">У теплі</button><button data-v="1.2">Біля 0 °C</button><button data-v="1.5">Мороз</button></div></div>
+      <div class="crow5"><span>Через що живимо</span><div class="res" id="cE"><button data-v="0.9">Блок 12/24 В</button><button data-v="0.85">Інвертор 220 В</button></div></div>
+    </div>
+    <div class="cout">
+      <div class="big5"><span>Потрібно</span><b id="rAh">—</b><small id="rWh"></small></div>
+      <div class="flow5" id="rFlow"></div>
+      <div class="pick" id="rPick"></div>
+      <p class="cnote" id="rNote"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="t5"><div class="in">
+  <div class="head"><p class="eyebrow">Практика</p><h2>Від ампер-годин до конкретних акумуляторів</h2>
+  <p>Розрахунок дав, наприклад, 70 А·год на 12 В. Що далі?</p></div>
+  <div class="theory">
+    <div class="tx">
+      <p><b>1. Округлюємо вгору</b> до найближчої ємності, яка існує. 70 А·год → один акумулятор 100 А·год або кілька менших.</p>
+      <p><b>2. Паралельне з'єднання</b> (плюс до плюса, мінус до мінуса) додає ємність при тій самій напрузі: два по 50 А·год 12 В = 100 А·год 12 В.</p>
+      <p><b>3. Послідовне з'єднання</b> (плюс одного до мінуса іншого) додає напругу при тій самій ємності: два по 12 В 50 А·год = 24 В 50 А·год. Так збирають батарею під інвертор 24 В.</p>
+      <p><b>4. Однакові акумулятори.</b> З'єднувати можна лише однакові: той самий тип, ємність, виробник і бажано однієї партії. Змішувати старі й нові, свинцеві й літієві не можна.</p>
+      <p><b>5. Перевіряємо, чи вміститься</b> в корпус блока живлення або шафу. Свинцевий 100 А·год важить близько 30 кг — це теж треба врахувати.</p>
+    </div>
+    <div class="chain">
+      <svg viewBox="0 0 520 300" role="img" aria-label="Паралельне і послідовне з'єднання акумуляторів">
+        <rect width="520" height="300" fill="#F6FAFC"/>
+        <text x="130" y="28" text-anchor="middle" font-family="Rubik,Arial" font-size="14" font-weight="700" fill="#18303E">Паралельно</text>
+        <text x="390" y="28" text-anchor="middle" font-family="Rubik,Arial" font-size="14" font-weight="700" fill="#18303E">Послідовно</text>
+        <g transform="translate(40,60)"><rect width="70" height="90" rx="8" fill="#2FB36D"/><text x="35" y="50" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#fff">12В 50</text></g>
+        <g transform="translate(150,60)"><rect width="70" height="90" rx="8" fill="#2FB36D"/><text x="35" y="50" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#fff">12В 50</text></g>
+        <path class="flow" d="M60 60 V44 H170 V60" stroke="#DA532C" stroke-width="4" fill="none"/>
+        <path class="flow" d="M90 150 V166 H200 V150" stroke="#24394A" stroke-width="4" fill="none"/>
+        <text x="130" y="200" text-anchor="middle" font-family="IBM Plex Mono" font-size="15" font-weight="600" fill="#1D7A49">= 12 В · 100 А·год</text>
+        <text x="130" y="222" text-anchor="middle" font-family="IBM Plex Sans,Arial" font-size="12" fill="#557080">ємність додається</text>
+        <g transform="translate(300,60)"><rect width="70" height="90" rx="8" fill="#5895A7"/><text x="35" y="50" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#fff">12В 50</text></g>
+        <g transform="translate(410,60)"><rect width="70" height="90" rx="8" fill="#5895A7"/><text x="35" y="50" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#fff">12В 50</text></g>
+        <path class="flow" d="M350 60 V44 H430 V60" stroke="#7A5AE0" stroke-width="4" fill="none"/>
+        <path d="M320 150 V176" stroke="#24394A" stroke-width="4"/><path d="M460 60 V40" stroke="#DA532C" stroke-width="4"/>
+        <text x="390" y="200" text-anchor="middle" font-family="IBM Plex Mono" font-size="15" font-weight="600" fill="#3E7487">= 24 В · 50 А·год</text>
+        <text x="390" y="222" text-anchor="middle" font-family="IBM Plex Sans,Arial" font-size="12" fill="#557080">напруга додається</text>
+        <text x="260" y="270" text-anchor="middle" font-family="IBM Plex Sans,Arial" font-size="13" fill="#18303E">Енергія в обох випадках однакова: 1200 Вт·год</text>
+      </svg>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t6"><div class="in">
+  <div class="task">
+    <div><span class="badge">🧮 Міні-задача 1</span>
+      <h3>Скільки А·год свинцевого акумулятора?</h3>
+      <p class="q">Система споживає <b>40 Вт</b>, резерв потрібен на <b>12 годин</b>, акумулятор <b>AGM 12 В</b> (DoD = <b>0,5</b>), ККД <b>0,9</b>. Запаси на старіння і температуру поки не враховуємо. Скільки ампер-годин потрібно? Округліть до десятих.</p>
+      <div class="ans"><input id="aIn" type="number" step="0.1" inputmode="decimal" placeholder="?" aria-label="Ємність в ампер-годинах"><span class="u">А·год</span><button class="chk" id="aChk">Перевірити</button></div>
+      <div class="tries" id="aTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="aFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div>
+      <div class="formula small" id="aF">C = P × t ÷ (U × DoD × η)</div>
+      <div class="res2" id="aRes"></div></div>
+  </div>
+  <div class="task" style="margin-top:22px">
+    <div><span class="badge">🧮 Міні-задача 2</span>
+      <h3>А на 61 годину?</h3>
+      <p class="q">Та сама система складу <b>60 Вт</b>, але тепер на блекаут <b>61 година</b>. Акумулятор <b>LiFePO₄ 12,8 В</b>, DoD <b>0,9</b>, ККД <b>0,9</b>, запас на старіння <b>1,25</b>, у теплі. Скільки ампер-годин? Округліть до цілого.</p>
+      <div class="ans"><input id="bIn" type="number" step="1" inputmode="decimal" placeholder="?" aria-label="Ємність в ампер-годинах"><span class="u">А·год</span><button class="chk" id="bChk">Перевірити</button></div>
+      <div class="tries" id="bTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="bFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div>
+      <div class="formula small" id="bF">C = P × t ÷ (U × DoD × η) × kст</div>
+      <div class="blocks" id="bBl"></div>
+      <div class="res2" id="bRes"></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="t7"><div class="in">
+  <div class="quiz"><span class="qbadge">❓ Питання 1</span>
+    <h3>Навіщо в розрахунок закладають коефіцієнт старіння 1,25?</h3>
+    <div class="opts" id="opts1">
+      <button data-ok="0">Щоб продати більший акумулятор</button>
+      <button data-ok="1">Щоб і через роки, коли ємність впаде до ~80 %, резерв тримав потрібні години</button>
+      <button data-ok="0">Бо акумулятор заряджається лише на 80 %</button>
+      <button data-ok="0">Це запас на мороз</button>
+    </div><div class="fb" id="q1Fb"></div></div>
+  <div class="quiz" style="margin-top:18px"><span class="qbadge">❓ Питання 2</span>
+    <h3>Розрахунок для 12 В дав 200 А·год. Скільки ампер-годин буде, якщо зібрати систему на 24 В з тією ж енергією?</h3>
+    <div class="opts" id="opts2">
+      <button data-ok="0">400 А·год</button>
+      <button data-ok="1">100 А·год</button>
+      <button data-ok="0">200 А·год, напруга не впливає</button>
+      <button data-ok="0">50 А·год</button>
+    </div><div class="fb" id="q2Fb"></div></div>
+</div></section>
+
+<section class="sec alt"><div class="in">
+  <div class="rem"><h2>Запам'ятай</h2><ul>
+    <li>C = P × t ÷ (U × DoD × η) × k<sub>ст</sub> × k<sub>t</sub>.</li>
+    <li>P — нічна потужність з таблиці навантаження, t — години з норми або ТЗ.</li>
+    <li>DoD: свинцевий ≈ 0,5, LiFePO₄ ≈ 0,8–0,9. ККД ≈ 0,85–0,9. Старіння ≈ 1,25. Температура — від 1,0 і більше.</li>
+    <li>Результат округлюємо вгору до реальних акумуляторів. Паралельно — більше ампер-годин, послідовно — більша напруга.</li>
+    <li>Якщо для блекауту виходять сотні ампер-годин — це сигнал додати генератор або сонячні панелі.</li>
+  </ul></div>
+  <div class="next"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#5895A7" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l4 4-4 4"/></svg>
+  <div><b>Далі — урок 6: Обладнання для резерву</b><br><span>Будинок, склад чи завод: яке обладнання і яку схему обрати під масштаб об'єкта.</span></div></div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+const {$,R}=RZ;RZ.count('heroNum',70);
+/* steps */
+const VAL=['480 Вт·год','40 А·год','50 А·год','55,6 А·год','69,4 А·год','≈ 70 А·год'];
+const LAY=[[40,'#5895A7','енергія'],[40,'#7A5AE0','÷ U'],[10,'#2FB36D','÷ DoD'],[5.6,'#DA532C','÷ η'],[13.8,'#F2B134','× kст'],[0.6,'#2D5BB5','× kt']];
+let sc=0;
+function sdraw(){document.querySelectorAll('.st0').forEach((e,i)=>{e.classList.toggle('on',i===sc);e.classList.toggle('done',i<sc)});$('stNum').textContent=VAL[sc];
+  // battery height scale: 70 Ah = 280px
+  const H=280/70;let y=306,html='';
+  const amounts=[40,0,10,5.6,13.8,0.6];
+  for(let i=0;i<=sc;i++){if(i===1)continue;const h=amounts[i]*H;y-=h;html+='<rect x="76" y="'+y+'" width="148" height="'+h+'" fill="'+LAY[i][1]+'" rx="6"/>';if(h>16)html+='<text x="150" y="'+(y+h/2+5)+'" text-anchor="middle" font-family="IBM Plex Mono" font-size="13" font-weight="600" fill="#fff">'+(i===0?(sc>=1?'40 А·год':'480 Вт·год'):LAY[i][2]+' +'+String(amounts[i]).replace('.',','))+'</text>'}
+  $('layers').innerHTML=html;$('sPrev').disabled=sc===0;$('sNext').textContent=sc===5?'↺ З початку':'Далі →'}
+$('sNext').onclick=()=>{sc=sc===5?0:sc+1;sdraw()};$('sPrev').onclick=()=>{if(sc>0){sc--;sdraw()}};sdraw();
+/* calculator */
+const S={P:60,t:8,U:12,b:'lfp',k:1,e:0.9};
+function grp(id,key,num){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{S[key]=num?+b.dataset.v:b.dataset.v;upd()})}
+grp('cT','t',1);grp('cU','U',1);grp('cB','b',0);grp('cK','k',1);grp('cE','e',1);
+document.querySelectorAll('.crow5 .step button').forEach(b=>b.onclick=()=>{S.P=Math.max(5,Math.min(2000,S.P+ +b.dataset.d));upd()});
+const fmt=(v,d)=>v.toFixed(d).replace('.',',');
+function upd(){
+  const mark=(id,v)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(v)));
+  mark('cT',S.t);mark('cU',S.U);mark('cB',S.b);mark('cK',S.k);mark('cE',S.e);$('oP').textContent=S.P+' Вт';
+  const dod=S.b==='lfp'?0.8:0.5,Unom=S.b==='lfp'?(S.U===12?12.8:S.U===24?25.6:51.2):S.U;
+  const E=S.P*S.t,C=E/(Unom*dod*S.e)*1.25*S.k,Wh=C*Unom;
+  $('rAh').textContent=Math.ceil(C)+' А·год';$('rWh').textContent='на '+fmt(Unom,1)+' В · ≈ '+Math.round(Wh)+' Вт·год';
+  $('rFlow').innerHTML=S.P+' Вт × '+S.t+' год = <b>'+E+' Вт·год</b><br>÷ ('+fmt(Unom,1)+' В × '+String(dod).replace('.',',')+' × '+String(S.e).replace('.',',')+') × 1,25 × '+String(S.k).replace('.',',')+'<br>= <b>'+fmt(C,1)+' А·год</b>';
+  // pick
+  let html='';
+  if(S.b==='lfp'){const opts=S.U===12?[[50,'Ritar R-LFP12.8V50AH','https://viatec.ua/product/Ritar-R-LFP128V50AHnob','12,8 В, 50 А·год'],[24,'Ritar R-LFP12.8V24AH','https://viatec.ua/product/Ritar-R-LFP128V24AH','12,8 В, 24 А·год']]:S.U===24?[[50,'Ritar LFP25.6V50AH G3','https://viatec.ua/product/Ritar-LFP256V50AH-G3-bl-pidigriv','25,6 В, 50 А·год, з підігрівом']]:[];
+    opts.forEach(o=>{const n=Math.ceil(C/o[0]);html+='<a href="'+o[2]+'" target="_blank" rel="noopener"><span class="q">'+n+'×</span><span><b>'+o[1]+'</b><span>'+o[3]+(n>1?', паралельно':'')+'</span></span></a>'});
+    if(S.U===48)html='<div class="pk"><span class="q">→</span><span><b>Батарейна система 48 В</b><span>для 48 В беруть готові стійкові батареї під інвертор — див. урок 6</span></span></div>'}
+  else{const opts=[[18,'Ritar RT12180','https://viatec.ua/product/Ritar-RT12180','AGM, 12 В, 18 А·год'],[7,'Ritar RT1270','https://viatec.ua/product/Ritar-RT1270','AGM, 12 В, 7 А·год']];const ser=S.U/12;
+    opts.forEach(o=>{const par=Math.ceil(C/o[0]);const n=par*ser;html+='<a href="'+o[2]+'" target="_blank" rel="noopener"><span class="q">'+n+'×</span><span><b>'+o[1]+'</b><span>'+o[3]+(ser>1?', по '+ser+' послідовно':'')+(par>1?', '+par+' паралельно':'')+'</span></span></a>'})}
+  $('rPick').innerHTML=html;
+  const n=$('rNote');n.className='cnote';
+  if(Wh>3000){n.classList.add('warn');n.innerHTML='⚠ Понад 3 кВт·год — це вже велика батарея. Для такого часу резерву вигідніше поставити менший акумулятор і генератор з АВР або сонячні панелі.'}
+  else if(S.b==='agm'&&C>100){n.classList.add('warn');n.innerHTML='⚠ Багато свинцевих акумуляторів — це вага і часті заміни. Порівняйте з LiFePO₄.'}
+  else n.innerHTML='Результат уже з запасом на старіння 1,25. Округлюйте вгору до реальних акумуляторів.'}
+upd();
+/* tasks */
+RZ.task('a',88.9,{ok:'✅ Правильно! 480 ÷ 5,4 ≈ 88,9 А·год.',h1:'Не зовсім. Спочатку енергія: 40 Вт × 12 год. Потім ділимо на 12 × 0,5 × 0,9.',h2:'Остання спроба: 480 ÷ (12 × 0,5 × 0,9) = 480 ÷ 5,4.'},
+ ()=>{$('aF').textContent='C = 40 × 12 ÷ (12 × 0,5 × 0,9) = 480 ÷ 5,4';$('aRes').innerHTML='≈ <b>88,9 А·год</b>. Зі старінням 1,25 вийде вже 111 А·год — це 6–7 акумуляторів по 18 А·год. Ось чому для довгого резерву свинцеві незручні.'},0.6);
+RZ.task('b',441,{ok:'✅ Правильно! Близько 441 А·год.',h1:'Не зовсім. Енергія: 60 × 61 = 3660 Вт·год. Знаменник: 12,8 × 0,9 × 0,9.',h2:'Остання спроба: 3660 ÷ 10,368 ≈ 353, і ще помножте на 1,25.'},
+ ()=>{$('bF').textContent='C = 60 × 61 ÷ (12,8 × 0,9 × 0,9) × 1,25';const bl=$('bBl');bl.innerHTML='';for(let i=0;i<9;i++){const e=document.createElement('i');e.style.background='var(--green)';e.style.animationDelay=(i*.12)+'s';e.textContent='50 А·год';bl.appendChild(e)}
+  setTimeout(()=>$('bRes').innerHTML='≈ <b>441 А·год</b> — це дев\'ять LiFePO₄ по 50 А·год, понад 5 кВт·год. Технічно можливо, але дорого. Розумніше: акумулятор на 8–12 годин плюс генератор з АВР або сонячні панелі.',1200)},3);
+RZ.quiz('opts1','q1Fb','✅ Так. З роками ємність падає. Акумулятор вважають зношеним приблизно при 80 % ємності, і запас 1,25 гарантує, що резерв тримає потрібні години до кінця служби.','Не так. Згадайте, що відбувається з ємністю акумулятора з роками.');
+RZ.quiz('opts2','q2Fb','✅ Так. Енергія = U × C. Подвоюємо напругу — ампер-годин треба вдвічі менше: 100 А·год на 24 В = 200 А·год на 12 В.','Не так. Енергія не змінилась, а E = U × C. Що буде з C, якщо U подвоїти?');
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

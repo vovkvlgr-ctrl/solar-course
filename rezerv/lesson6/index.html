@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Урок 6 · Обладнання для резерву</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+.formula{font-family:var(--mono);font-size:20px;font-weight:600;color:var(--terra);background:#FFF4EF;border:2px dashed #F2B79F;border-radius:12px;padding:12px 16px;margin:6px 0 14px;text-align:center}
+.formula.small{margin:0 0 12px}
+.gauge{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(24,48,62,.1);display:flex;flex-direction:column;align-items:center;gap:10px}
+.gauge svg{width:100%;max-width:360px;height:auto}
+#needle{transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.gtxt{font-family:var(--mono);font-size:18px}.gtxt b{color:var(--terra)}
+.gauge .step{display:flex;align-items:center;gap:10px}
+.gauge .step button{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:#F6FAFC;cursor:pointer;font-size:22px;font-weight:700;color:var(--navy)}
+.gauge .step output{font-size:14px;color:var(--muted)}
+.gmsg{font-size:15px;text-align:center;min-height:44px}
+.ups{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(24,48,62,.1)}
+.upsv{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center;margin-top:14px}
+.upsv svg{width:100%;height:auto;border-radius:12px}
+.upsd h3{font-size:19px;margin-bottom:6px}.upsd p{font-size:15px;color:var(--muted);margin-bottom:8px}
+.upsd .tm{display:inline-block;font-family:var(--mono);font-weight:700;font-size:18px;color:#fff;background:var(--terra);padding:4px 12px;border-radius:8px;margin-bottom:8px}
+.objs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.objs button{cursor:pointer;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+.objs span{font-size:34px}.objs b{font-family:var(--display);font-size:19px}.objs small{font-size:13.5px;color:var(--muted)}
+.objs button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}.objs button[aria-pressed="true"] small{color:#C9DDE6}
+.obj{margin-top:16px;background:var(--card);border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(24,48,62,.1);display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.obj>*{min-width:0}
+.obj svg{width:100%;height:auto}
+.obj h3{font-size:20px;margin-bottom:8px}
+.obj p{font-size:15.5px;color:var(--muted);margin-bottom:10px}
+.obj .lst{display:flex;flex-direction:column;gap:8px}
+.obj .lst a{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#F4F8FA;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.obj .lst a:hover{border-color:var(--teal)}
+.obj .lst b{font-size:14.5px}.obj .lst span{font-size:13px;color:var(--muted)}
+.obj .anim>*{animation:pin .5s both}
+.wiz{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(24,48,62,.1);min-height:220px}
+.wiz .wq{font-family:var(--display);font-size:22px;font-weight:600;margin-bottom:6px}
+.wiz .wp{font-size:14px;color:var(--muted);margin-bottom:14px}
+.wiz .wo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wiz .wo button{cursor:pointer;text-align:left;font-size:16px;padding:14px 16px;border-radius:12px;border:2px solid var(--line);background:#F8FBFC;color:var(--ink)}
+.wiz .wo button:hover{border-color:var(--teal)}
+.wiz .trail{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.wiz .trail span{font-size:13px;background:#EAF2F6;padding:4px 10px;border-radius:999px;color:var(--navy)}
+.wiz .rec{display:flex;flex-direction:column;gap:10px;animation:pin .5s both}
+.wiz .rec h3{font-size:22px;color:var(--terra)}
+.wiz .rec ul{margin:0;padding-left:20px}.wiz .rec li{margin-bottom:6px}
+.wiz .again{align-self:flex-start;cursor:pointer;border:2px solid var(--line);background:#F6FAFC;border-radius:10px;padding:9px 16px;font-weight:700}
+@media (max-width:900px){.upsv,.obj{grid-template-columns:1fr}.objs,.wiz .wo{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body data-lesson="6">
+<div class="top"><div class="in">
+  <div class="crs">Резервне живлення об'єктів безпеки · <b>Урок 6 з 8</b></div>
+  <div class="prog" aria-label="Урок 6 з 8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+  <button class="fs" id="fsBtn">⤢ На весь екран</button>
+</div></div>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <p class="eyebrow">Урок 6 · Обладнання для резерву</p>
+      <h1>Будинок, склад чи завод — <span>своя схема</span></h1>
+      <p class="lead">Ампер-години пораховані. Тепер підбираємо обладнання: блок живлення чи ДБЖ, який саме ДБЖ, коли потрібен інвертор і генератор. Розберемо три типові об'єкти і алгоритм вибору.</p>
+      <div class="chips"><span>⏱ 40 хвилин</span><span>📖 теорія</span><span>🏭 3 типові об'єкти</span><span>🧭 алгоритм вибору</span><span>🧮 2 задачі</span><span>❓ 2 питання</span></div>
+    </div>
+    <div class="count">
+      <div class="lbl">Запас потужності блока чи ДБЖ</div>
+      <div class="num" id="heroNum">0</div>
+      <div class="unit">% і більше</div>
+      <div class="sub">щоб не працювати на межі</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Зміст уроку"><div class="in">
+  <a href="#t1">1. Підбір за потужністю</a>
+  <a href="#t2">2. Які бувають ДБЖ</a>
+  <a href="#t3">3. Інвертор і генератор</a>
+  <a href="#t4">4. Три типові об'єкти</a>
+  <a href="#t5">5. Алгоритм вибору</a>
+  <a href="#t6">6. Задачі</a>
+  <a href="#t7">7. Перевір себе</a>
+</div></nav>
+
+<section class="sec" id="t1"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 1</p><h2>Підбір за потужністю: запас і ВА проти Вт</h2>
+  <p>Окрім ємності акумулятора, пристрій резерву має витримати саму потужність навантаження.</p></div>
+  <div class="theory">
+    <div class="tx">
+      <p><b>Блок живлення 12/24 В</b> підбираємо за струмом. Сумарний струм навантаження + запас 20–30 %. Навантаження 4 А → блок щонайменше на 5 А. Пам'ятайте, що частину струму блок витрачає на заряд акумулятора.</p>
+      <p><b>ДБЖ 220 В</b> має дві цифри: <b>ВА</b> (повна потужність) і <b>Вт</b> (активна). Реєстратори, комутатори і комп'ютери мають імпульсні блоки живлення, тому їхня реальна потужність у ватах менша за «вольт-ампери». На корпусі ДБЖ найбільше написано ВА, а ми звіряємося з <b>Вт</b>.</p>
+      <div class="formula">Вт = ВА × коефіцієнт потужності</div>
+      <p>Наприклад, EnerGenie EG-UPS-002 — це 850 ВА, але лише 510 Вт. Навантаження 300 Вт він витримає з запасом, а 600 Вт — ні.</p>
+      <div class="info"><b>Правило:</b> завантажуйте блок чи ДБЖ не більше ніж на 70–80 % від номіналу у ватах. Так він менше гріється, довше служить і витримує пускові струми.</div>
+    </div>
+    <div class="gauge">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Завантаження ДБЖ">
+        <path d="M30 170 A130 130 0 0 1 290 170" fill="none" stroke="#E3ECF1" stroke-width="26"/>
+        <path d="M30 170 A130 130 0 0 1 238 74" fill="none" stroke="#2FB36D" stroke-width="26"/>
+        <path d="M238 74 A130 130 0 0 1 272 116" fill="none" stroke="#F2B134" stroke-width="26"/>
+        <path d="M272 116 A130 130 0 0 1 290 170" fill="none" stroke="#E04A3A" stroke-width="26"/>
+        <g id="needle" style="transform-origin:160px 170px"><path d="M160 170 L160 60" stroke="#18303E" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="170" r="10" fill="#18303E"/></g>
+        <text x="30" y="194" font-family="IBM Plex Mono" font-size="11" fill="#557080">0</text><text x="276" y="194" font-family="IBM Plex Mono" font-size="11" fill="#557080">100%</text>
+      </svg>
+      <div class="gtxt"><b id="gW">300 Вт</b> з <span>510 Вт</span> · <b id="gP">59 %</b></div>
+      <div class="step"><button id="gm">−</button><output>навантаження</output><button id="gp">+</button></div>
+      <p class="gmsg" id="gMsg"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t2"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 2</p><h2>Які бувають ДБЖ</h2>
+  <p>ДБЖ відрізняються тим, як вони поводяться в момент зникнення мережі. Натисніть на тип і подивіться, що відбувається з напругою на виході.</p></div>
+  <div class="ups">
+    <div class="res" id="upsT" role="group" aria-label="Тип ДБЖ">
+      <button data-u="off" aria-pressed="false">Резервний (offline)</button>
+      <button data-u="li" aria-pressed="true">Лінійно-інтерактивний</button>
+      <button data-u="on" aria-pressed="false">Онлайн (подвійне перетворення)</button>
+    </div>
+    <div class="upsv">
+      <svg viewBox="0 0 600 180" role="img" aria-label="Синусоїда на виході ДБЖ при зникненні мережі">
+        <rect width="600" height="180" fill="#F6FAFC"/>
+        <line x1="0" y1="90" x2="600" y2="90" stroke="#D3E0E7"/>
+        <line x1="300" y1="10" x2="300" y2="170" stroke="#E04A3A" stroke-dasharray="5 5"/>
+        <text x="306" y="22" font-family="IBM Plex Sans,Arial" font-size="12" font-weight="600" fill="#B4291B">мережа зникла</text>
+        <path id="wave" fill="none" stroke="#3E7487" stroke-width="3"/>
+      </svg>
+      <div class="upsd" id="upsD"></div>
+    </div>
+  </div>
+  <div class="eq" style="margin-top:18px"><div class="h">ДБЖ на viatec.ua</div><ul>
+    <li><a href="https://viatec.ua/product/EG-UPS-002" target="_blank" rel="noopener"><b>EnerGenie EG-UPS-002</b><span>лінійно-інтерактивний, 850 ВА / 510 Вт</span></a></li>
+    <li><a href="https://viatec.ua/product/EG-UPS-036" target="_blank" rel="noopener"><b>EnerGenie EG-UPS-036</b><span>лінійно-інтерактивний, 3000 ВА / 1800 Вт</span></a></li>
+    <li><a href="https://viatec.ua/product/DS-UPS1000-REU" target="_blank" rel="noopener"><b>Hikvision DS-UPS1000-R/EU</b><span>1000 ВА, для стійки</span></a></li>
+    <li><a href="https://viatec.ua/product/Westech-EAP-DUALULTIMATE-1500va-1050w" target="_blank" rel="noopener"><b>Westech EAP DUAL ULTIMATE</b><span>1500 ВА / 1050 Вт, чиста синусоїда, зовнішні АКБ</span></a></li>
+  </ul></div>
+</div></section>
+
+<section class="sec" id="t3"><div class="in">
+  <div class="head"><p class="eyebrow">Теорія · частина 3</p><h2>Інвертор з батареєю і генератор</h2>
+  <p>Коли резерв потрібен на добу і більше або для великої системи, звичайного ДБЖ мало.</p></div>
+  <div class="cards">
+    <div class="card"><div class="pic" style="background:#E6F6EC;font-size:42px">🔋</div><div><h3>Гібридний інвертор + LiFePO₄</h3><p>Інвертор живить навантаження від мережі, а при її зникненні — від батареї на кілька кВт·год. Перемикання — мілісекунди. Можна підключити сонячні панелі і генератор. Для об'єкта, де відключення щоденні.</p><p class="note" style="color:#1D7A49">Наприклад: MUST PV18-3224 VPM II, Victron MultiPlus-II</p></div></div>
+    <div class="card"><div class="pic" style="background:#EEE8FD;font-size:42px">⛽</div><div><h3>Генератор з АВР</h3><p>Блок АВР бачить зникнення мережі і запускає генератор. Але запуск триває десятки секунд, тому генератор ніколи не ставлять без акумуляторного буфера: ДБЖ або інвертор тримають систему, поки генератор розганяється.</p><p class="note" style="color:#5636B8">Наприклад: Hyundai HHY 7050FE ATS, HHY 10050FE ATS</p></div></div>
+    <div class="card"><div class="pic" style="background:#FFF3D6;font-size:42px">☀️</div><div><h3>Сонячні панелі</h3><p>Підзаряджають батарею вдень під час довгого блекауту. Для системи безпеки на 60–100 Вт кількох панелей може вистачити, щоб пережити кілька діб без пального. Детально — в курсі «Розрахунок гібридної СЕС».</p></div></div>
+    <div class="card"><div class="pic" style="background:#FCE8E4;font-size:42px">⚠️</div><div><h3>Що не можна</h3><p>Живити систему безпеки напряму від генератора без буфера: кожен запуск і кожне перемикання — перезавантаження камер і реєстратора. А дешевий генератор без стабілізації ще й «гуляє» напругою.</p></div></div>
+  </div>
+  <div class="chain" style="margin-top:18px">
+    <svg viewBox="0 0 900 220" role="img" aria-label="Схема: мережа, АВР, генератор, інвертор з батареєю, система безпеки">
+      <rect width="900" height="220" fill="#F6FAFC"/>
+      <g font-family="IBM Plex Sans,Arial" font-size="13" font-weight="600" fill="#18303E" text-anchor="middle">
+        <rect x="20" y="40" width="120" height="50" rx="10" fill="#E3F0F5"/><text x="80" y="70">⚡ Мережа</text>
+        <rect x="20" y="130" width="120" height="50" rx="10" fill="#EEE8FD"/><text x="80" y="160">⛽ Генератор</text>
+        <rect x="210" y="85" width="110" height="50" rx="10" fill="#FFF1D6"/><text x="265" y="115">АВР</text>
+        <rect x="390" y="70" width="170" height="80" rx="12" fill="#2FB36D"/><text x="475" y="104" fill="#fff">Інвертор / ДБЖ</text><text x="475" y="124" fill="#fff" font-weight="400" font-size="12">+ батарея LiFePO₄</text>
+        <rect x="640" y="85" width="230" height="50" rx="10" fill="#DDF0F5"/><text x="755" y="115">📷 🔒 🚨 система безпеки</text>
+        <rect x="390" y="0" width="170" height="40" rx="10" fill="#FFF3D6"/><text x="475" y="25">☀️ сонячні панелі</text>
+      </g>
+      <path class="flow" d="M140 65 H180 V100 H210" stroke="#F2B134" stroke-width="4" fill="none"/>
+      <path class="flow" d="M140 155 H180 V120 H210" stroke="#7A5AE0" stroke-width="4" fill="none"/>
+      <path class="flow" d="M320 110 H390" stroke="#F2B134" stroke-width="4" fill="none"/>
+      <path class="flow" d="M475 40 V70" stroke="#F2B134" stroke-width="4" fill="none"/>
+      <path class="flow" d="M560 110 H640" stroke="#2FB36D" stroke-width="4" fill="none"/>
+      <text x="450" y="200" text-anchor="middle" font-family="IBM Plex Sans,Arial" font-size="13" fill="#557080">Батарея тримає систему, поки генератор запускається, а вдень її підзаряджають панелі</text>
+    </svg>
+  </div>
+</div></section>
+
+<section class="sec alt" id="t4"><div class="in">
+  <div class="head"><p class="eyebrow">Практика</p><h2>Три типові об'єкти</h2>
+  <p>Оберіть об'єкт — і побачите типову схему резерву з обладнанням з каталогу viatec.ua.</p></div>
+  <div class="objs" id="objs">
+    <button data-o="home" aria-pressed="true"><span>🏠</span><b>Будинок, офіс</b><small>4–8 камер, домофон, сигналізація</small></button>
+    <button data-o="wh" aria-pressed="false"><span>🏬</span><b>Склад, магазин</b><small>16 камер, СКУД, сигналізація</small></button>
+    <button data-o="plant" aria-pressed="false"><span>🏭</span><b>Підприємство</b><small>50+ камер, серверна, кілька будівель</small></button>
+  </div>
+  <div class="obj" id="obj"></div>
+</div></section>
+
+<section class="sec" id="t5"><div class="in">
+  <div class="head"><p class="eyebrow">Інтерактив</p><h2>Алгоритм вибору</h2>
+  <p>Відповідайте на питання — і отримаєте рекомендацію. Так само можна пройти цей алгоритм разом із замовником.</p></div>
+  <div class="wiz" id="wiz"></div>
+</div></section>
+
+<section class="sec alt" id="t6"><div class="in">
+  <div class="task">
+    <div><span class="badge">🧮 Міні-задача 1</span>
+      <h3>Блок на скільки ампер?</h3>
+      <p class="q">Навантаження на блоці 12 В — <b>4 А</b>. Закладаємо запас <b>25 %</b>. На який мінімальний струм має бути блок живлення?</p>
+      <div class="ans"><input id="aIn" type="number" step="0.1" inputmode="decimal" placeholder="?" aria-label="Струм в амперах"><span class="u">А</span><button class="chk" id="aChk">Перевірити</button></div>
+      <div class="tries" id="aTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="aFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div>
+      <div class="sb"><div class="ln"><span>Навантаження</span><div><i id="a1" style="width:0;background:var(--teal)">4 А</i></div></div>
+      <div class="ln"><span>+ 25 %</span><div><i id="a2" style="width:0;background:var(--amber)">5 А</i></div></div></div>
+      <div class="res2" id="aRes"></div></div>
+  </div>
+  <div class="task" style="margin-top:22px">
+    <div><span class="badge">🧮 Міні-задача 2</span>
+      <h3>ДБЖ на скільки ВА?</h3>
+      <p class="q">У серверній шафі — реєстратор, комутатор і роутер на <b>300 Вт</b>. У ДБЖ коефіцієнт потужності <b>0,6</b> (тобто Вт = ВА × 0,6). Яка мінімальна повна потужність ДБЖ у ВА, без запасу?</p>
+      <div class="ans"><input id="bIn" type="number" step="1" inputmode="decimal" placeholder="?" aria-label="Потужність у ВА"><span class="u">ВА</span><button class="chk" id="bChk">Перевірити</button></div>
+      <div class="tries" id="bTries"><span>Спроби:</span><i></i><i></i><i></i></div><div class="fb" id="bFb"></div></div>
+    <div class="solve"><div class="lab">Розв'язок з'явиться тут</div>
+      <div class="formula small" id="bF">ВА = Вт ÷ 0,6</div><div class="res2" id="bRes"></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="t7"><div class="in">
+  <div class="quiz"><span class="qbadge">❓ Питання 1</span>
+    <h3>Чому генератор з АВР не можна ставити без акумуляторного буфера?</h3>
+    <div class="opts" id="opts1">
+      <button data-ok="0">Генератор не працює з камерами</button>
+      <button data-ok="1">Запуск генератора триває десятки секунд, і без буфера система перезавантажиться</button>
+      <button data-ok="0">Так вимагає пожежна інспекція</button>
+      <button data-ok="0">Генератор дає постійний струм</button>
+    </div><div class="fb" id="q1Fb"></div></div>
+  <div class="quiz" style="margin-top:18px"><span class="qbadge">❓ Питання 2</span>
+    <h3>Для серверної, де навіть коротке просідання напруги перезавантажує обладнання, який ДБЖ кращий?</h3>
+    <div class="opts" id="opts2">
+      <button data-ok="0">Резервний (offline) — найдешевший</button>
+      <button data-ok="0">Будь-який, різниці немає</button>
+      <button data-ok="1">Онлайн (подвійне перетворення) — перемикання 0 мс</button>
+      <button data-ok="0">Лінійно-інтерактивний без акумулятора</button>
+    </div><div class="fb" id="q2Fb"></div></div>
+</div></section>
+
+<section class="sec alt"><div class="in">
+  <div class="rem"><h2>Запам'ятай</h2><ul>
+    <li>Блок живлення — за струмом з запасом 20–30 %. ДБЖ — за ватами, а не за ВА.</li>
+    <li>Резервний ДБЖ найпростіший, лінійно-інтерактивний — найпоширеніший, онлайн — 0 мс для критичного обладнання.</li>
+    <li>Для доби і більше — інвертор з LiFePO₄. Для кількох діб — додати генератор з АВР або сонячні панелі.</li>
+    <li>Генератор завжди працює разом з акумуляторним буфером.</li>
+    <li>Схему обираємо за масштабом об'єкта: блоки 12 В → ДБЖ у шафі → інвертор з батареєю і генератор.</li>
+  </ul></div>
+  <div class="next"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#5895A7" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l4 4-4 4"/></svg>
+  <div><b>Далі — урок 7: Монтаж і безпека</b><br><span>Кабелі, запобіжники, вентиляція, падіння напруги і типові помилки в шафі.</span></div></div>
+</div></section>
+
+<script src="../common.js"></script>
+<script>
+const {$,R}=RZ;RZ.count('heroNum',25);
+/* gauge */
+let gw=300;const GMAX=510;
+function gset(){const p=gw/GMAX;$('needle').style.transform='rotate('+(-90+Math.min(1.08,p)*180)+'deg)';$('gW').textContent=gw+' Вт';$('gP').textContent=Math.round(p*100)+' %';
+  $('gMsg').innerHTML=p<=.8?'<b style="color:#1D7A49">Нормально.</b> Запас є, ДБЖ не перегрівається.':p<=1?'<b style="color:#9A6406">На межі.</b> Працюватиме, але без запасу на пускові струми і з меншим часом резерву.':'<b style="color:#B4291B">Перевантаження!</b> ДБЖ вимкне вихід або не перейде на батарею.'}
+$('gm').onclick=()=>{gw=Math.max(50,gw-50);gset()};$('gp').onclick=()=>{gw=Math.min(600,gw+50);gset()};gset();
+/* UPS waves */
+const U={off:{gap:10,name:'Резервний (offline)',tm:'≈ 5–12 мс',p:['Поки є мережа, навантаження живиться напряму від неї. Коли мережа зникає, реле перемикає вихід на інвертор — з короткою перервою.','Найдешевший. Підходить для простого обладнання, але не для чутливої техніки.']},
+ li:{gap:4,name:'Лінійно-інтерактивний',tm:'≈ 2–6 мс',p:['Як резервний, але з автотрансформатором, який вирівнює напругу мережі без переходу на батарею.','Найпоширеніший тип для серверних шаф систем безпеки: добрий баланс ціни і захисту.']},
+ on:{gap:0,name:'Онлайн (подвійне перетворення)',tm:'0 мс',p:['Навантаження завжди живиться від інвертора, а мережа лише заряджає батарею. Перемикати нічого — перерви немає.','Для критичного обладнання: серверів, медицини, ЧПУ. Дорожчий і має трохи нижчий ККД. Про це ж — вебінар «Перемикання 0 мс: міф чи реальність?».']}};
+function uset(k){document.querySelectorAll('#upsT button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===k));const u=U[k];let d='';
+  for(let x=0;x<=600;x+=2){let y;if(x<300)y=90-60*Math.sin(x/600*2*Math.PI*6);else if(x<300+u.gap*6)y=90;else y=90-60*Math.sin((x-u.gap*6)/600*2*Math.PI*6);d+=(x?'L':'M')+x+' '+y.toFixed(1)}
+  $('wave').setAttribute('d',d);$('wave').setAttribute('stroke',u.gap?'#3E7487':'#2FB36D');
+  $('upsD').innerHTML='<span class="tm">'+u.tm+'</span><h3>'+u.name+'</h3>'+u.p.map(x=>'<p>'+x+'</p>').join('')}
+document.querySelectorAll('#upsT button').forEach(b=>b.onclick=()=>uset(b.dataset.u));uset('li');
+/* objects */
+const O={
+ home:{h:'Будинок або невеликий офіс',p:'Кілька камер 12 В або PoE, реєстратор, домофон, сигналізація. Відключення за графіком — резерв на 4–8 годин.',
+  svg:'<rect x="10" y="60" width="140" height="70" rx="10" fill="#5895A7"/><text x="80" y="92" text-anchor="middle" fill="#fff" font-weight="700">ББЖ 12 В</text><text x="80" y="112" text-anchor="middle" fill="#DCEAF0" font-size="12">АКБ 7–18 А·год</text><rect x="10" y="160" width="140" height="70" rx="10" fill="#7A5AE0"/><text x="80" y="192" text-anchor="middle" fill="#fff" font-weight="700">ДБЖ 850 ВА</text><text x="80" y="212" text-anchor="middle" fill="#E5DCFF" font-size="12">реєстратор + роутер</text><path class="flow" d="M150 95 H220" stroke="#2FB36D" stroke-width="4" fill="none"/><path class="flow" d="M150 195 H220" stroke="#2FB36D" stroke-width="4" fill="none"/><rect x="220" y="70" width="170" height="50" rx="10" fill="#E3F0F5"/><text x="305" y="100" text-anchor="middle">📷 камери, 🔒, 🚨</text><rect x="220" y="170" width="170" height="50" rx="10" fill="#EEE8FD"/><text x="305" y="200" text-anchor="middle">💾 реєстратор, 📡</text>',
+  eq:[['PSU-1210-L(M) 12V/10A','2 канали, АКБ 18 А·год','https://viatec.ua/product/psu-1210lm-12-10f-gel-agm18ah'],['Ritar R-LFP12.8V9AH','LiFePO₄ для щоденних відключень','https://viatec.ua/product/Ritar-R-LFP128V9AH'],['EnerGenie EG-UPS-002','850 ВА / 510 Вт','https://viatec.ua/product/EG-UPS-002']]},
+ wh:{h:'Склад або магазин',p:'16 PoE-камер, реєстратор з дисками, СКУД на кілька дверей, сигналізація. Резерв на добу: ДБЖ із зовнішніми батареями або інвертор з LiFePO₄.',
+  svg:'<rect x="10" y="110" width="150" height="80" rx="12" fill="#2FB36D"/><text x="85" y="145" text-anchor="middle" fill="#fff" font-weight="700">Інвертор 2–3 кВт</text><text x="85" y="166" text-anchor="middle" fill="#E2F6EA" font-size="12">+ LiFePO₄ 2–5 кВт·год</text><path class="flow" d="M160 150 H200 V70 H230" stroke="#2FB36D" stroke-width="4" fill="none"/><path class="flow" d="M160 150 H230" stroke="#2FB36D" stroke-width="4" fill="none"/><path class="flow" d="M160 150 H200 V230 H230" stroke="#2FB36D" stroke-width="4" fill="none"/><rect x="230" y="45" width="160" height="50" rx="10" fill="#E3F0F5"/><text x="310" y="75" text-anchor="middle">🔀 PoE + 📷 ×16</text><rect x="230" y="125" width="160" height="50" rx="10" fill="#EEE8FD"/><text x="310" y="155" text-anchor="middle">💾 реєстратор, 📡</text><rect x="230" y="205" width="160" height="50" rx="10" fill="#E6F6EC"/><text x="310" y="235" text-anchor="middle">🔒 СКУД, 🚨</text>',
+  eq:[['MUST PV18-3224 VPM II','гібридний інвертор 3,2 кВт, 24 В','https://viatec.ua/product/Must-PV18-3224-VPMIIv1'],['Ritar LFP25.6V50AH G3','LiFePO₄ 25,6 В, з підігрівом','https://viatec.ua/product/Ritar-LFP256V50AH-G3-bl-pidigriv'],['Dahua DH-CS4010-8ET2GT-110','PoE-комутатор, бюджет 110 Вт','https://viatec.ua/product/DH-CS4010-8ET2GT-110'],['Westech EAP DUAL ULTIMATE','ДБЖ 1050 Вт під зовнішні АКБ 24 В','https://viatec.ua/product/Westech-EAP-DUALULTIMATE-1500va-1050w']]},
+ plant:{h:'Підприємство',p:'Десятки камер, серверна, кілька будівель, пожежна сигналізація. Багаторівневий резерв: інвертор з великою батареєю або онлайн-ДБЖ для серверної, генератор з АВР, окремі блоки на віддалених вузлах.',
+  svg:'<rect x="10" y="30" width="120" height="50" rx="10" fill="#E3F0F5"/><text x="70" y="60" text-anchor="middle">⚡ мережа</text><rect x="10" y="200" width="120" height="50" rx="10" fill="#EEE8FD"/><text x="70" y="230" text-anchor="middle">⛽ генератор</text><rect x="150" y="115" width="70" height="50" rx="10" fill="#FFF1D6"/><text x="185" y="145" text-anchor="middle">АВР</text><path class="flow" d="M130 55 H150 V125" stroke="#F2B134" stroke-width="4" fill="none"/><path class="flow" d="M130 225 H150 V155" stroke="#7A5AE0" stroke-width="4" fill="none"/><rect x="240" y="100" width="150" height="80" rx="12" fill="#2FB36D"/><text x="315" y="135" text-anchor="middle" fill="#fff" font-weight="700">Інвертор / онлайн-ДБЖ</text><text x="315" y="156" text-anchor="middle" fill="#E2F6EA" font-size="12">+ батарея</text><path class="flow" d="M220 140 H240" stroke="#F2B134" stroke-width="4" fill="none"/><text x="315" y="210" text-anchor="middle" font-size="13">→ серверна, ПЦН, пожежна</text><text x="315" y="232" text-anchor="middle" font-size="13">→ блоки 12 В на вузлах</text>',
+  eq:[['Victron Energy MultiPlus-II 48/4k5','інвертор 4 кВт, 48 В','https://viatec.ua/product/MultiPlus-II-48k5-55-32-230'],['Hyundai HHY 10050FE ATS','генератор 8 кВт з АВР','https://viatec.ua/product/Hyundai-HHY-10050FE-ATS'],['Hikvision DS-UPS3000-R','ДБЖ 3000 ВА для стійки','https://viatec.ua/product/DS-UPS3000-R'],['Full Energy BBGW-125','блок 12 В IP66 для вуличних вузлів','https://viatec.ua/product/BBGW-125']]}};
+function oset(k){document.querySelectorAll('#objs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===k));const o=O[k];
+  $('obj').innerHTML='<svg viewBox="0 0 400 280" font-family="IBM Plex Sans,Arial" font-size="14" font-weight="600" fill="#18303E" class="anim">'+o.svg+'</svg><div><h3>'+o.h+'</h3><p>'+o.p+'</p><div class="lst">'+o.eq.map(e=>'<a href="'+e[2]+'" target="_blank" rel="noopener"><b>'+e[0]+'</b><span>'+e[1]+'</span></a>').join('')+'</div></div>'}
+document.querySelectorAll('#objs button').forEach(b=>b.onclick=()=>oset(b.dataset.o));oset('home');
+/* wizard */
+const W={start:{q:'Яке живлення потрібне пристроям?',p:'Подивіться в таблицю навантаження з уроку 3.',o:[['Тільки 12/24 В (камери, замки, сигналізація)','hours12'],['Тільки 220 В (реєстратор, комутатор, роутер)','hours220'],['І те, і те','big']]},
+ hours12:{q:'На скільки годин потрібен резерв?',p:'З норми або ТЗ (урок 2).',o:[['До 8 годин','r1'],['8–24 години','r2'],['Більше доби','r5']]},
+ hours220:{q:'Чи критичне навіть коротке просідання напруги?',p:'Наприклад, сервер, який перезавантажується.',o:[['Так, критичне','r3'],['Ні, кілька мілісекунд не страшно','hours2']]},
+ hours2:{q:'На скільки годин потрібен резерв?',p:'',o:[['До 2–3 годин','r4'],['На добу','r6'],['Більше доби','r5']]},
+ big:{q:'Скільки споживає вся система?',p:'Нічна потужність з таблиці навантаження.',o:[['До 150 Вт','hours2'],['Понад 150 Вт','r6b']]},
+ r1:{rec:'Блок безперебійного живлення 12/24 В',l:['Струм блока — навантаження + 25 %','Акумулятор AGM 7–18 А·год або LiFePO₄, якщо відключення щоденні','Наприклад: PSU-1210-L(M), U-PROX PSU60W, Full Energy BBGW-125 для вулиці']},
+ r2:{rec:'Блок 12/24 В з великим акумулятором LiFePO₄',l:['Розрахуйте ємність за уроком 5','Перевірте, що блок заряджає LiFePO₄, наприклад PSU-1205-LFP(M)','Або перейдіть на ДБЖ/інвертор із зовнішніми батареями']},
+ r3:{rec:'Онлайн-ДБЖ (подвійне перетворення)',l:['Перемикання 0 мс','Потужність за ватами + 20–30 % запасу','Для довшого резерву — модель з підключенням зовнішніх батарей']},
+ r4:{rec:'Лінійно-інтерактивний ДБЖ',l:['Підбір за ватами, не за ВА','Наприклад: EnerGenie EG-UPS-002, Hikvision DS-UPS1000-R/EU','Вбудованої батареї вистачить на години лише при малому навантаженні']},
+ r5:{rec:'Інвертор з LiFePO₄ + генератор з АВР або сонячні панелі',l:['Батарея на 8–12 годин як буфер','Генератор з АВР для довгого блекауту, наприклад Hyundai HHY 7050FE ATS','Сонячні панелі зменшують витрату пального']},
+ r6:{rec:'ДБЖ із зовнішніми батареями або інвертор з LiFePO₄',l:['Наприклад: Westech EAP DUAL ULTIMATE з АКБ 24 В','або MUST PV18-3224 VPM II з LiFePO₄ 25,6 В','Розрахуйте ємність за уроком 5']},
+ r6b:{rec:'Гібридний інвертор з батареєю LiFePO₄',l:['Один інвертор живить і 220 В, і блоки 12 В','Батарея на кілька кВт·год, наприклад комплект Victron + Dyness','Для блекауту — додайте генератор з АВР']}};
+let trail=[];
+function wset(k){const n=W[k];const tr=trail.length?'<div class="trail">'+trail.map(t=>'<span>'+t+'</span>').join('')+'</div>':'';
+  if(n.rec){$('wiz').innerHTML=tr+'<div class="rec"><p class="wp">Рекомендація</p><h3>'+n.rec+'</h3><ul>'+n.l.map(x=>'<li>'+x+'</li>').join('')+'</ul><button class="again" id="wAgain">↺ Пройти ще раз</button></div>';$('wAgain').onclick=()=>{trail=[];wset('start')};return}
+  $('wiz').innerHTML=tr+'<div class="wq">'+n.q+'</div><div class="wp">'+n.p+'</div><div class="wo">'+n.o.map((o,i)=>'<button data-i="'+i+'">'+o[0]+'</button>').join('')+'</div>';
+  $('wiz').querySelectorAll('.wo button').forEach(b=>b.onclick=()=>{const o=n.o[+b.dataset.i];trail.push(o[0]);wset(o[1])})}
+wset('start');
+/* tasks */
+RZ.task('a',5,{ok:'✅ Правильно! 4 × 1,25 = 5 А.',h1:'Не зовсім. Додайте до 4 А чверть від нього.',h2:'Остання спроба: 4 А × 1,25.'},()=>{RZ.bars([['a1','80%'],['a2','100%']]);setTimeout(()=>$('aRes').innerHTML='4 × 1,25 = <b>5 А</b>. Підійде, наприклад, PSU-1205-LFP(M) на 5 А. Блок на 3 А — ні.',800)});
+RZ.task('b',500,{ok:'✅ Правильно! 300 ÷ 0,6 = 500 ВА.',h1:'Не зовсім. Ват менше, ніж вольт-ампер. Поділіть ватти на коефіцієнт.',h2:'Остання спроба: 300 ÷ 0,6.'},()=>{$('bF').textContent='ВА = 300 ÷ 0,6 = 500 ВА';$('bRes').innerHTML='<b>500 ВА</b> — це мінімум. З запасом 25 % беремо ДБЖ від 650 ВА. EnerGenie EG-UPS-002 на 850 ВА / 510 Вт підходить.'},2);
+RZ.quiz('opts1','q1Fb','✅ Так. Генератору потрібні десятки секунд, щоб запуститися і стабілізуватися. Батарея тримає систему цей час, тож камери й реєстратор не перезавантажуються.','Не так. Згадайте схему: що живить систему, поки генератор запускається?');
+RZ.quiz('opts2','q2Fb','✅ Так. В онлайн-ДБЖ навантаження завжди живиться від інвертора, тому перерви при зникненні мережі немає.','Не так. Подивіться на синусоїди в розділі 2: у якого типу немає перерви?');
+
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>
